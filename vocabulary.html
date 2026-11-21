@@ -111,7 +111,7 @@ const STORE="catVocabularyJourneyPrototypeV1";
 let state=JSON.parse(localStorage.getItem(STORE)||"null")||{
  stage:0,discover:0,matches:[],recall:0,context:0,colloc:0,build:0,
  scores:{connect:0,recall:0,context:0,collocations:0,build:0,challenge:0},
- mastery:Object.fromEntries(WORDS.map(w=>[w.id,0]))
+ mastery:Object.fromEntries(WORDS.map(w=>[w.id,0])),completed:false
 };
 
 function save(){localStorage.setItem(STORE,JSON.stringify(state))}
@@ -250,13 +250,13 @@ function renderChallenge(){
  document.getElementById("checkChallenge").onclick=()=>{
    const a=norm(document.getElementById("challengeInput").value),expected=norm("Obro la finestra perquè tinc calor");
    const loose=a.includes("obro")&&a.includes("finestra")&&(a.includes("calor")||a.includes("fa calor"));
-   state.scores.challenge=loose?1:0;if(loose){addMastery("obrir");addMastery("finestra")}save();
+   state.scores.challenge=loose?1:0;if(loose){addMastery("obrir");addMastery("finestra")}state.completed=true;save();
    renderSummary();
  };
 }
 function renderSummary(){
  state.stage=6;save();renderStrip();
- const total=24,got=Object.values(state.scores).reduce((a,b)=>a+b,0);
+ const total=29,got=Object.values(state.scores).reduce((a,b)=>a+b,0);
  card().innerHTML=stageHeader("Урок завершено","Дім · результат",got+" / "+total+" правильних відповідей")+
  '<div class="score-grid">'+
  scoreBox("Connect",state.scores.connect+"/10")+scoreBox("Recall",state.scores.recall+"/5")+scoreBox("Context",state.scores.context+"/5")+
@@ -269,7 +269,7 @@ function renderSummary(){
 function scoreBox(name,val){return '<div class="mini-score"><span class="muted">'+name+'</span><b>'+val+'</b></div>'}
 function resetLesson(){localStorage.removeItem(STORE);location.reload()}
 document.getElementById("resetBtn").onclick=()=>{if(confirm("Скинути прогрес цього уроку?"))resetLesson()};
-render();
+if(state.completed) renderSummary(); else render();
 </script>
 </body>
 </html>
