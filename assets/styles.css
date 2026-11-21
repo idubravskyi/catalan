@@ -225,7 +225,8 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
 .topnav.section-home-nav{
   position:absolute;
   right:20px;
-  top:22px;
+  top:50%;
+  transform:translateY(-50%);
   margin-top:0;
 }
 .topnav.section-home-nav a{
@@ -246,7 +247,7 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
   color:#38366d;
 }
 @media(max-width:760px){
-  .topnav.section-home-nav{right:12px;top:18px}
+  .topnav.section-home-nav{right:12px}
 }
 
 
