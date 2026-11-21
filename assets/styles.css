@@ -139,3 +139,46 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
   .study-section-back{padding:8px}
   .study-tabs a{padding:8px 11px}
 }
+
+
+/* Compact header for Study words pages */
+.study-word-header{
+  background:linear-gradient(120deg,#5446ca,#3378d6);
+  color:#fff;
+  position:sticky;top:0;z-index:50;
+  box-shadow:0 5px 18px rgba(34,46,80,.12);
+}
+.study-word-header-inner{
+  max-width:1180px;margin:0 auto;padding:9px 18px;
+  display:flex;align-items:center;gap:10px;min-height:58px;
+}
+.study-word-header .brand{flex:0 0 auto}
+.study-word-back{
+  flex:0 0 auto;text-decoration:none;color:#eef2ff;font-weight:750;
+  padding:8px 10px;border-radius:10px;border:1px solid #ffffff28;
+}
+.study-word-back:hover{background:#ffffff18}
+.study-word-tabs{
+  display:flex;gap:5px;padding:4px;background:#ffffff17;border-radius:13px;
+  min-width:max-content;
+}
+.study-word-tabs a{
+  color:#eef2ff;text-decoration:none;font-weight:800;white-space:nowrap;
+  padding:8px 12px;border-radius:9px;
+}
+.study-word-tabs a:hover{background:#ffffff18}
+.study-word-tabs a.active{
+  background:#fff;color:#38366d;
+  box-shadow:0 2px 8px rgba(20,25,70,.16);
+}
+.study-word-homework{
+  margin-left:auto;flex:0 0 auto;color:#eef2ff;text-decoration:none;
+  font-weight:750;padding:8px 10px;border-radius:10px;border:1px solid #ffffff28;
+}
+.study-word-homework:hover{background:#ffffff18}
+.study-subpage.page{padding-top:16px}
+@media(max-width:760px){
+  .study-word-header-inner{overflow-x:auto;padding:8px 12px}
+  .study-word-header .brand span:last-child{display:none}
+  .study-word-homework{margin-left:0}
+}
