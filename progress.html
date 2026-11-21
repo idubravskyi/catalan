@@ -6,7 +6,34 @@
 <meta name="robots" content="noindex">
 <title>Catalan · Прогрес</title>
 <link rel="stylesheet" href="assets/styles.css">
+<script src="assets/vocab-level1.js"></script>
+<script src="assets/vocab-level2.js"></script>
+<script src="assets/vocab-level3.js"></script>
+<script src="assets/vocab-level4.js"></script>
 <script src="assets/data.js"></script>
+<style>
+.progress-hero{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.progress-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.progress-card .big{font-size:2rem;font-weight:900;line-height:1}
+.progress-card .label{color:var(--muted);margin-top:7px;font-size:.88rem}
+.progress-two{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:16px}
+.level-row{display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.level-row:last-child{border-bottom:0}
+.level-bar{height:9px;border-radius:99px;background:#eceef5;overflow:hidden}
+.level-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--green))}
+.skill-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:12px}
+.skill-stat{padding:12px;border-radius:14px;background:#fafbff;border:1px solid var(--line)}
+.skill-stat b{display:block;font-size:1.35rem}
+.review-list{display:grid;gap:8px}
+.review-item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.review-item:last-child{border-bottom:0}
+.recent-table{width:100%;border-collapse:collapse}
+.recent-table th,.recent-table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.badge{display:inline-block;border-radius:999px;padding:4px 8px;font-size:.76rem;font-weight:800}
+.badge.ok{background:var(--green-soft);color:#166646}.badge.bad{background:#fff0f0;color:#9a3131}.badge.review{background:var(--orange-soft);color:#925316}
+@media(max-width:900px){.progress-hero{grid-template-columns:repeat(2,1fr)}.progress-two{grid-template-columns:1fr}.skill-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.progress-hero{grid-template-columns:1fr 1fr}.skill-grid{grid-template-columns:1fr 1fr}.level-row{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="study-word-header">
@@ -22,53 +49,89 @@
 </header>
 
 <main class="page study-subpage">
-  <section class="stat-grid">
-    <div class="stat violet"><div class="value" id="learnedTotal">0</div><div>вивчено слів / фраз</div></div>
-    <div class="stat green"><div class="value" id="attempts">0</div><div>вправ виконано</div></div>
-    <div class="stat orange"><div class="value" id="accuracy">—</div><div>точність практики</div></div>
-    <div class="stat blue"><div class="value" id="completeBlocks">0</div><div>блоків вивчено повністю</div></div>
+  <div class="section-title">
+    <div><h1>Прогрес</h1><p class="muted">Слова та практика фраз в одному місці.</p></div>
+  </div>
+
+  <section class="progress-hero">
+    <div class="progress-card"><div class="big" id="knownWords">0 / 1000</div><div class="label">засвоєно слів</div></div>
+    <div class="progress-card"><div class="big" id="reviewWords">0</div><div class="label">слів для повторення</div></div>
+    <div class="progress-card"><div class="big" id="phraseAttempts">0</div><div class="label">вправ із фразами</div></div>
+    <div class="progress-card"><div class="big" id="phraseAccuracy">—</div><div class="label">точність практики фраз</div></div>
   </section>
 
-  <section class="card" style="margin-top:18px">
-    <div class="section-title"><div><h2>Прогрес за блоками</h2></div></div>
-    <label>Рівень
-      <select id="levelSelect" style="max-width:260px"><option value="level1">Level 1</option><option value="level2">Level 2</option><option value="level3">Level 3</option><option value="level4">Level 4</option></select>
-    </label>
-    <div class="block-progress" id="blocks"></div>
-  </section>
-
-  <section class="card" style="margin-top:18px">
-    <div class="section-title"><div><h2>Остання практика</h2></div></div>
-    <div style="overflow:auto">
-      <table class="list-table"><thead><tr><th>Фраза</th><th>Переклад</th><th>Результат</th></tr></thead><tbody id="recent"></tbody></table>
+  <section class="progress-two">
+    <div class="card">
+      <div class="section-title"><div><h2>Прогрес слів за рівнями</h2></div></div>
+      <div id="levels"></div>
+      <div class="skill-grid" id="skills"></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><div><h2>Слова для повторення</h2></div></div>
+      <div class="review-list" id="reviewList"></div>
     </div>
   </section>
 
+  <section class="card" style="margin-top:16px">
+    <div class="section-title"><div><h2>Остання практика фраз</h2></div></div>
+    <div style="overflow:auto">
+      <table class="recent-table">
+        <thead><tr><th>Català</th><th>Українська</th><th>Режим</th><th>Результат</th></tr></thead>
+        <tbody id="recentPhrases"></tbody>
+      </table>
+    </div>
+  </section>
 </main>
 
 <script>
-const BLOCKS=window.CATALAN_BLOCKS||[];
-const learned=new Set(JSON.parse(localStorage.getItem("catVocabularyLearnedV3")||"[]"));
-const records=JSON.parse(localStorage.getItem("catVocabularyPracticeV1")||"[]");
-const levelSelect=document.getElementById("levelSelect");
-function key(b,p){return b.id+"::"+p.ca}
+const RAW_LEVELS=[
+ {id:"level1",label:"Level 1",items:window.CATALAN_VOCAB_LEVEL1||[]},
+ {id:"level2",label:"Level 2",items:window.CATALAN_VOCAB_LEVEL2||[]},
+ {id:"level3",label:"Level 3",items:window.CATALAN_VOCAB_LEVEL3||[]},
+ {id:"level4",label:"Level 4",items:window.CATALAN_VOCAB_LEVEL4||[]}
+];
+let n=0;
+const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>({id:"v"+String(++n).padStart(4,"0"),display:row[0],uk:row[1],topic:row[3],level:level.id,levelLabel:level.label})));
+const WORD_STORE="catVocabularyAdaptiveV3";
+const PHRASE_STORE="catVocabularyPracticeV1";
+const wordData=JSON.parse(localStorage.getItem(WORD_STORE)||"null")||{words:{}};
+const phraseRecords=JSON.parse(localStorage.getItem(PHRASE_STORE)||"[]");
+const SKILLS=["meaning","recall","spelling","form","context"];
+const LABELS={meaning:"Meaning",recall:"Recall",spelling:"Spelling",form:"Form",context:"Context"};
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
-function render(){
- const totalWords=BLOCKS.reduce((n,b)=>n+b.phrases.length,0);
- document.getElementById("learnedTotal").textContent=learned.size+" / "+totalWords;
- document.getElementById("attempts").textContent=records.length;
- const good=records.filter(r=>r.correct).length;
- document.getElementById("accuracy").textContent=records.length?Math.round(good/records.length*100)+"%":"—";
- const complete=BLOCKS.filter(b=>b.phrases.every(p=>learned.has(key(b,p)))).length;
- document.getElementById("completeBlocks").textContent=complete+" / "+BLOCKS.length;
- const level=levelSelect.value;
- document.getElementById("blocks").innerHTML=BLOCKS.filter(b=>b.level===level).map(b=>{
-   const n=b.phrases.filter(p=>learned.has(key(b,p))).length,pct=Math.round(n/b.phrases.length*100);
-   return '<div class="block-row"><div><strong>'+esc(b.title)+'</strong><div class="muted">'+n+' / '+b.phrases.length+' вивчено</div></div><div class="smallbar"><span style="width:'+pct+'%"></span></div><strong>'+pct+'%</strong></div>';
- }).join("");
- const last=[...records].slice(-15).reverse();
- document.getElementById("recent").innerHTML=last.length?last.map(r=>'<tr><td><strong>'+esc(r.phraseCa)+'</strong></td><td>'+esc(r.phraseUk)+'</td><td class="'+(r.correct?'status-learned':'')+'">'+(r.correct?'Правильно':'Повторити')+'</td></tr>').join(""):'<tr><td colspan="3" class="muted">Нових результатів практики ще немає.</td></tr>';
-}
-levelSelect.addEventListener("change",render);render();
+function state(id){return wordData.words[id]||{meaning:0,recall:0,spelling:0,form:0,context:0,seen:0,errors:0,last:0}}
+function avg(id){const s=state(id);return SKILLS.reduce((a,k)=>a+(s[k]||0),0)/SKILLS.length}
+function status(id){const s=state(id),a=avg(id);if((s.errors||0)>=2&&a<3.5)return"review";if(a>=4)return"known";return"learning"}
+
+const known=WORDS.filter(w=>status(w.id)==="known").length;
+const review=WORDS.filter(w=>status(w.id)==="review").length;
+document.getElementById("knownWords").textContent=known+" / "+WORDS.length;
+document.getElementById("reviewWords").textContent=review;
+document.getElementById("phraseAttempts").textContent=phraseRecords.length;
+const good=phraseRecords.filter(r=>r.correct).length;
+document.getElementById("phraseAccuracy").textContent=phraseRecords.length?Math.round(good/phraseRecords.length*100)+"%":"—";
+
+document.getElementById("levels").innerHTML=RAW_LEVELS.map(l=>{
+ const items=WORDS.filter(w=>w.level===l.id),k=items.filter(w=>status(w.id)==="known").length,r=items.filter(w=>status(w.id)==="review").length;
+ const pct=Math.round(k/items.length*100);
+ return '<div class="level-row"><div><strong>'+l.label+'</strong><div class="muted">'+k+' / '+items.length+' Known · '+r+' Review</div></div><div class="level-bar"><span style="width:'+pct+'%"></span></div><strong>'+pct+'%</strong></div>';
+}).join("");
+
+const attempted=WORDS.filter(w=>(state(w.id).seen||0)>0);
+document.getElementById("skills").innerHTML=SKILLS.map(k=>{
+ const value=attempted.length?attempted.reduce((a,w)=>a+(state(w.id)[k]||0),0)/attempted.length:0;
+ return '<div class="skill-stat"><span class="muted">'+LABELS[k]+'</span><b>'+value.toFixed(1)+' / 5</b></div>';
+}).join("");
+
+const weak=WORDS.filter(w=>status(w.id)==="review").sort((a,b)=>(state(b.id).errors||0)-(state(a.id).errors||0)||avg(a.id)-avg(b.id)).slice(0,12);
+document.getElementById("reviewList").innerHTML=weak.length?weak.map(w=>
+ '<div class="review-item"><div><strong>'+esc(w.display)+'</strong><div class="muted">'+esc(w.uk)+' · '+esc(w.topic)+'</div></div><div><span class="badge review">'+(state(w.id).errors||0)+' пом.</span></div></div>'
+).join(""):'<div class="muted">Поки немає слів, які система позначила для повторення.</div>';
+
+const recent=[...phraseRecords].slice(-15).reverse();
+document.getElementById("recentPhrases").innerHTML=recent.length?recent.map(r=>
+ '<tr><td><strong>'+esc(r.phraseCa)+'</strong></td><td>'+esc(r.phraseUk)+'</td><td>'+esc(r.mode||"—")+'</td><td><span class="badge '+(r.correct?"ok":"bad")+'">'+(r.correct?"Правильно":"Повторити")+'</span></td></tr>'
+).join(""):'<tr><td colspan="4" class="muted">Практики фраз ще не було.</td></tr>';
 </script>
-</body></html>
+</body>
+</html>
