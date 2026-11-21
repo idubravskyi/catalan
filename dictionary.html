@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Catalan · Словник</title>
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/vocab-level1.js"></script>
+<script src="assets/vocab-level2.js"></script>
+<script src="assets/vocab-level3.js"></script>
+<script src="assets/vocab-level4.js"></script>
+<style>
+.dictionary-app{max-width:1180px;margin:0 auto}
+.dictionary-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.dictionary-head h1{margin:0;font-size:clamp(2rem,5vw,3.2rem)}
+.dictionary-sub{color:var(--muted);margin-top:4px}
+.dictionary-filter{display:grid;grid-template-columns:180px 1fr 1fr;gap:10px;align-items:end;margin-bottom:14px}
+.dictionary-filter label{margin:0}
+.dictionary-panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px}
+.dictionary-summary{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.dictionary-table{width:100%;border-collapse:collapse}
+.dictionary-table th,.dictionary-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.dictionary-table th{font-size:.82rem;color:var(--muted)}
+.word-main{font-weight:850}
+.word-meta-small{font-size:.78rem;color:var(--muted);margin-top:3px}
+.progress-mini{min-width:100px}
+.progress-mini-track{height:7px;border-radius:999px;background:#eceef5;overflow:hidden;margin-top:5px}
+.progress-mini-track span{display:block;height:100%;background:var(--green)}
+.status-badge{display:inline-block;padding:4px 8px;border-radius:99px;font-size:.75rem;font-weight:800}
+.status-badge.known{background:var(--green-soft);color:#166646}
+.status-badge.review{background:var(--orange-soft);color:#925316}
+.status-badge.learning{background:#eef1f6;color:#566074}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px}
+@media(max-width:760px){
+ .dictionary-filter{grid-template-columns:1fr}
+ .dictionary-panel{padding:14px}
+ .dictionary-table th:nth-child(4),.dictionary-table td:nth-child(4){display:none}
+}
+</style>
+</head>
+<body>
+<header class="study-word-header">
+  <div class="study-word-header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
+    <a class="study-word-back" href="study.html">← Study</a>
+    <nav class="study-word-tabs" aria-label="Study words">
+      <a href="vocabulary.html">Вивчення слів</a>
+      <a class="active" aria-current="page" href="dictionary.html">Словник</a>
+      <a href="progress.html">Прогрес</a>
+    </nav>
+    <a class="study-word-homework" href="homework/">Homework</a>
+  </div>
+</header>
+
+<main class="page study-subpage">
+<div class="dictionary-app">
+  <div class="dictionary-head">
+    <div>
+      <h1>Словник</h1>
+      <div class="dictionary-sub">1000 слів · 4 рівні</div>
+    </div>
+  </div>
+
+  <section class="card dictionary-filter">
+    <label>Рівень
+      <select id="levelSelect">
+        <option value="level1">Level 1 · 250</option>
+        <option value="level2">Level 2 · 250</option>
+        <option value="level3">Level 3 · 250</option>
+        <option value="level4">Level 4 · 250</option>
+        <option value="all">Усі рівні · 1000</option>
+      </select>
+    </label>
+    <label>Тема
+      <select id="topicSelect"></select>
+    </label>
+    <label>Пошук
+      <input id="searchInput" type="text" placeholder="Català / українська">
+    </label>
+  </section>
+
+  <section class="dictionary-panel">
+    <div class="dictionary-summary">
+      <div><strong id="resultCount">0</strong> <span class="muted">слів</span></div>
+      <div class="muted" id="scopeLabel"></div>
+    </div>
+    <div style="overflow:auto">
+      <table class="dictionary-table">
+        <thead>
+          <tr><th>#</th><th>Català</th><th>Українська</th><th>Тема</th><th>Прогрес</th><th>Статус</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button class="btn secondary" id="prevPage">←</button>
+      <span id="pageLabel"></span>
+      <button class="btn secondary" id="nextPage">→</button>
+    </div>
+  </section>
+</div>
+</main>
+
+<script>
+const RAW_LEVELS=[
+ {id:"level1",label:"Level 1",items:window.CATALAN_VOCAB_LEVEL1||[]},
+ {id:"level2",label:"Level 2",items:window.CATALAN_VOCAB_LEVEL2||[]},
+ {id:"level3",label:"Level 3",items:window.CATALAN_VOCAB_LEVEL3||[]},
+ {id:"level4",label:"Level 4",items:window.CATALAN_VOCAB_LEVEL4||[]}
+];
+const POS_UK={noun:"іменник",verb:"дієслово",adjective:"прикметник",adverb:"прислівник",pronoun:"займенник",interjection:"вигук",number:"числівник",conjunction:"сполучник",preposition:"прийменник"};
+let n=0;
+const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>({
+ id:"v"+String(++n).padStart(4,"0"),
+ display:row[0],uk:row[1],pos:row[2],topic:row[3],level:level.id,levelLabel:level.label
+})));
+const STORE="catVocabularyAdaptiveV3";
+const SKILLS=["meaning","recall","form"];
+const data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:{}};
+
+let selectedLevel="level1";
+let selectedTopic="";
+let search="";
+let page=0;
+const PAGE_SIZE=50;
+
+const levelSelect=document.getElementById("levelSelect");
+const topicSelect=document.getElementById("topicSelect");
+const searchInput=document.getElementById("searchInput");
+
+function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
+function state(id){return data.words[id]||{meaning:0,recall:0,form:0,seen:0,errors:0}}
+function avg(id){const s=state(id);return SKILLS.reduce((a,k)=>a+(s[k]||0),0)/SKILLS.length}
+function status(id){
+ const s=state(id),a=avg(id);
+ if((s.errors||0)>=2&&a<3.5)return"review";
+ if(a>=4)return"known";
+ return"learning";
+}
+function wordProgress(id){return Math.round(avg(id)/5*100)}
+function topicProgress(topic){
+ const items=WORDS.filter(w=>(selectedLevel==="all"||w.level===selectedLevel)&&(topic==="all"||w.topic===topic));
+ if(!items.length)return 0;
+ const passed=items.filter(w=>(state(w.id).seen||0)>0).length;
+ return Math.round(passed/items.length*100);
+}
+function updateTopics(){
+ const pool=WORDS.filter(w=>selectedLevel==="all"||w.level===selectedLevel);
+ const topics=[...new Set(pool.map(w=>w.topic))];
+ if(!selectedTopic||(!topics.includes(selectedTopic)&&selectedTopic!=="all"))selectedTopic=topics[0]||"all";
+ topicSelect.innerHTML=
+   '<option value="all">Усі теми · '+topicProgress("all")+'%</option>'+
+   topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+' · '+topicProgress(t)+'%</option>').join("");
+ topicSelect.value=selectedTopic;
+}
+function filtered(){
+ const q=search.trim().toLocaleLowerCase("uk");
+ return WORDS.filter(w=>
+   (selectedLevel==="all"||w.level===selectedLevel)&&
+   (selectedTopic==="all"||w.topic===selectedTopic)&&
+   (!q||(w.display+" "+w.uk+" "+w.topic).toLocaleLowerCase("uk").includes(q))
+ );
+}
+function statusHtml(w){
+ const st=status(w.id);
+ if(st==="known")return'<span class="status-badge known">Known</span>';
+ if(st==="review")return'<span class="status-badge review">Review</span>';
+ return'<span class="status-badge learning">Learning</span>';
+}
+function render(){
+ const list=filtered();
+ const pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));
+ if(page>=pages)page=pages-1;
+ const rows=list.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE);
+ document.getElementById("resultCount").textContent=list.length;
+ document.getElementById("scopeLabel").textContent=(selectedLevel==="all"?"Усі рівні":selectedLevel.replace("level","Level "))+" · "+(selectedTopic==="all"?"Усі теми":selectedTopic);
+ document.getElementById("rows").innerHTML=rows.map(w=>{
+   const pct=wordProgress(w.id);
+   return '<tr>'+
+     '<td>'+w.id.slice(1)+'</td>'+
+     '<td><div class="word-main">'+esc(w.display)+'</div><div class="word-meta-small">'+esc(POS_UK[w.pos]||w.pos)+'</div></td>'+
+     '<td>'+esc(w.uk)+'</td>'+
+     '<td>'+esc(w.topic)+'</td>'+
+     '<td><div class="progress-mini"><strong>'+pct+'%</strong><div class="progress-mini-track"><span style="width:'+pct+'%"></span></div></div></td>'+
+     '<td>'+statusHtml(w)+'</td>'+
+   '</tr>';
+ }).join("");
+ document.getElementById("pageLabel").textContent="Сторінка "+(page+1)+" / "+pages;
+ document.getElementById("prevPage").disabled=page===0;
+ document.getElementById("nextPage").disabled=page>=pages-1;
+}
+levelSelect.onchange=()=>{
+ selectedLevel=levelSelect.value;
+ selectedTopic="";
+ page=0;
+ updateTopics();
+ render();
+};
+topicSelect.onchange=()=>{
+ selectedTopic=topicSelect.value;
+ page=0;
+ render();
+};
+searchInput.oninput=()=>{
+ search=searchInput.value;
+ page=0;
+ render();
+};
+document.getElementById("prevPage").onclick=()=>{if(page>0){page--;render()}};
+document.getElementById("nextPage").onclick=()=>{page++;render()};
+
+updateTopics();
+render();
+</script>
+</body>
+</html>
