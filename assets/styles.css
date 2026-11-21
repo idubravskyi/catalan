@@ -222,15 +222,10 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
 
 
 /* One Home button implementation for every shared-header page */
-.site-header,
-.study-word-header{
-  position:relative;
-}
 .global-home{
-  position:absolute;
-  right:24px;
-  top:12px;
-  transform:none;
+  position:static;
+  margin-left:auto;
+  flex:0 0 auto;
   min-height:46px;
   padding:9px 13px;
   border-radius:10px;
@@ -245,7 +240,6 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
   display:flex;
   align-items:center;
   justify-content:center;
-  z-index:5;
 }
 .global-home:hover{
   background:#ffffff18;
@@ -253,7 +247,6 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
 }
 @media(max-width:760px){
   .global-home{
-    right:12px;
     min-height:40px;
     padding:7px 10px;
     font-size:.9rem;
