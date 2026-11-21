@@ -220,48 +220,40 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
 }
 
 
-/* Consistent top-level section navigation */
-.header-inner{position:relative}
 
-.site-header > .section-home-nav,
-.study-word-header > .section-home-nav{
+/* One Home button implementation for every shared-header page */
+.site-header,
+.study-word-header{
+  position:relative;
+}
+.global-home{
   position:absolute;
-  right:20px;
+  right:24px;
   top:50%;
   transform:translateY(-50%);
-  margin:0;
-}
-
-.site-header > .section-home-nav a,
-.study-word-header > .section-home-nav a{
   min-height:46px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
   padding:9px 13px;
   border-radius:10px;
   border:1px solid #ffffff30;
-  background:transparent!important;
-  color:#eef2ff!important;
+  background:transparent;
+  color:#eef2ff;
   text-decoration:none;
   font:inherit;
   font-weight:400;
+  line-height:1;
   white-space:nowrap;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:5;
 }
-
-.site-header > .section-home-nav a:hover,
-.study-word-header > .section-home-nav a:hover{
-  background:#ffffff18!important;
-  color:#fff!important;
+.global-home:hover{
+  background:#ffffff18;
+  color:#fff;
 }
-
 @media(max-width:760px){
-  .site-header > .section-home-nav,
-  .study-word-header > .section-home-nav{
+  .global-home{
     right:12px;
-  }
-  .site-header > .section-home-nav a,
-  .study-word-header > .section-home-nav a{
     min-height:40px;
     padding:7px 10px;
     font-size:.9rem;
