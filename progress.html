@@ -21,7 +21,7 @@
 .level-row:last-child{border-bottom:0}
 .level-bar{height:9px;border-radius:99px;background:#eceef5;overflow:hidden}
 .level-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--green))}
-.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
 .skill-stat{padding:12px;border-radius:14px;background:#fafbff;border:1px solid var(--line)}
 .skill-stat b{display:block;font-size:1.35rem}
 .review-list{display:grid;gap:8px}
@@ -96,10 +96,10 @@ const WORD_STORE="catVocabularyAdaptiveV3";
 const PHRASE_STORE="catVocabularyPracticeV1";
 const wordData=JSON.parse(localStorage.getItem(WORD_STORE)||"null")||{words:{}};
 const phraseRecords=JSON.parse(localStorage.getItem(PHRASE_STORE)||"[]");
-const SKILLS=["meaning","recall","form","context"];
-const LABELS={meaning:"Meaning",recall:"Recall",form:"Form",context:"Context"};
+const SKILLS=["meaning","recall","form"];
+const LABELS={meaning:"Meaning",recall:"Recall",form:"Form"};
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
-function state(id){return wordData.words[id]||{meaning:0,recall:0,form:0,context:0,seen:0,errors:0,last:0}}
+function state(id){return wordData.words[id]||{meaning:0,recall:0,form:0,seen:0,errors:0,last:0}}
 function avg(id){const s=state(id);return SKILLS.reduce((a,k)=>a+(s[k]||0),0)/SKILLS.length}
 function status(id){const s=state(id),a=avg(id);if((s.errors||0)>=2&&a<3.5)return"review";if(a>=4)return"known";return"learning"}
 
