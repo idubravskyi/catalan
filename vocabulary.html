@@ -730,8 +730,22 @@ document.getElementById("resetAll").onclick=()=>{if(confirm("Скинути ве
 updateTopics();
 refreshStats();
 refreshModeProgress();
-const requestedMode=new URLSearchParams(location.search).get("mode");
+const params=new URLSearchParams(location.search);
+const requestedMode=params.get("mode");
 const normalizedMode=requestedMode==="phrases"?"phrase-choice":requestedMode;
+
+if(params.get("review")==="1"){
+  weakOnly=true;
+  if(baseScope().some(w=>status(w.id)==="weak")){
+    document.getElementById("weakBtn").textContent="Показати всі слова";
+    cardIndex=0;
+    dictPage=0;
+    refreshStats();
+  }else{
+    weakOnly=false;
+  }
+}
+
 if(["phrase-choice","phrase-write","phrase-build","meaning","recall","match"].includes(normalizedMode)) selectMode(normalizedMode); else renderCards();
 </script>
 </body>
