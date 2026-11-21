@@ -6,16 +6,26 @@
 <meta name="robots" content="noindex">
 <title>Catalan · Study</title>
 <link rel="stylesheet" href="assets/styles.css">
+<style>
+.header-inner{position:relative}
+.topnav.study-home-only{
+  position:absolute;
+  right:20px;
+  top:22px;
+  margin-top:0;
+}
+@media(max-width:760px){
+  .topnav.study-home-only{right:12px;top:18px}
+}
+</style>
 </head>
 <body>
 
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
-    <nav class="topnav" aria-label="Навігація">
+    <nav class="topnav study-home-only" aria-label="Навігація">
       <a href="index.html">Home</a>
-      <a class="active" href="study.html">Study</a>
-      <a href="homework/">Homework</a>
     </nav>
   </div>
 </header>
