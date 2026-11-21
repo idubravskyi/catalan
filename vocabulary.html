@@ -13,8 +13,16 @@
 <script src="assets/data.js"></script>
 <style>
 .vocab-app{max-width:1180px;margin:0 auto}
-.app-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-.app-head h1{margin:0;font-size:clamp(2rem,5vw,3.2rem)}
+.app-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:nowrap;margin-bottom:16px}
+.app-head h1{margin:0;font-size:clamp(2rem,5vw,3.2rem);white-space:nowrap}
+.app-head .stats-row{margin:0;flex:1;max-width:760px}
+.app-head .stat-mini{padding:8px 10px;border-radius:12px}
+.app-head .stat-mini b{font-size:1.1rem}
+.app-head .stat-mini span{font-size:.72rem}
+@media(max-width:980px){
+  .app-head{align-items:flex-start;flex-wrap:wrap}
+  .app-head .stats-row{width:100%;max-width:none}
+}
 .topic-line{color:var(--muted);margin-top:4px}
 .study-word-header-actions{display:flex;gap:4px;margin-left:auto;align-items:center}
 .study-word-header-action{
