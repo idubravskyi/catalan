@@ -13,7 +13,6 @@
   <div class="header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
     <h1 class="header-title">Прогрес</h1>
-    <p class="header-sub">Зараз дані зберігаються локально в браузері. Пізніше цю сторінку можна підключити до центральної бази для історії з різних пристроїв.</p>
     <nav class="topnav"><a href="index.html">Головна</a><a href="vocabulary.html">Вивчення слів</a><a href="practice.html">Практика</a><a class="active" href="progress.html">Прогрес</a></nav>
   </div>
 </header>
@@ -27,7 +26,7 @@
   </section>
 
   <section class="card" style="margin-top:18px">
-    <div class="section-title"><div><h2>Прогрес за блоками</h2><p class="muted">Основний показник — скільки фраз у кожному блоці позначено як вивчені.</p></div></div>
+    <div class="section-title"><div><h2>Прогрес за блоками</h2></div></div>
     <label>Рівень
       <select id="levelSelect" style="max-width:260px"><option value="level1">Level 1</option><option value="level2">Level 2</option><option value="level3">Level 3</option><option value="level4">Level 4</option></select>
     </label>
@@ -35,13 +34,12 @@
   </section>
 
   <section class="card" style="margin-top:18px">
-    <div class="section-title"><div><h2>Остання практика</h2><p class="muted">Останні 15 відповідей у новому спрощеному режимі.</p></div></div>
+    <div class="section-title"><div><h2>Остання практика</h2></div></div>
     <div style="overflow:auto">
       <table class="list-table"><thead><tr><th>Фраза</th><th>Переклад</th><th>Результат</th></tr></thead><tbody id="recent"></tbody></table>
     </div>
   </section>
 
-  <div class="notice" style="margin-top:18px"><strong>Наступний технічний крок:</strong> перенести ці результати з localStorage у центральну базу, щоб історія не залежала від конкретного браузера або iPad.</div>
 </main>
 
 <script>
