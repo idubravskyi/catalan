@@ -221,6 +221,10 @@ const POS_UK={noun:"іменник",verb:"дієслово",adjective:"прик�
 
 function blankWord(){return {meaning:0,recall:0,form:0,seen:0,errors:0,streak:0,last:0,next:0}}
 let data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:{},bestMatch:null};
+if(!data.modeCoverage)data.modeCoverage={};
+for(const key of ["cards","meaning","recall","form","match","test"]){
+  if(!Array.isArray(data.modeCoverage[key]))data.modeCoverage[key]=[];
+}
 for(const w of WORDS) if(!data.words[w.id]) data.words[w.id]=blankWord();
 
 let mode="cards",selectedLevel="level1",selectedTopic="",weakOnly=false,cardIndex=0;
@@ -255,17 +259,16 @@ function topicProgress(topic){
  const passed=items.filter(w=>(data.words[w.id]?.seen||0)>0).length;
  return Math.round(passed/items.length*100);
 }
+function markModeCoverage(modeId,id){
+ if(!data.modeCoverage[modeId])data.modeCoverage[modeId]=[];
+ if(!data.modeCoverage[modeId].includes(id))data.modeCoverage[modeId].push(id);
+}
 function exerciseProgress(modeId){
  const words=baseScope();
  if(!words.length)return 0;
- if(modeId==="cards")return Math.round(words.filter(w=>(data.words[w.id]?.seen||0)>0).length/words.length*100);
- const skillMap={meaning:"meaning",recall:"recall",form:"form"};
- if(skillMap[modeId]){
-   const skill=skillMap[modeId];
-   return Math.round(words.filter(w=>(data.words[w.id]?.[skill]||0)>0).length/words.length*100);
- }
- if(modeId==="match"){
-   return Math.round(words.filter(w=>(data.words[w.id]?.meaning||0)>0).length/words.length*100);
+ if(["cards","meaning","recall","form","match","test"].includes(modeId)){
+   const completed=new Set(data.modeCoverage[modeId]||[]);
+   return Math.round(words.filter(w=>completed.has(w.id)).length/words.length*100);
  }
  if(["phrase-choice","phrase-write","phrase-build"].includes(modeId)){
    const type=modeId.replace("phrase-","");
@@ -279,10 +282,6 @@ function exerciseProgress(modeId){
        .map(r=>r.phraseCa)
    );
    return Math.round(pool.filter(p=>completed.has(p.ca)).length/pool.length*100);
- }
- if(modeId==="test"){
-   const attempts=phraseRecords.filter(r=>r.mode==="test").length;
-   return attempts?100:0;
  }
  return 0;
 }
@@ -326,7 +325,8 @@ function resolveCatalanVoice(){
  const voices=speechSynthesis.getVoices()||[];
  const catalan=voices.filter(v=>String(v.lang||"").toLowerCase().startsWith("ca"));
  catalanVoice=
-   catalan.find(v=>/google|microsoft|natural|premium|enhanced/i.test(v.name))||
+   catalan.find(v=>String(v.lang||"").toLowerCase()==="ca-es"&&v.localService)||
+   catalan.find(v=>/natural|premium|enhanced|compact|montse|joana/i.test(v.name))||
    catalan.find(v=>String(v.lang||"").toLowerCase()==="ca-es")||
    catalan[0]||null;
  return catalanVoice;
@@ -337,16 +337,13 @@ if("speechSynthesis" in window){
 }
 function speak(text){
  if(!("speechSynthesis" in window))return;
- const voice=catalanVoice||resolveCatalanVoice();
- if(!voice){
-   alert("На цьому пристрої немає каталонського голосу для якісної озвучки.");
-   return;
- }
  speechSynthesis.cancel();
+ speechSynthesis.resume();
  const u=new SpeechSynthesisUtterance(String(text));
- u.voice=voice;
- u.lang=voice.lang||"ca-ES";
- u.rate=.76;
+ const voice=resolveCatalanVoice();
+ if(voice)u.voice=voice;
+ u.lang="ca-ES";
+ u.rate=.9;
  u.pitch=1;
  u.volume=1;
  speechSynthesis.speak(u);
@@ -407,12 +404,12 @@ function renderCards(){
  '<div class="center-actions"><button class="btn ghost" id="stillLearning">Ще вчу</button><button class="btn green" id="knowCard">✓ Знаю</button></div>'+skillView(w);
  const flash=document.getElementById("flashV2"),flip=()=>flash.classList.toggle("flipped");
  flash.onclick=flip;document.getElementById("flipCard").onclick=flip;
- document.getElementById("prevCard").onclick=()=>{data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);save();cardIndex=(cardIndex-1+list.length)%list.length;renderCards()};
- document.getElementById("nextCard").onclick=()=>{data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);save();cardIndex=(cardIndex+1)%list.length;renderCards()};
+ document.getElementById("prevCard").onclick=()=>{markModeCoverage("cards",w.id);data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);save();cardIndex=(cardIndex-1+list.length)%list.length;renderCards()};
+ document.getElementById("nextCard").onclick=()=>{markModeCoverage("cards",w.id);data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);save();cardIndex=(cardIndex+1)%list.length;renderCards()};
  document.getElementById("randomCard").onclick=()=>{cardIndex=Math.floor(Math.random()*list.length);renderCards()};
  document.getElementById("speakCard").onclick=()=>speak(w.display);
- document.getElementById("knowCard").onclick=()=>{bump(w.id,"meaning",true);cardIndex=(cardIndex+1)%list.length;renderCards()};
- document.getElementById("stillLearning").onclick=()=>{bump(w.id,"meaning",false);cardIndex=(cardIndex+1)%list.length;renderCards()};
+ document.getElementById("knowCard").onclick=()=>{markModeCoverage("cards",w.id);bump(w.id,"meaning",true);cardIndex=(cardIndex+1)%list.length;renderCards()};
+ document.getElementById("stillLearning").onclick=()=>{markModeCoverage("cards",w.id);bump(w.id,"meaning",false);cardIndex=(cardIndex+1)%list.length;renderCards()};
 }
 function renderEmpty(){
  panel().innerHTML='<div class="panel-head"><div><h2>Немає слів у вибірці</h2></div></div><div class="notice-v2">Для цього фільтра поки немає слів, що відповідають умовам. Вимкни «Слова для повторення» або обери іншу тему.</div>';
@@ -475,6 +472,7 @@ function gradeWordChoice(btn,ok,w,skill,correctText){
  const fb=document.getElementById("fb");
  fb.textContent=ok?"✓ Правильно":"Правильно: "+correctText;
  fb.className="feedback-v2 "+(ok?"ok":"bad");
+ markModeCoverage(learnSession.task,w.id);
  bump(w.id,skill,ok);
  if(ok)learnSession.correct++;
  learnSession.n++;
@@ -495,6 +493,7 @@ function wireWordInput(w,answer,skill,isStrict){
    const fb=document.getElementById("fb");
    fb.textContent=ok?"✓ "+w.display:"Правильно: "+w.display;
    fb.className="feedback-v2 "+(ok?"ok":"bad");
+   markModeCoverage(learnSession.task,w.id);
    bump(w.id,skill,ok);
    if(ok)learnSession.correct++;
    learnSession.n++;
@@ -527,7 +526,7 @@ function renderMatch(){
    if(matchState.selected===null){matchState.selected=b;b.classList.add("selected");return}
    const a=matchState.selected;
    if(a.dataset.id===b.dataset.id&&a.dataset.t!==b.dataset.t){
-     a.classList.remove("selected");a.classList.add("matched");b.classList.add("matched");matchState.matched.add(a.dataset.id);bump(a.dataset.id,"meaning",true);matchState.selected=null;
+     a.classList.remove("selected");a.classList.add("matched");b.classList.add("matched");matchState.matched.add(a.dataset.id);markModeCoverage("match",a.dataset.id);bump(a.dataset.id,"meaning",true);matchState.selected=null;
      if(matchState.matched.size===6){clearInterval(matchState.timer);const sec=(performance.now()-matchState.start)/1000;if(!data.bestMatch||sec<data.bestMatch)data.bestMatch=sec;save();setTimeout(()=>renderMatchDone(sec),250)}
    }else{
      matchState.mistakes++;document.getElementById("mistakes").textContent=matchState.mistakes;bump(a.dataset.id,"meaning",false);a.classList.remove("selected");matchState.selected=b;b.classList.add("selected");
@@ -570,7 +569,7 @@ function gradeTest(){
    if(["choice","form"].includes(q.kind)){const r=document.querySelector('input[name="q'+i+'"]:checked');answer=r?r.value:""}
    else answer=(document.getElementById("q"+i)||{}).value||"";
    const ok=loose(answer)===loose(q.expected);
-   if(ok)score++;bump(q.w.id,q.skill,ok);details.push({q,ok});
+   markModeCoverage("test",q.w.id);if(ok)score++;bump(q.w.id,q.skill,ok);details.push({q,ok});
  });
  panel().innerHTML='<div class="panel-head"><div><h2>Результат Test</h2></div></div><div class="result-grid"><div class="result-box"><span class="muted">Score</span><b>'+score+' / 10</b></div><div class="result-box"><span class="muted">Accuracy</span><b>'+Math.round(score*10)+'%</b></div></div><div class="test-list" style="margin-top:18px">'+details.map(d=>'<div class="test-item"><b>'+(d.ok?"✓":"✗")+' '+esc(d.q.w.display)+'</b><div class="muted">'+esc(d.q.w.uk)+'</div></div>').join("")+'</div><div class="center-actions"><button class="btn" id="againTest">Новий тест</button></div>';
  document.getElementById("againTest").onclick=startTest;
