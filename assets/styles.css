@@ -12,7 +12,7 @@ a{color:inherit}
 button,input,select{font:inherit}
 button,select,input{min-height:46px}
 button{cursor:pointer}
-.site-header{background:linear-gradient(120deg,#5446ca,#3378d6);color:#fff}
+.site-header{background:linear-gradient(120deg,#5446ca,#3378d6);color:#fff;position:relative}
 .header-inner{max-width:1180px;margin:auto;padding:22px 20px 26px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:1.15rem}
 .brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#ffffff22;border:1px solid #ffffff35}
@@ -150,7 +150,7 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
 .study-word-header-inner{
   max-width:1180px;
   margin:0 auto;
-  padding:12px 120px 12px 18px;
+  padding:12px 18px;
   min-height:64px;
   display:flex;
   position:relative;
@@ -204,7 +204,7 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
 .study-subpage.page{padding-top:24px}
 
 @media(max-width:1100px){
-  .study-word-header-inner{padding:8px 100px 8px 12px;gap:6px}
+  .study-word-header-inner{padding:8px 12px;gap:6px}
   .study-word-header .brand span:last-child{display:none}
   .study-word-tabs{gap:5px;margin-left:0}
   .study-word-back,
@@ -222,14 +222,16 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
 
 /* Consistent top-level section navigation */
 .header-inner{position:relative}
-.topnav.section-home-nav{
+.site-header > .section-home-nav,
+.study-word-header > .section-home-nav{
   position:absolute;
-  right:20px;
+  right:max(20px,calc((100vw - 1180px)/2 + 20px));
   top:50%;
   transform:translateY(-50%);
-  margin-top:0;
+  margin:0;
 }
-.topnav.section-home-nav a{
+.site-header > .section-home-nav a,
+.study-word-header > .section-home-nav a{
   min-height:46px;
   display:flex;
   align-items:center;
@@ -241,13 +243,16 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
   background:transparent;
   text-decoration:none;
 }
-.topnav.section-home-nav a:hover,
-.topnav.section-home-nav a.active{
+.site-header > .section-home-nav a:hover,
+.site-header > .section-home-nav a.active,
+.study-word-header > .section-home-nav a:hover,
+.study-word-header > .section-home-nav a.active{
   background:#fff;
   color:#38366d;
 }
 @media(max-width:760px){
-  .topnav.section-home-nav{right:12px}
+  .site-header > .section-home-nav,
+  .study-word-header > .section-home-nav{right:12px}
 }
 
 
