@@ -33,7 +33,6 @@
 .mode-card.active{border-color:var(--violet);background:var(--violet-soft)}
 .mode-card.learn.active{border-color:var(--green);background:var(--green-soft)}
 .mode-card.match.active{border-color:var(--orange);background:var(--orange-soft)}
-.mode-card.test.active{border-color:var(--blue);background:var(--blue-soft)}
 .mode-card.phrases.active{border-color:var(--orange);background:var(--orange-soft)}
 .mode-card.dictionary.active{border-color:var(--rose);background:var(--rose-soft)}
 .stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:14px}
@@ -154,8 +153,7 @@
     <button class="mode-card" data-mode="recall"><strong>Написати слово</strong><span>Українська → Català</span></button><button class="mode-card match" data-mode="match"><strong>Match</strong><span>пари на швидкість</span></button>
     <button class="mode-card phrases" data-mode="phrase-choice"><strong>Обрати фразу</strong><span>Українська → варіанти</span></button>
     <button class="mode-card phrases" data-mode="phrase-write"><strong>Написати фразу</strong><span>Українська → Català</span></button>
-    <button class="mode-card phrases" data-mode="phrase-build"><strong>Скласти фразу</strong><span>слова в порядку</span></button>
-    <button class="mode-card test" data-mode="test"><strong>Test</strong><span>змішана перевірка</span></button>  </section>
+    <button class="mode-card phrases" data-mode="phrase-build"><strong>Скласти фразу</strong><span>слова в порядку</span></button></section>
 
   <section class="stats-row">
     <div class="stat-mini"><b id="totalStat">250</b><span>у вибірці</span></div>
@@ -216,13 +214,13 @@ const POS_UK={noun:"іменник",verb:"дієслово",adjective:"прик�
 function blankWord(){return {meaning:0,recall:0,seen:0,errors:0,streak:0,last:0,next:0}}
 let data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:{},bestMatch:null};
 if(!data.modeCoverage)data.modeCoverage={};
-for(const key of ["cards","meaning","recall","match","test"]){
+for(const key of ["cards","meaning","recall","match"]){
   if(!Array.isArray(data.modeCoverage[key]))data.modeCoverage[key]=[];
 }
 for(const w of WORDS) if(!data.words[w.id]) data.words[w.id]=blankWord();
 
 let mode="cards",selectedLevel="level1",selectedTopic="",weakOnly=false,cardIndex=0;
-let learnSession=null,matchState=null,testState=null,dictPage=0,dictSearch="";
+let learnSession=null,matchState=null,dictPage=0,dictSearch="";
 const PHRASE_BLOCKS=window.CATALAN_BLOCKS||[];
 const PHRASE_RECORD_KEY="catVocabularyPracticeV1";
 let phraseRecords=JSON.parse(localStorage.getItem(PHRASE_RECORD_KEY)||"[]");
@@ -286,7 +284,7 @@ function markModeCoverage(modeId,id){
 function exerciseProgress(modeId){
  const words=baseScope();
  if(!words.length)return 0;
- if(["cards","meaning","recall","match","test"].includes(modeId)){
+ if(["cards","meaning","recall","match"].includes(modeId)){
    const completed=new Set(data.modeCoverage[modeId]||[]);
    return Math.round(words.filter(w=>completed.has(w.id)).length/words.length*100);
  }
@@ -386,7 +384,6 @@ function modeRender(){
  if(mode==="cards")renderCards();
  else if(["meaning","recall"].includes(mode))startWordExercise(mode);
  else if(mode==="match")startMatch();
- else if(mode==="test")startTest();
  else if(["phrase-choice","phrase-write","phrase-build"].includes(mode))renderPhrasePractice(mode);
 }
 function selectMode(m){
@@ -538,42 +535,6 @@ function renderMatchDone(sec){
  panel().innerHTML='<div class="panel-head"><div><h2>Match завершено</h2></div></div><div class="result-grid"><div class="result-box"><span class="muted">Час</span><b>'+sec.toFixed(1)+' s</b></div><div class="result-box"><span class="muted">Best</span><b>'+(data.bestMatch?data.bestMatch.toFixed(1):"—")+' s</b></div><div class="result-box"><span class="muted">Помилки</span><b>'+matchState.mistakes+'</b></div></div><div class="center-actions"><button class="btn orange" id="againMatch">Грати ще</button></div>';
  document.getElementById("againMatch").onclick=startMatch;
 }
-
-function makeTestQuestion(w,i){
- const cycle=["choice","write","choice","write","choice","write","choice","write","choice","write"];
- let kind=cycle[i%cycle.length];
- if(kind==="choice")return{w,kind,skill:"meaning",expected:w.uk,options:translationOptions(w)};
- if(kind==="write")return{w,kind,skill:"recall",expected:w.word};
- return{w,kind:"choice",skill:"meaning",expected:w.uk,options:translationOptions(w)};
-}
-function startTest(){
- const pool=scopeWords();if(pool.length<10){renderEmpty();return}
- testState={qs:sample(pool,10).map(makeTestQuestion)};renderTest();
-}
-function renderTest(){
- panel().innerHTML='<div class="panel-head"><div><h2>Test</h2><span class="muted">10 змішаних запитань · без миттєвих підказок</span></div><button class="btn secondary" id="newTest">Новий тест</button></div><div class="test-list">'+testState.qs.map((q,i)=>testQuestionHtml(q,i)).join("")+'</div><div class="center-actions"><button class="btn" id="submitTest">Перевірити тест</button></div>';
- document.getElementById("newTest").onclick=startTest;document.getElementById("submitTest").onclick=gradeTest;
-}
-function radioOptions(i,opts){return '<div class="test-options">'+opts.map(o=>'<label class="test-option"><input type="radio" name="q'+i+'" value="'+esc(o)+'"> '+esc(o)+'</label>').join("")+'</div>'}
-function testQuestionHtml(q,i){
- const n=i+1;
- if(q.kind==="choice")return'<div class="test-item"><h3>'+n+'. '+esc(q.w.display)+'</h3>'+radioOptions(i,q.options)+'</div>';
- if(q.kind==="write")return'<div class="test-item"><h3>'+n+'. Напиши каталонською: '+esc(q.w.uk)+'</h3><input class="test-input" id="q'+i+'" autocomplete="off"></div>';
- return '<div class="test-item"><h3>'+n+'. '+esc(q.w.display)+'</h3>'+radioOptions(i,q.options)+'</div>';
-}
-function gradeTest(){
- let score=0,details=[];
- testState.qs.forEach((q,i)=>{
-   let answer="";
-   if(q.kind==="choice"){const r=document.querySelector('input[name="q'+i+'"]:checked');answer=r?r.value:""}
-   else answer=(document.getElementById("q"+i)||{}).value||"";
-   const ok=loose(answer)===loose(q.expected);
-   markModeCoverage("test",q.w.id);if(ok)score++;bump(q.w.id,q.skill,ok);details.push({q,ok});
- });
- panel().innerHTML='<div class="panel-head"><div><h2>Результат Test</h2></div></div><div class="result-grid"><div class="result-box"><span class="muted">Score</span><b>'+score+' / 10</b></div><div class="result-box"><span class="muted">Accuracy</span><b>'+Math.round(score*10)+'%</b></div></div><div class="test-list" style="margin-top:18px">'+details.map(d=>'<div class="test-item"><b>'+(d.ok?"✓":"✗")+' '+esc(d.q.w.display)+'</b><div class="muted">'+esc(d.q.w.uk)+'</div></div>').join("")+'</div><div class="center-actions"><button class="btn" id="againTest">Новий тест</button></div>';
- document.getElementById("againTest").onclick=startTest;
-}
-
 
 const ALL_PHRASES=PHRASE_BLOCKS.flatMap(b=>b.phrases.map(p=>({
  ca:p.ca,uk:p.uk,level:b.level,blockId:b.id,blockTitle:b.title
@@ -745,7 +706,7 @@ refreshStats();
 refreshModeProgress();
 const requestedMode=new URLSearchParams(location.search).get("mode");
 const normalizedMode=requestedMode==="phrases"?"phrase-choice":requestedMode;
-if(["phrase-choice","phrase-write","phrase-build","meaning","recall","match","test"].includes(normalizedMode)) selectMode(normalizedMode); else renderCards();
+if(["phrase-choice","phrase-write","phrase-build","meaning","recall","match"].includes(normalizedMode)) selectMode(normalizedMode); else renderCards();
 </script>
 </body>
 </html>
