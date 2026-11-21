@@ -249,22 +249,18 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
 }
 
 
-.study-word-home{
-  margin-left:auto;
-  min-height:46px;
-  padding:9px 13px;
-  border-radius:10px;
-  border:1px solid #ffffff30;
-  color:#eef2ff;
-  background:transparent;
-  text-decoration:none;
-  font-weight:750;
-  white-space:nowrap;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+
+.study-word-header .section-home-nav{
+  position:absolute;
+  right:20px;
+  top:50%;
+  transform:translateY(-50%);
+  margin:0;
 }
-.study-word-home:hover{background:#fff;color:#38366d}
+.study-word-header .study-word-header-inner{
+  padding-right:120px;
+}
 @media(max-width:1100px){
-  .study-word-home{min-height:40px;padding:7px 9px;font-size:.88rem}
+  .study-word-header .section-home-nav{right:12px}
+  .study-word-header .study-word-header-inner{padding-right:100px}
 }
