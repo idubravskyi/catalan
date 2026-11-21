@@ -148,9 +148,7 @@
   <section class="mode-grid-v2 flat-modes">
     <button class="mode-card active" data-mode="cards"><strong>Картки</strong><span>слово ↔ переклад</span></button>
     <button class="mode-card" data-mode="meaning"><strong>Значення</strong><span>обери переклад</span></button>
-    <button class="mode-card" data-mode="recall"><strong>Написати слово</strong><span>Українська → Català</span></button>
-    <button class="mode-card" data-mode="spell"><strong>Диктант</strong><span>слухай і пиши</span></button>
-    <button class="mode-card" data-mode="form"><strong>Форма</strong><span>артикль / частина мови</span></button>
+    <button class="mode-card" data-mode="recall"><strong>Написати слово</strong><span>Українська → Català</span></button>    <button class="mode-card" data-mode="form"><strong>Форма</strong><span>артикль / частина мови</span></button>
     <button class="mode-card" data-mode="context"><strong>Контекст</strong><span>тема / речення</span></button>
     <button class="mode-card match" data-mode="match"><strong>Match</strong><span>пари на швидкість</span></button>
     <button class="mode-card phrases" data-mode="phrase-choice"><strong>Обрати фразу</strong><span>Українська → варіанти</span></button>
@@ -305,7 +303,7 @@ function skillView(w){
 }
 function modeRender(){
  if(mode==="cards")renderCards();
- else if(["meaning","recall","spell","form","context"].includes(mode))startWordExercise(mode);
+ else if(["meaning","recall","form","context"].includes(mode))startWordExercise(mode);
  else if(mode==="match")startMatch();
  else if(mode==="test")startTest();
  else if(["phrase-choice","phrase-write","phrase-build"].includes(mode))renderPhrasePractice(mode);
@@ -447,7 +445,7 @@ function wireWordInput(w,answer,skill,isStrict){
  inp.onkeydown=e=>{if(e.key==="Enter")go()};
 }
 function renderWordExerciseSummary(){
- const names={meaning:"Значення",recall:"Написання",spell:"Диктант",form:"Форма",context:"Контекст"};
+ const names={meaning:"Значення",recall:"Написання",form:"Форма",context:"Контекст"};
  panel().innerHTML='<div class="panel-head"><div><h2>'+names[learnSession.task]+' завершено</h2><span class="muted">Результат сеансу</span></div></div>'+
  '<div class="result-grid"><div class="result-box"><span class="muted">Правильно</span><b>'+learnSession.correct+' / '+learnSession.total+'</b></div><div class="result-box"><span class="muted">Для повторення</span><b>'+baseScope().filter(w=>status(w.id)==="weak").length+'</b></div><div class="result-box"><span class="muted">Засвоєно</span><b>'+baseScope().filter(w=>status(w.id)==="known").length+'</b></div></div>'+
  '<div class="center-actions"><button class="btn green" id="againExercise">Повторити групу</button></div>';
@@ -694,7 +692,7 @@ updateTopics();
 refreshStats();
 const requestedMode=new URLSearchParams(location.search).get("mode");
 const normalizedMode=requestedMode==="phrases"?"phrase-choice":requestedMode;
-if(["phrase-choice","phrase-write","phrase-build","meaning","recall","spell","form","context","match","test","dictionary"].includes(normalizedMode)) selectMode(normalizedMode); else renderCards();
+if(["phrase-choice","phrase-write","phrase-build","meaning","recall","form","context","match","test","dictionary"].includes(normalizedMode)) selectMode(normalizedMode); else renderCards();
 </script>
 </body>
 </html>
