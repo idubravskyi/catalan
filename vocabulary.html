@@ -212,7 +212,6 @@ const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>{
 }));
 
 const STORE="catVocabularyAdaptiveV3";
-const SESSION_LEN=20;
 const SKILLS=["meaning","recall","spelling","form","context"];
 const SKILL_LABEL={meaning:"Meaning",recall:"Recall",spelling:"Spelling",form:"Form",context:"Context"};
 const POS_UK={noun:"іменник",verb:"дієслово",adjective:"прикметник",adverb:"прислівник",pronoun:"займенник",interjection:"вигук",number:"числівник",conjunction:"сполучник",preposition:"прийменник"};
@@ -364,19 +363,19 @@ function chooseWordForExercise(){
 }
 function startWordExercise(type){
  if(!scopeWords().length){renderEmpty();return}
- learnSession={n:0,correct:0,current:null,task:type,locked:false,used:new Set()};
+ learnSession={n:0,correct:0,current:null,task:type,locked:false,used:new Set(),total:scopeWords().length};
  nextWordExercise();
 }
 function nextWordExercise(){
- if(learnSession.n>=SESSION_LEN){renderWordExerciseSummary();return}
+ if(learnSession.n>=learnSession.total){renderWordExerciseSummary();return}
  const w=chooseWordForExercise();
  if(!w){renderEmpty();return}
  learnSession.current=w;learnSession.locked=false;
  renderWordExercise();
 }
 function exerciseHead(title,label){
- return '<div class="panel-head"><div><h2>'+title+'</h2><span class="muted">'+(learnSession.n+1)+' / '+SESSION_LEN+'</span></div><div class="chip">'+label+'</div></div>'+
- '<div class="progress-track"><span style="width:'+(learnSession.n/SESSION_LEN*100)+'%"></span></div>';
+ return '<div class="panel-head"><div><h2>'+title+'</h2><span class="muted">'+(learnSession.n+1)+' / '+learnSession.total+'</span></div><div class="chip">'+label+'</div></div>'+
+ '<div class="progress-track"><span style="width:'+(learnSession.n/learnSession.total*100)+'%"></span></div>';
 }
 function renderWordExercise(){
  const w=learnSession.current,t=learnSession.task;
@@ -450,8 +449,8 @@ function wireWordInput(w,answer,skill,isStrict){
 function renderWordExerciseSummary(){
  const names={meaning:"Значення",recall:"Написання",spell:"Диктант",form:"Форма",context:"Контекст"};
  panel().innerHTML='<div class="panel-head"><div><h2>'+names[learnSession.task]+' завершено</h2><span class="muted">Результат сеансу</span></div></div>'+
- '<div class="result-grid"><div class="result-box"><span class="muted">Правильно</span><b>'+learnSession.correct+' / '+SESSION_LEN+'</b></div><div class="result-box"><span class="muted">Для повторення</span><b>'+baseScope().filter(w=>status(w.id)==="weak").length+'</b></div><div class="result-box"><span class="muted">Засвоєно</span><b>'+baseScope().filter(w=>status(w.id)==="known").length+'</b></div></div>'+
- '<div class="center-actions"><button class="btn green" id="againExercise">Ще 20</button></div>';
+ '<div class="result-grid"><div class="result-box"><span class="muted">Правильно</span><b>'+learnSession.correct+' / '+learnSession.total+'</b></div><div class="result-box"><span class="muted">Для повторення</span><b>'+baseScope().filter(w=>status(w.id)==="weak").length+'</b></div><div class="result-box"><span class="muted">Засвоєно</span><b>'+baseScope().filter(w=>status(w.id)==="known").length+'</b></div></div>'+
+ '<div class="center-actions"><button class="btn green" id="againExercise">Повторити групу</button></div>';
  document.getElementById("againExercise").onclick=()=>startWordExercise(learnSession.task);
 }
 
