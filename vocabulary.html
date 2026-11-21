@@ -218,7 +218,7 @@ function blankWord(){return {meaning:0,recall:0,form:0,context:0,seen:0,errors:0
 let data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:{},bestMatch:null};
 for(const w of WORDS) if(!data.words[w.id]) data.words[w.id]=blankWord();
 
-let mode="cards",selectedLevel="level1",selectedTopic="all",weakOnly=false,cardIndex=0;
+let mode="cards",selectedLevel="level1",selectedTopic="",weakOnly=false,cardIndex=0;
 let learnSession=null,matchState=null,testState=null,dictPage=0,dictSearch="";
 const PHRASE_BLOCKS=window.CATALAN_BLOCKS||[];
 const PHRASE_RECORD_KEY="catVocabularyPracticeV1";
@@ -230,7 +230,7 @@ let phraseSeen=new Set();
 const levelSelect=document.getElementById("levelSelect");
 const topicSelect=document.getElementById("topicSelect");
 
-function save(){localStorage.setItem(STORE,JSON.stringify(data));refreshStats()}
+function save(){localStorage.setItem(STORE,JSON.stringify(data));refreshStats();updateTopics()}
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
 function loose(s){return stripArticle(String(s)).toLocaleLowerCase("ca").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").replace(/[.,!?;:]/g,"").trim().replace(/\s+/g," ")}
 function strict(s){return stripArticle(String(s)).toLocaleLowerCase("ca").replace(/[’]/g,"'").replace(/[.,!?;:]/g,"").trim().replace(/\s+/g," ")}
@@ -244,11 +244,19 @@ function scopeWords(){
  const base=baseScope();
  return weakOnly?base.filter(w=>status(w.id)==="weak"):base;
 }
+function topicProgress(topic){
+ const items=WORDS.filter(w=>(selectedLevel==="all"||w.level===selectedLevel)&&(topic==="all"||w.topic===topic));
+ if(!items.length)return 0;
+ const passed=items.filter(w=>(data.words[w.id]?.seen||0)>0).length;
+ return Math.round(passed/items.length*100);
+}
 function updateTopics(){
  const pool=WORDS.filter(w=>selectedLevel==="all"||w.level===selectedLevel);
- const topics=[...new Set(pool.map(w=>w.topic))].sort((a,b)=>a.localeCompare(b,"uk"));
- topicSelect.innerHTML='<option value="all">Усі теми</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("");
- if(!topics.includes(selectedTopic))selectedTopic="all";
+ const topics=[...new Set(pool.map(w=>w.topic))];
+ if(!selectedTopic||(!topics.includes(selectedTopic)&&selectedTopic!=="all"))selectedTopic=topics[0]||"all";
+ topicSelect.innerHTML=
+   '<option value="all">Усі теми · '+topicProgress("all")+'%</option>'+
+   topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+' · '+topicProgress(t)+'%</option>').join("");
  topicSelect.value=selectedTopic;
 }
 function refreshStats(){
@@ -670,7 +678,7 @@ function statusBadge(w){
  return'<span class="muted">Learning</span>';
 }
 
-levelSelect.onchange=()=>{selectedLevel=levelSelect.value;selectedTopic="all";weakOnly=false;phraseSeen.clear();document.getElementById("weakBtn").textContent="Слова для повторення";updateTopics();cardIndex=0;dictPage=0;refreshStats();modeRender()};
+levelSelect.onchange=()=>{selectedLevel=levelSelect.value;selectedTopic="";weakOnly=false;phraseSeen.clear();document.getElementById("weakBtn").textContent="Слова для повторення";updateTopics();cardIndex=0;dictPage=0;refreshStats();modeRender()};
 topicSelect.onchange=()=>{selectedTopic=topicSelect.value;weakOnly=false;phraseSeen.clear();document.getElementById("weakBtn").textContent="Слова для повторення";cardIndex=0;dictPage=0;refreshStats();modeRender()};
 document.getElementById("weakBtn").onclick=()=>{
  weakOnly=!weakOnly;
@@ -678,7 +686,7 @@ document.getElementById("weakBtn").onclick=()=>{
  document.getElementById("weakBtn").textContent=weakOnly?"Показати всі слова":"Слова для повторення";
  cardIndex=0;dictPage=0;refreshStats();modeRender();
 };
-document.getElementById("resetAll").onclick=()=>{if(confirm("Скинути весь локальний прогрес Study words на цьому пристрої?")){localStorage.removeItem(STORE);location.reload()}};
+document.getElementById("resetAll").onclick=()=>{if(confirm("Скинути весь локальний прогрес Study words на цьому пристрої?")){localStorage.removeItem(STORE);localStorage.removeItem(PHRASE_RECORD_KEY);location.reload()}};
 
 updateTopics();
 refreshStats();
