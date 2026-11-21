@@ -7,269 +7,378 @@
 <title>Catalan · Study words</title>
 <link rel="stylesheet" href="assets/styles.css">
 <style>
-.journey{max-width:980px;margin:0 auto}
-.lesson-top{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-bottom:16px}
-.lesson-top h1{margin:0;font-size:clamp(1.9rem,4vw,3rem)}
-.stage-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:16px 0 22px}
-.stage-dot{height:9px;border-radius:999px;background:#e2e6ef}
-.stage-dot.done{background:var(--green)}
-.stage-dot.current{background:var(--violet)}
-.stage-labels{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.82rem;margin-top:-14px;margin-bottom:18px}
-.lesson-card{min-height:470px;padding:28px}
-.lesson-kicker{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:850;color:var(--violet)}
-.lesson-title{font-size:clamp(1.6rem,4vw,2.35rem);margin:7px 0 5px}
-.lesson-sub{color:var(--muted);margin:0 0 22px}
-.word-card{border:1px solid var(--line);border-radius:24px;background:linear-gradient(150deg,#fff,#f4f2ff);padding:32px;text-align:center;min-height:310px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.word-ca{font-size:clamp(2.6rem,7vw,4.8rem);font-weight:900;line-height:1.05}
-.word-uk{font-size:1.35rem;margin:14px 0 6px}
-.example{margin-top:18px;padding:14px 18px;border-radius:14px;background:#fff;border:1px solid var(--line);max-width:620px;width:100%}
-.example .ca{font-weight:800;font-size:1.1rem}
-.example .uk{color:var(--muted);margin-top:3px}
-.meta-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.nav-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
-.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.match-col{display:grid;gap:10px}
-.match-btn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:13px 14px;text-align:left;font-weight:750}
-.match-btn.selected{border-color:var(--violet);background:var(--violet-soft)}
-.match-btn.matched{border-color:#b9e2d1;background:var(--green-soft);color:#166646}
-.recall-box{max-width:640px;margin:25px auto 0}
-.big-prompt{text-align:center;font-size:clamp(2rem,6vw,3.7rem);font-weight:900;margin:22px 0}
-.input-row{display:flex;gap:10px}
-.input-row input{flex:1;font-size:1.2rem}
-.context-sentence{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;margin:25px 0;text-align:center}
-.choice-stack{display:grid;gap:10px;max-width:680px;margin:0 auto}
-.choice-answer{border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px;text-align:left;font-weight:750}
-.choice-answer:hover{border-color:#aeb7cb}
-.choice-answer.ok{background:var(--green-soft);border-color:#b9e2d1;color:#166646}
-.choice-answer.bad{background:#fff0f0;border-color:#f0c7c7;color:#9a3131}
-.build-target{min-height:68px;border:2px dashed #cfd4df;border-radius:16px;padding:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fafbff}
-.build-bank{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.build-chip{border:1px solid #ccd3e1;background:#fff;border-radius:12px;padding:10px 12px;font-weight:750}
-.build-chip.used{opacity:.35}
-.challenge-card{background:linear-gradient(135deg,#f5f1ff,#eef7ff);border:1px solid #ddd8fa;border-radius:20px;padding:24px}
-.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:18px}
-.mini-score{border-radius:15px;padding:14px;background:#fff;border:1px solid var(--line)}
-.mini-score b{display:block;font-size:1.5rem}
-.mastery-table{width:100%;border-collapse:collapse;margin-top:18px}
-.mastery-table th,.mastery-table td{padding:9px;border-bottom:1px solid var(--line);text-align:left}
-.mastery-meter{display:flex;gap:3px}
-.mastery-meter span{width:18px;height:8px;border-radius:99px;background:#e4e7ee}
-.mastery-meter span.on{background:var(--green)}
-.feedback-inline{min-height:30px;text-align:center;font-weight:800;margin-top:12px}
-.feedback-inline.ok{color:var(--green)}
-.feedback-inline.bad{color:#a43838}
-.stage-counter{text-align:center;color:var(--muted);font-size:.9rem;margin-top:12px}
-.home-chip{display:inline-flex;align-items:center;gap:7px;text-decoration:none;padding:8px 11px;border-radius:10px;background:#ffffff20;border:1px solid #ffffff30}
-@media(max-width:700px){.match-grid{grid-template-columns:1fr}.lesson-card{padding:20px}.input-row{flex-direction:column}.stage-labels{display:none}}
+.vocab-app{max-width:1120px;margin:0 auto}
+.app-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.app-head h1{margin:0;font-size:clamp(2rem,5vw,3.2rem)}
+.topic-line{color:var(--muted);margin-top:4px}
+.mode-grid-v2{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.mode-card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px;text-align:left;min-height:112px;box-shadow:var(--shadow)}
+.mode-card strong{display:block;font-size:1.05rem;margin-bottom:5px}
+.mode-card span{color:var(--muted);font-size:.9rem}
+.mode-card.active{border-color:var(--violet);background:var(--violet-soft)}
+.mode-card.learn.active{border-color:var(--green);background:var(--green-soft)}
+.mode-card.match.active{border-color:var(--orange);background:var(--orange-soft)}
+.mode-card.test.active{border-color:var(--blue);background:var(--blue-soft)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat-mini{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 14px}
+.stat-mini b{font-size:1.45rem;display:block}
+.stat-mini span{color:var(--muted);font-size:.84rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:24px;min-height:500px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.panel-head h2{margin:0}
+.panel-tools{display:flex;gap:8px;flex-wrap:wrap}
+.progress-track{height:9px;background:#eceef5;border-radius:999px;overflow:hidden;margin:14px 0}
+.progress-track span{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--blue));width:0}
+.flash-stage{perspective:1100px;max-width:780px;margin:10px auto 0}
+.flash-v2{position:relative;min-height:330px;transform-style:preserve-3d;transition:transform .35s;cursor:pointer}
+.flash-v2.flipped{transform:rotateY(180deg)}
+.flash-side{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}
+.flash-front-v2{background:linear-gradient(145deg,#fff,#f3f0ff)}
+.flash-back-v2{transform:rotateY(180deg);background:linear-gradient(145deg,#fff,#eaf7f1)}
+.term{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:900;line-height:1.04}
+.translation{font-size:clamp(1.7rem,5vw,2.8rem);font-weight:850}
+.example-box{margin-top:18px;padding:13px 16px;border:1px solid var(--line);background:#fff;border-radius:14px;max-width:600px}
+.example-box b{display:block}
+.example-box small{color:var(--muted)}
+.center-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px}
+.learn-shell{max-width:780px;margin:0 auto}
+.task-kicker{text-transform:uppercase;letter-spacing:.08em;font-size:.79rem;font-weight:850;color:var(--violet)}
+.task-title{font-size:clamp(1.65rem,5vw,2.6rem);font-weight:900;line-height:1.12;margin:13px 0 20px;text-align:center}
+.task-sub{text-align:center;color:var(--muted);margin:-10px 0 22px}
+.answers{display:grid;gap:10px}
+.answer-btn{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;text-align:left;font-weight:750}
+.answer-btn:hover{border-color:#aeb7cb;background:#fafbff}
+.answer-btn.ok{background:var(--green-soft);border-color:#b9e2d1;color:#166646}
+.answer-btn.bad{background:#fff0f0;border-color:#f0c7c7;color:#9a3131}
+.answer-input-row{display:flex;gap:9px;max-width:650px;margin:0 auto}
+.answer-input-row input{flex:1;font-size:1.15rem}
+.feedback-v2{min-height:42px;padding-top:12px;text-align:center;font-weight:800}
+.feedback-v2.ok{color:var(--green)}
+.feedback-v2.bad{color:#a43838}
+.hint-line{text-align:center;color:var(--muted);min-height:28px;margin-top:4px}
+.word-bank-v2,.build-target-v2{display:flex;gap:8px;flex-wrap:wrap}
+.word-bank-v2{justify-content:center;margin:20px 0}
+.build-target-v2{min-height:64px;border:2px dashed #ccd3df;background:#fafbff;border-radius:15px;padding:11px;align-items:center}
+.word-chip-v2{border:1px solid #ccd3df;border-radius:11px;background:#fff;padding:9px 11px;font-weight:750}
+.word-chip-v2.used{opacity:.3}
+.skill-box{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}
+.skill-title{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.skill-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.skill{font-size:.75rem;color:var(--muted)}
+.skillbar{height:7px;border-radius:99px;background:#eceef5;overflow:hidden;margin-top:4px}
+.skillbar span{display:block;height:100%;background:var(--green)}
+.match-board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:900px;margin:0 auto}
+.match-tile{min-height:84px;border:1px solid var(--line);background:#fff;border-radius:15px;padding:12px;display:grid;place-items:center;text-align:center;font-weight:800}
+.match-tile.selected{border-color:var(--violet);background:var(--violet-soft)}
+.match-tile.matched{visibility:hidden}
+.match-top{display:flex;justify-content:center;gap:28px;align-items:center;margin:10px 0 20px}
+.match-clock{font-size:2rem;font-weight:900;font-variant-numeric:tabular-nums}
+.test-list{display:grid;gap:16px}
+.test-item{border:1px solid var(--line);border-radius:16px;padding:16px}
+.test-item h3{margin:0 0 10px;font-size:1.05rem}
+.test-options{display:grid;gap:7px}
+.test-option{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:9px}
+.test-input{width:100%;margin-top:0!important}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:18px}
+.result-box{border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff}
+.result-box b{font-size:1.5rem;display:block}
+.words-table{width:100%;border-collapse:collapse;margin-top:18px}
+.words-table th,.words-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+.mastery-dots{display:flex;gap:3px}
+.mastery-dots i{display:block;width:16px;height:7px;border-radius:99px;background:#e5e8ef}
+.mastery-dots i.on{background:var(--green)}
+.badge-due{display:inline-block;padding:4px 8px;border-radius:99px;background:var(--orange-soft);color:#9a5a18;font-size:.75rem;font-weight:800}
+.badge-ok{display:inline-block;padding:4px 8px;border-radius:99px;background:var(--green-soft);color:#166646;font-size:.75rem;font-weight:800}
+.notice-v2{padding:12px 14px;border-radius:13px;background:var(--blue-soft);border:1px solid #c9dff7;color:#245a9f;margin-bottom:14px}
+@media(max-width:850px){.mode-grid-v2{grid-template-columns:repeat(2,1fr)}.stats-row{grid-template-columns:repeat(2,1fr)}.match-board{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.panel{padding:17px}.answer-input-row{flex-direction:column}.skill-bars{grid-template-columns:1fr}.match-board{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px) and (orientation:landscape){.panel{min-height:540px}.mode-card{min-height:105px}}
 </style>
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
-    <nav class="topnav" aria-label="Навігація">
-      <a href="index.html">Home</a>
-      <a class="active" href="study.html">Study</a>
-      <a href="homework/">Homework</a>
-    </nav>
+    <nav class="topnav" aria-label="Навігація"><a href="index.html">Home</a><a class="active" href="study.html">Study</a><a href="homework/">Homework</a></nav>
   </div>
 </header>
 
 <main class="page">
-<div class="journey">
-  <div class="lesson-top">
-    <div>
-      <h1>Study words</h1>
-      <div class="muted">Level 1 · Дім · 10 слів</div>
-    </div>
-    <button class="btn secondary" id="resetBtn" type="button" title="Скинути цей урок">↺</button>
+<div class="vocab-app">
+  <div class="app-head">
+    <div><h1>Study words</h1><div class="topic-line">Prototype · Level 1 · Дім · 10 слів</div></div>
+    <div class="panel-tools"><button class="btn secondary" id="weakBtn">Слабкі слова</button><button class="btn secondary" id="resetAll" title="Скинути прогрес">↺</button></div>
   </div>
 
-  <div class="stage-strip" id="stageStrip"></div>
-  <div class="stage-labels"><span>Discover</span><span>Connect</span><span>Recall</span><span>Context</span><span>Collocations</span><span>Build</span><span>Challenge</span></div>
+  <section class="mode-grid-v2">
+    <button class="mode-card active" data-mode="cards"><strong>Flashcards</strong><span>Знайомство та повторення</span></button>
+    <button class="mode-card learn" data-mode="learn"><strong>Learn</strong><span>Адаптивні вправи</span></button>
+    <button class="mode-card match" data-mode="match"><strong>Match</strong><span>Пари на швидкість</span></button>
+    <button class="mode-card test" data-mode="test"><strong>Test</strong><span>Контроль знань</span></button>
+  </section>
 
-  <section class="card lesson-card" id="lessonCard"></section>
+  <section class="stats-row">
+    <div class="stat-mini"><b id="knownStat">0</b><span>засвоєно</span></div>
+    <div class="stat-mini"><b id="learningStat">10</b><span>в процесі</span></div>
+    <div class="stat-mini"><b id="weakStat">0</b><span>слабкі</span></div>
+    <div class="stat-mini"><b id="dueStat">10</b><span>до повторення</span></div>
+  </section>
+
+  <section class="panel" id="panel"></section>
 </div>
 </main>
 
 <script>
 const WORDS=[
- {id:"casa",display:"la casa",word:"casa",uk:"дім, будинок",type:"іменник · f",example:"La meva casa és petita.",exampleUk:"Мій будинок маленький.",related:["porta","finestra","habitació"]},
- {id:"porta",display:"la porta",word:"porta",uk:"двері",type:"іменник · f",example:"Tanco la porta.",exampleUk:"Я зачиняю двері.",related:["casa","habitació"]},
- {id:"finestra",display:"la finestra",word:"finestra",uk:"вікно",type:"іменник · f",example:"Obro la finestra.",exampleUk:"Я відчиняю вікно.",related:["casa","habitació"]},
- {id:"taula",display:"la taula",word:"taula",uk:"стіл",type:"іменник · f",example:"El llibre és sobre la taula.",exampleUk:"Книжка лежить на столі.",related:["cadira","cuina"]},
- {id:"cadira",display:"la cadira",word:"cadira",uk:"стілець",type:"іменник · f",example:"Sec a la cadira.",exampleUk:"Я сідаю на стілець.",related:["taula"]},
- {id:"habitacio",display:"l’habitació",word:"habitació",uk:"кімната",type:"іменник · f",example:"Entro a l’habitació.",exampleUk:"Я заходжу до кімнати.",related:["casa","porta","finestra"]},
- {id:"cuina",display:"la cuina",word:"cuina",uk:"кухня",type:"іменник · f",example:"La mare és a la cuina.",exampleUk:"Мама на кухні.",related:["taula"]},
- {id:"llit",display:"el llit",word:"llit",uk:"ліжко",type:"іменник · m",example:"Dormo al llit.",exampleUk:"Я сплю в ліжку.",related:["habitacio"]},
- {id:"obrir",display:"obrir",word:"obrir",uk:"відчиняти, відкривати",type:"дієслово",example:"Vull obrir la finestra.",exampleUk:"Я хочу відчинити вікно.",related:["finestra","porta"]},
- {id:"tancar",display:"tancar",word:"tancar",uk:"зачиняти, закривати",type:"дієслово",example:"Has de tancar la porta.",exampleUk:"Треба зачинити двері.",related:["porta","finestra"]}
+ {id:"casa",display:"la casa",word:"casa",uk:"дім, будинок",type:"noun",gender:"f",example:"La meva casa és petita.",exampleUk:"Мій будинок маленький.",context:"La meva ______ és petita.",contextAnswer:"casa",collocations:["anar a casa","ser a casa"],build:["La","meva","casa","és","petita."]},
+ {id:"porta",display:"la porta",word:"porta",uk:"двері",type:"noun",gender:"f",example:"Tanco la porta.",exampleUk:"Я зачиняю двері.",context:"Has de tancar la ______.",contextAnswer:"porta",collocations:["obrir la porta","tancar la porta"],build:["Tanco","la","porta."]},
+ {id:"finestra",display:"la finestra",word:"finestra",uk:"вікно",type:"noun",gender:"f",example:"Obro la finestra.",exampleUk:"Я відчиняю вікно.",context:"Obro la ______ perquè fa calor.",contextAnswer:"finestra",collocations:["obrir la finestra","tancar la finestra"],build:["Obro","la","finestra."]},
+ {id:"taula",display:"la taula",word:"taula",uk:"стіл",type:"noun",gender:"f",example:"El llibre és sobre la taula.",exampleUk:"Книжка лежить на столі.",context:"El llibre és sobre la ______.",contextAnswer:"taula",collocations:["posar la taula","sobre la taula"],build:["El","llibre","és","sobre","la","taula."]},
+ {id:"cadira",display:"la cadira",word:"cadira",uk:"стілець",type:"noun",gender:"f",example:"Sec a la cadira.",exampleUk:"Я сідаю на стілець.",context:"Sec a la ______.",contextAnswer:"cadira",collocations:["seure a la cadira","una cadira còmoda"],build:["Sec","a","la","cadira."]},
+ {id:"habitacio",display:"l’habitació",word:"habitació",uk:"кімната",type:"noun",gender:"f",example:"Entro a l’habitació.",exampleUk:"Я заходжу до кімнати.",context:"Entro a l’______.",contextAnswer:"habitació",collocations:["entrar a l’habitació","sortir de l’habitació"],build:["Entro","a","l’habitació."]},
+ {id:"cuina",display:"la cuina",word:"cuina",uk:"кухня",type:"noun",gender:"f",example:"La mare és a la cuina.",exampleUk:"Мама на кухні.",context:"La mare prepara el sopar a la ______.",contextAnswer:"cuina",collocations:["ser a la cuina","cuinar a la cuina"],build:["La","mare","és","a","la","cuina."]},
+ {id:"llit",display:"el llit",word:"llit",uk:"ліжко",type:"noun",gender:"m",example:"Dormo al llit.",exampleUk:"Я сплю в ліжку.",context:"A la nit dormo al ______.",contextAnswer:"llit",collocations:["anar al llit","dormir al llit"],build:["Dormo","al","llit."]},
+ {id:"obrir",display:"obrir",word:"obrir",uk:"відчиняти, відкривати",type:"verb",example:"Vull obrir la finestra.",exampleUk:"Я хочу відчинити вікно.",context:"Vull ______ la finestra.",contextAnswer:"obrir",collocations:["obrir la porta","obrir la finestra"],build:["Vull","obrir","la","finestra."]},
+ {id:"tancar",display:"tancar",word:"tancar",uk:"зачиняти, закривати",type:"verb",example:"Has de tancar la porta.",exampleUk:"Треба зачинити двері.",context:"Has de ______ la porta.",contextAnswer:"tancar",collocations:["tancar la porta","tancar la finestra"],build:["Has","de","tancar","la","porta."]}
 ];
 
-const STAGES=["Discover","Connect","Recall","Context","Collocations","Build","Challenge"];
-const STORE="catVocabularyJourneyPrototypeV1";
-let state=JSON.parse(localStorage.getItem(STORE)||"null")||{
- stage:0,discover:0,matches:[],recall:0,context:0,colloc:0,build:0,
- scores:{connect:0,recall:0,context:0,collocations:0,build:0,challenge:0},
- mastery:Object.fromEntries(WORDS.map(w=>[w.id,0])),completed:false
-};
+const STORE="catVocabularyAdaptiveV2";
+const SESSION_LEN=20;
+const SKILLS=["recognition","recall","spelling","context","usage"];
+const SKILL_LABEL={recognition:"Recognition",recall:"Recall",spelling:"Spelling",context:"Context",usage:"Usage"};
 
-function save(){localStorage.setItem(STORE,JSON.stringify(state))}
+function blankWord(){return {recognition:0,recall:0,spelling:0,context:0,usage:0,seen:0,errors:0,streak:0,last:0,next:0}}
+let data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:Object.fromEntries(WORDS.map(w=>[w.id,blankWord()])),bestMatch:null};
+for(const w of WORDS) if(!data.words[w.id]) data.words[w.id]=blankWord();
+let mode="cards",cardIndex=0,cardOrder=WORDS.map((_,i)=>i),learnSession=null,matchState=null,testState=null,weakOnly=false;
+
+function save(){localStorage.setItem(STORE,JSON.stringify(data));refreshStats()}
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
-function norm(s){return String(s).toLocaleLowerCase("ca").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").replace(/^(la|el|l'|l’|un|una)\s*/,"").trim()}
-function addMastery(id,n=1){state.mastery[id]=Math.min(5,(state.mastery[id]||0)+n)}
-function setStage(n){state.stage=n;save();render()}
-function nextStage(){setStage(Math.min(6,state.stage+1))}
-function stageHeader(kicker,title,sub){
- return '<div class="lesson-kicker">'+kicker+'</div><h2 class="lesson-title">'+title+'</h2><p class="lesson-sub">'+sub+'</p>';
+function loose(s){return String(s).toLocaleLowerCase("ca").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").replace(/[.,!?]/g,"").replace(/^(la|el|l'|l’|un|una)\s*/,"").trim().replace(/\s+/g," ")}
+function strict(s){return String(s).toLocaleLowerCase("ca").replace(/[’]/g,"'").replace(/[.,!?]/g,"").trim().replace(/\s+/g," ")}
+function average(id){const s=data.words[id];return SKILLS.reduce((a,k)=>a+s[k],0)/SKILLS.length}
+function status(id){const a=average(id),s=data.words[id];if(s.errors>=3&&a<3)return"weak";if(a>=4)return"known";return"learning"}
+function due(id){return !data.words[id].next||data.words[id].next<=Date.now()}
+function weakWords(){return WORDS.filter(w=>status(w.id)==="weak"||data.words[w.id].errors>=2)}
+function refreshStats(){
+ let known=0,learning=0,weak=0,dueN=0;
+ WORDS.forEach(w=>{const st=status(w.id);if(st==="known")known++;else learning++;if(st==="weak")weak++;if(due(w.id))dueN++});
+ document.getElementById("knownStat").textContent=known;
+ document.getElementById("learningStat").textContent=learning;
+ document.getElementById("weakStat").textContent=weak;
+ document.getElementById("dueStat").textContent=dueN;
 }
-function renderStrip(){
- const el=document.getElementById("stageStrip");
- el.innerHTML=STAGES.map((s,i)=>'<div class="stage-dot '+(i<state.stage?'done':i===state.stage?'current':'')+'"></div>').join("");
+function bump(id,skill,ok){
+ const s=data.words[id];s.seen++;s.last=Date.now();
+ if(ok){s[skill]=Math.min(5,s[skill]+1);s.streak++;const avg=average(id);const days=avg>=4?7:avg>=3?3:avg>=2?1:0;s.next=Date.now()+days*86400000;}
+ else{s.errors++;s.streak=0;s[skill]=Math.max(0,s[skill]-1);s.next=Date.now();}
+ save();
 }
-function render(){renderStrip();[renderDiscover,renderConnect,renderRecall,renderContext,renderColloc,renderBuild,renderChallenge][state.stage]()}
-function card(){return document.getElementById("lessonCard")}
+function speak(text){if(!("speechSynthesis" in window))return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text);u.lang="ca-ES";u.rate=.85;speechSynthesis.speak(u)}
+function panel(){return document.getElementById("panel")}
+function selectMode(m){
+ mode=m;weakOnly=false;
+ document.querySelectorAll(".mode-card").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));
+ if(m==="cards")renderCards();if(m==="learn")startLearn();if(m==="match")startMatch();if(m==="test")startTest();
+}
+document.querySelectorAll(".mode-card").forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
 
-function renderDiscover(){
- const i=Math.min(state.discover,WORDS.length-1),w=WORDS[i];
- card().innerHTML=stageHeader("1 · Discover","Знайомство зі словами","Переглянь 10 слів у контексті.")+
- '<div class="word-card"><div class="word-ca">'+esc(w.display)+'</div><div class="word-uk">'+esc(w.uk)+'</div>'+
- '<div class="meta-row"><span class="chip">'+esc(w.type)+'</span><span class="chip">'+(i+1)+' / '+WORDS.length+'</span></div>'+
- '<div class="example"><div class="ca">'+esc(w.example)+'</div><div class="uk">'+esc(w.exampleUk)+'</div></div></div>'+
- '<div class="nav-row"><button class="btn secondary" id="prevWord" '+(i===0?'disabled':'')+'>←</button>'+
- '<button class="btn" id="nextWord">'+(i===WORDS.length-1?'Перейти до Connect →':'Наступне →')+'</button></div>';
- document.getElementById("prevWord").onclick=()=>{state.discover=Math.max(0,i-1);save();renderDiscover()};
- document.getElementById("nextWord").onclick=()=>{addMastery(w.id); if(i===WORDS.length-1){nextStage()}else{state.discover=i+1;save();renderDiscover()}};
+function skillView(w){
+ const s=data.words[w.id];
+ return '<div class="skill-box"><div class="skill-title"><b>Профіль слова</b><span class="muted">'+(s.seen||0)+' відповідей</span></div><div class="skill-bars">'+
+ SKILLS.map(k=>'<div class="skill">'+SKILL_LABEL[k]+'<div class="skillbar"><span style="width:'+(s[k]*20)+'%"></span></div></div>').join("")+'</div></div>';
 }
 
-let selectedCa=null,selectedUk=null;
-const shuffledUk=[...WORDS].sort((a,b)=>["llit","casa","obrir","porta","cuina","cadira","finestra","tancar","habitacio","taula"].indexOf(a.id)-["llit","casa","obrir","porta","cuina","cadira","finestra","tancar","habitacio","taula"].indexOf(b.id));
-function renderConnect(){
- const done=new Set(state.matches);
- card().innerHTML=stageHeader("2 · Connect","З’єднай пари","Обери слово каталонською, а потім його українське значення.")+
- '<div class="match-grid"><div class="match-col">'+WORDS.map(w=>'<button class="match-btn ca '+(done.has(w.id)?'matched':'')+'" data-id="'+w.id+'" '+(done.has(w.id)?'disabled':'')+'>'+esc(w.display)+'</button>').join("")+'</div>'+
- '<div class="match-col">'+shuffledUk.map(w=>'<button class="match-btn uk '+(done.has(w.id)?'matched':'')+'" data-id="'+w.id+'" '+(done.has(w.id)?'disabled':'')+'>'+esc(w.uk)+'</button>').join("")+'</div></div>'+
- '<div class="feedback-inline" id="matchFeedback"></div><div class="stage-counter">'+done.size+' / '+WORDS.length+'</div>';
- document.querySelectorAll(".match-btn.ca:not(:disabled)").forEach(b=>b.onclick=()=>{selectedCa=b.dataset.id;document.querySelectorAll(".match-btn.ca").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");tryMatch()});
- document.querySelectorAll(".match-btn.uk:not(:disabled)").forEach(b=>b.onclick=()=>{selectedUk=b.dataset.id;document.querySelectorAll(".match-btn.uk").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");tryMatch()});
+function renderCards(){
+ const list=weakOnly&&weakWords().length?weakWords():WORDS;
+ if(cardIndex>=list.length)cardIndex=0;
+ const w=list[cardIndex];
+ panel().innerHTML='<div class="panel-head"><div><h2>Flashcards</h2><span class="muted">'+(cardIndex+1)+' / '+list.length+'</span></div><div class="panel-tools">'+
+ '<button class="btn secondary" id="shuffleCards">Перемішати</button><button class="btn secondary" id="speakCard">🔊</button></div></div>'+
+ (weakOnly?'<div class="notice-v2">Показуються тільки слова, які потребують більше практики.</div>':'')+
+ '<div class="flash-stage"><div class="flash-v2" id="flashV2"><div class="flash-side flash-front-v2"><div class="muted">Català</div><div class="term">'+esc(w.display)+'</div><div class="muted">Натисни, щоб перевернути</div></div>'+
+ '<div class="flash-side flash-back-v2"><div class="translation">'+esc(w.uk)+'</div><div class="example-box"><b>'+esc(w.example)+'</b><small>'+esc(w.exampleUk)+'</small></div></div></div></div>'+
+ '<div class="center-actions"><button class="btn secondary" id="prevCard">←</button><button class="btn" id="flipCard">Перевернути</button><button class="btn secondary" id="nextCard">→</button></div>'+
+ '<div class="center-actions"><button class="btn ghost" id="stillLearning">Ще вчу</button><button class="btn green" id="knowCard">✓ Знаю</button></div>'+skillView(w);
+ const flash=document.getElementById("flashV2");
+ const flip=()=>flash.classList.toggle("flipped");
+ flash.onclick=flip;document.getElementById("flipCard").onclick=flip;
+ document.getElementById("prevCard").onclick=()=>{cardIndex=(cardIndex-1+list.length)%list.length;renderCards()};
+ document.getElementById("nextCard").onclick=()=>{cardIndex=(cardIndex+1)%list.length;renderCards()};
+ document.getElementById("shuffleCards").onclick=()=>{cardIndex=Math.floor(Math.random()*list.length);renderCards()};
+ document.getElementById("speakCard").onclick=()=>speak(w.display);
+ document.getElementById("knowCard").onclick=()=>{bump(w.id,"recognition",true);cardIndex=(cardIndex+1)%list.length;renderCards()};
+ document.getElementById("stillLearning").onclick=()=>{bump(w.id,"recognition",false);cardIndex=(cardIndex+1)%list.length;renderCards()};
 }
-function tryMatch(){
- if(!selectedCa||!selectedUk)return;
- const fb=document.getElementById("matchFeedback");
- if(selectedCa===selectedUk){
-   if(!state.matches.includes(selectedCa)){state.matches.push(selectedCa);state.scores.connect++;addMastery(selectedCa)}
-   selectedCa=selectedUk=null;save();
-   if(state.matches.length===WORDS.length){setTimeout(nextStage,300)}else renderConnect();
- }else{
-   fb.textContent="Спробуй ще.";fb.className="feedback-inline bad";
-   selectedCa=selectedUk=null;
-   setTimeout(()=>{document.querySelectorAll(".match-btn").forEach(x=>x.classList.remove("selected"));fb.textContent=""},500);
+
+function chooseLearnWord(){
+ let pool=weakOnly&&weakWords().length?weakWords():WORDS.filter(w=>due(w.id));
+ if(!pool.length)pool=WORDS;
+ const scored=pool.map(w=>({w,score:average(w.id)+(Math.random()*.7)-(data.words[w.id].errors*.12)})).sort((a,b)=>a.score-b.score);
+ return scored[0].w;
+}
+function chooseTask(w){
+ const s=data.words[w.id];
+ if(s.recognition<2)return"choice";
+ if(s.recall<2)return"recall";
+ if(s.spelling<2)return"spell";
+ if(s.context<2)return"context";
+ if(s.usage<2)return Math.random()<.5?"collocation":"build";
+ const bag=["recall","spell","context","collocation","build","choice"];
+ return bag[Math.floor(Math.random()*bag.length)];
+}
+function startLearn(){
+ learnSession={n:0,correct:0,current:null,task:null,locked:false};
+ renderLearn();
+}
+function nextLearn(){
+ if(learnSession.n>=SESSION_LEN){renderLearnSummary();return}
+ const w=chooseLearnWord();learnSession.current=w;learnSession.task=chooseTask(w);learnSession.locked=false;renderLearnTask();
+}
+function renderLearn(){
+ panel().innerHTML='<div class="panel-head"><div><h2>Adaptive Learn</h2><span class="muted">Система підбирає вправу за слабким місцем слова.</span></div><div class="panel-tools"><button class="btn secondary" id="restartLearn">Новий сеанс</button></div></div><div class="notice-v2">20 коротких завдань. Помилкове слово повертається частіше, а тип вправи змінюється залежно від профілю знань.</div><div class="center-actions"><button class="btn green" id="beginLearn">Почати Learn</button></div>';
+ document.getElementById("beginLearn").onclick=nextLearn;document.getElementById("restartLearn").onclick=startLearn;
+}
+function learnHead(label){
+ return '<div class="panel-head"><div><h2>Learn</h2><span class="muted">'+(learnSession.n+1)+' / '+SESSION_LEN+'</span></div><div class="chip">'+label+'</div></div>'+
+ '<div class="progress-track"><span style="width:'+(learnSession.n/SESSION_LEN*100)+'%"></span></div>';
+}
+function distractors(w,field="uk"){
+ return [w,...WORDS.filter(x=>x.id!==w.id).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5).map(x=>field==="uk"?x.uk:x.display);
+}
+function renderLearnTask(){
+ const w=learnSession.current,t=learnSession.task;
+ if(t==="choice"){
+   panel().innerHTML=learnHead("Recognition")+'<div class="learn-shell"><div class="task-kicker">Обери переклад</div><div class="task-title">'+esc(w.display)+'</div><div class="answers">'+distractors(w,"uk").map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+   document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeChoice(b,b.dataset.a===w.uk,w,"recognition",w.uk));
+ }else if(t==="recall"){
+   inputTask(w,"Recall","Напиши каталонською",w.uk,w.word,"recall",false);
+ }else if(t==="spell"){
+   panel().innerHTML=learnHead("Spelling")+'<div class="learn-shell"><div class="task-kicker">Диктант</div><div class="task-title">Прослухай і напиши слово</div><div class="center-actions"><button class="btn secondary" id="playWord">🔊 Прослухати</button></div><div class="answer-input-row"><input id="answerInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Català"><button class="btn" id="checkInput">Перевірити</button></div><div class="hint-line" id="hint"></div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+   document.getElementById("playWord").onclick=()=>speak(w.display);setTimeout(()=>speak(w.display),200);wireInput(w,w.word,"spelling",true);
+ }else if(t==="context"){
+   const opts=distractors(w,"word");
+   panel().innerHTML=learnHead("Context")+'<div class="learn-shell"><div class="task-kicker">Слово в контексті</div><div class="task-title">'+esc(w.context)+'</div><div class="answers">'+opts.map(x=>'<button class="answer-btn" data-a="'+esc(x.replace(/^(la |el |l’|l')/,""))+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+   document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeChoice(b,loose(b.dataset.a)===loose(w.contextAnswer),w,"context",w.contextAnswer));
+ }else if(t==="collocation"){
+   const good=w.collocations[Math.floor(Math.random()*w.collocations.length)];
+   const wrong=WORDS.filter(x=>x.id!==w.id).flatMap(x=>x.collocations).sort(()=>Math.random()-.5).slice(0,3);
+   const opts=[good,...wrong].sort(()=>Math.random()-.5);
+   panel().innerHTML=learnHead("Usage")+'<div class="learn-shell"><div class="task-kicker">Collocation</div><div class="task-title">Яке поєднання природне для <u>'+esc(w.display)+'</u>?</div><div class="answers">'+opts.map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+   document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeChoice(b,b.dataset.a===good,w,"usage",good));
+ }else if(t==="build"){
+   renderBuildTask(w);
  }
 }
-
-const RECALL=["finestra","llit","casa","obrir","tancar"];
-function renderRecall(){
- const i=state.recall,id=RECALL[i],w=WORDS.find(x=>x.id===id);
- card().innerHTML=stageHeader("3 · Recall","Згадай без варіантів","Напиши каталонське слово самостійно.")+
- '<div class="recall-box"><div class="big-prompt">'+esc(w.uk)+'</div>'+
- '<div class="input-row"><input id="recallInput" autocomplete="off" autocapitalize="none" placeholder="Català"><button class="btn" id="checkRecall">Перевірити</button></div>'+
- '<div class="nav-row"><button class="btn ghost" id="hintRecall">Підказка</button><span></span></div>'+
- '<div class="feedback-inline" id="recallFeedback"></div><div class="stage-counter">'+(i+1)+' / '+RECALL.length+'</div></div>';
- const input=document.getElementById("recallInput");input.focus();
- document.getElementById("hintRecall").onclick=()=>{document.getElementById("recallFeedback").textContent="Починається: "+w.word.slice(0,Math.max(1,Math.ceil(w.word.length/3)))+"…";document.getElementById("recallFeedback").className="feedback-inline"};
- document.getElementById("checkRecall").onclick=()=>checkRecall(w);
- input.onkeydown=e=>{if(e.key==="Enter")checkRecall(w)};
+function gradeChoice(btn,ok,w,skill,correctText){
+ if(learnSession.locked)return;learnSession.locked=true;
+ document.querySelectorAll(".answer-btn").forEach(x=>x.disabled=true);btn.classList.add(ok?"ok":"bad");
+ const fb=document.getElementById("fb");fb.textContent=ok?"✓ Правильно":"Правильно: "+correctText;fb.className="feedback-v2 "+(ok?"ok":"bad");
+ bump(w.id,skill,ok);if(ok)learnSession.correct++;learnSession.n++;
+ setTimeout(nextLearn,650);
 }
-function checkRecall(w){
- const input=document.getElementById("recallInput"),fb=document.getElementById("recallFeedback");
- if(norm(input.value)===norm(w.word)){
-   fb.textContent="✓ "+w.display;fb.className="feedback-inline ok";state.scores.recall++;addMastery(w.id);save();
-   setTimeout(()=>{if(state.recall===RECALL.length-1)nextStage();else{state.recall++;save();renderRecall()}},500);
- }else{fb.textContent="Не зовсім. Спробуй ще раз.";fb.className="feedback-inline bad"}
+function inputTask(w,label,instruction,prompt,answer,skill,isStrict){
+ panel().innerHTML=learnHead(label)+'<div class="learn-shell"><div class="task-kicker">'+instruction+'</div><div class="task-title">'+esc(prompt)+'</div><div class="answer-input-row"><input id="answerInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Català"><button class="btn" id="checkInput">Перевірити</button></div><div class="hint-line" id="hint"></div><div class="center-actions"><button class="btn ghost" id="hintBtn">Підказка</button></div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+ document.getElementById("hintBtn").onclick=()=>document.getElementById("hint").textContent="Початок: "+w.word.slice(0,Math.max(1,Math.ceil(w.word.length/3)))+"…";
+ wireInput(w,answer,skill,isStrict);
+}
+function wireInput(w,answer,skill,isStrict){
+ const inp=document.getElementById("answerInput"),check=document.getElementById("checkInput");inp.focus();
+ const go=()=>{if(learnSession.locked)return;learnSession.locked=true;const ok=(isStrict?strict(inp.value):loose(inp.value))===(isStrict?strict(answer):loose(answer));const fb=document.getElementById("fb");fb.textContent=ok?"✓ "+w.display:"Правильно: "+w.display;fb.className="feedback-v2 "+(ok?"ok":"bad");bump(w.id,skill,ok);if(ok)learnSession.correct++;learnSession.n++;setTimeout(nextLearn,700)};
+ check.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};
+}
+function renderBuildTask(w){
+ const target=w.build.join(" ").replace(/\s+([.,!?])/g,"$1");
+ const pieces=w.build.map((x,i)=>({x,i})).sort(()=>Math.random()-.5),selected=[];
+ panel().innerHTML=learnHead("Usage")+'<div class="learn-shell"><div class="task-kicker">Build sentence</div><div class="task-title">'+esc(w.exampleUk)+'</div><div class="build-target-v2" id="buildTarget"></div><div class="word-bank-v2">'+pieces.map((p,j)=>'<button class="word-chip-v2" data-j="'+j+'">'+esc(p.x)+'</button>').join("")+'</div><div class="center-actions"><button class="btn secondary" id="clearBuild">Очистити</button><button class="btn" id="checkBuild">Перевірити</button></div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+ const buttons=[...document.querySelectorAll(".word-chip-v2")];
+ function paint(){document.getElementById("buildTarget").innerHTML=selected.map(j=>'<span class="chip">'+esc(pieces[j].x)+'</span>').join("")}
+ buttons.forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(selected.includes(j))return;selected.push(j);b.classList.add("used");paint()});
+ document.getElementById("clearBuild").onclick=()=>{selected.length=0;buttons.forEach(b=>b.classList.remove("used"));paint()};
+ document.getElementById("checkBuild").onclick=()=>{if(learnSession.locked)return;learnSession.locked=true;const made=selected.map(j=>pieces[j].x).join(" ").replace(/\s+([.,!?])/g,"$1");const ok=loose(made)===loose(target);const fb=document.getElementById("fb");fb.textContent=ok?"✓ "+target:"Правильно: "+target;fb.className="feedback-v2 "+(ok?"ok":"bad");bump(w.id,"usage",ok);if(ok)learnSession.correct++;learnSession.n++;setTimeout(nextLearn,800)};
+}
+function renderLearnSummary(){
+ panel().innerHTML='<div class="panel-head"><div><h2>Learn завершено</h2><span class="muted">Результат сеансу</span></div></div><div class="result-grid"><div class="result-box"><span class="muted">Правильно</span><b>'+learnSession.correct+' / '+SESSION_LEN+'</b></div><div class="result-box"><span class="muted">Слабкі слова</span><b>'+weakWords().length+'</b></div><div class="result-box"><span class="muted">Засвоєно</span><b>'+WORDS.filter(w=>status(w.id)==="known").length+'</b></div></div><div class="center-actions"><button class="btn green" id="againLearn">Ще один сеанс</button></div>'+masteryTable();
+ document.getElementById("againLearn").onclick=startLearn;
 }
 
-const CONTEXT=[
- {q:"Obro la ______ perquè fa calor.",a:"finestra",opts:["finestra","cadira","cuina","taula"]},
- {q:"A la nit dormo al ______.",a:"llit",opts:["llit","porta","taula","cuina"]},
- {q:"La mare prepara el sopar a la ______.",a:"cuina",opts:["cuina","finestra","cadira","porta"]},
- {q:"El llibre és sobre la ______.",a:"taula",opts:["taula","casa","porta","habitació"]},
- {q:"Entro a l’______ per buscar la motxilla.",a:"habitació",opts:["habitació","cadira","finestra","cuina"]}
-];
-function renderContext(){renderChoiceStage("4 · Context","Слово в реченні","Обери слово за змістом.",CONTEXT,state.context,"context")}
-const COLLOC=[
- {q:"seure a la ______",a:"cadira",opts:["cadira","porta","finestra","cuina"]},
- {q:"dormir al ______",a:"llit",opts:["llit","taula","porta","casa"]},
- {q:"cuinar a la ______",a:"cuina",opts:["cuina","cadira","finestra","habitació"]},
- {q:"obrir la ______",a:"finestra",opts:["finestra","taula","cadira","cuina"]},
- {q:"tancar la ______",a:"porta",opts:["porta","llit","taula","casa"]}
-];
-function renderColloc(){renderChoiceStage("5 · Collocations","Звичні поєднання","Обери слово, яке природно поєднується з фразою.",COLLOC,state.colloc,"collocations")}
-function renderChoiceStage(kicker,title,sub,data,index,scoreKey){
- const item=data[index];
- card().innerHTML=stageHeader(kicker,title,sub)+'<div class="context-sentence">'+esc(item.q)+'</div><div class="choice-stack">'+
- item.opts.map(o=>'<button class="choice-answer" data-v="'+esc(o)+'">'+esc(o)+'</button>').join("")+'</div>'+
- '<div class="feedback-inline" id="choiceFeedback"></div><div class="stage-counter">'+(index+1)+' / '+data.length+'</div>';
- document.querySelectorAll(".choice-answer").forEach(b=>b.onclick=()=>{
-   const ok=b.dataset.v===item.a;document.querySelectorAll(".choice-answer").forEach(x=>x.disabled=true);
-   b.classList.add(ok?"ok":"bad");const fb=document.getElementById("choiceFeedback");
-   fb.textContent=ok?"✓ Правильно":"Правильно: "+item.a;fb.className="feedback-inline "+(ok?"ok":"bad");
-   if(ok){state.scores[scoreKey]++;const w=WORDS.find(x=>x.word===item.a);if(w)addMastery(w.id)}
-   save();setTimeout(()=>{
-     if(index===data.length-1)nextStage();else{if(scoreKey==="context")state.context++;else state.colloc++;save();render()}
-   },650);
+function startMatch(){
+ const selected=WORDS.slice().sort(()=>Math.random()-.5).slice(0,6);
+ const tiles=selected.flatMap(w=>[{id:w.id,t:"ca",text:w.display},{id:w.id,t:"uk",text:w.uk}]).sort(()=>Math.random()-.5);
+ matchState={tiles,start:null,selected:null,matched:new Set(),timer:null,elapsed:0,mistakes:0};
+ renderMatch(tiles);
+}
+function renderMatch(tiles){
+ panel().innerHTML='<div class="panel-head"><div><h2>Match</h2><span class="muted">Знайди 6 пар якомога швидше.</span></div><button class="btn secondary" id="restartMatch">Заново</button></div><div class="match-top"><div><span class="muted">Час</span><div class="match-clock" id="clock">0.0</div></div><div><span class="muted">Помилки</span><div class="match-clock" id="mistakes">0</div></div></div><div class="match-board">'+tiles.map((t,i)=>'<button class="match-tile" data-i="'+i+'" data-id="'+t.id+'" data-t="'+t.t+'">'+esc(t.text)+'</button>').join("")+'</div><div class="feedback-v2" id="matchFb"></div>';
+ document.getElementById("restartMatch").onclick=startMatch;
+ const btns=[...document.querySelectorAll(".match-tile")];
+ btns.forEach(b=>b.onclick=()=>{
+   if(!matchState.start){matchState.start=performance.now();matchState.timer=setInterval(()=>{matchState.elapsed=(performance.now()-matchState.start)/1000;document.getElementById("clock").textContent=matchState.elapsed.toFixed(1)},100)}
+   if(b.classList.contains("selected"))return;
+   if(matchState.selected===null){matchState.selected=b;b.classList.add("selected");return}
+   const a=matchState.selected;
+   if(a.dataset.id===b.dataset.id&&a.dataset.t!==b.dataset.t){
+     a.classList.remove("selected");a.classList.add("matched");b.classList.add("matched");matchState.matched.add(a.dataset.id);bump(a.dataset.id,"recognition",true);matchState.selected=null;
+     if(matchState.matched.size===6){clearInterval(matchState.timer);const sec=((performance.now()-matchState.start)/1000);if(!data.bestMatch||sec<data.bestMatch)data.bestMatch=sec;save();setTimeout(()=>renderMatchDone(sec),300)}
+   }else{
+     matchState.mistakes++;document.getElementById("mistakes").textContent=matchState.mistakes;bump(a.dataset.id,"recognition",false);a.classList.remove("selected");matchState.selected=b;b.classList.add("selected");
+   }
  });
 }
+function renderMatchDone(sec){
+ panel().innerHTML='<div class="panel-head"><div><h2>Match завершено</h2></div></div><div class="result-grid"><div class="result-box"><span class="muted">Час</span><b>'+sec.toFixed(1)+' s</b></div><div class="result-box"><span class="muted">Best</span><b>'+(data.bestMatch?data.bestMatch.toFixed(1):"—")+' s</b></div><div class="result-box"><span class="muted">Помилки</span><b>'+matchState.mistakes+'</b></div></div><div class="center-actions"><button class="btn orange" id="againMatch">Грати ще</button></div>';
+ document.getElementById("againMatch").onclick=startMatch;
+}
 
-const BUILDS=[
- {words:["la","finestra","Obro"],answer:"Obro la finestra",uk:"Я відчиняю вікно."},
- {words:["llit","al","Dormo"],answer:"Dormo al llit",uk:"Я сплю в ліжку."},
- {words:["la","porta","Tanco"],answer:"Tanco la porta",uk:"Я зачиняю двері."}
-];
-let buildSelected=[];
-function renderBuild(){
- const i=state.build,item=BUILDS[i];buildSelected=[];
- card().innerHTML=stageHeader("6 · Build","Склади речення","Побудуй каталонське речення зі слів.")+
- '<div class="big-prompt" style="font-size:1.8rem">'+esc(item.uk)+'</div><div class="build-target" id="buildTarget"></div>'+
- '<div class="build-bank" id="buildBank">'+item.words.map((w,j)=>'<button class="build-chip" data-i="'+j+'">'+esc(w)+'</button>').join("")+'</div>'+
- '<div class="nav-row"><button class="btn secondary" id="clearBuild">Очистити</button><button class="btn" id="checkBuild">Перевірити</button></div>'+
- '<div class="feedback-inline" id="buildFeedback"></div><div class="stage-counter">'+(i+1)+' / '+BUILDS.length+'</div>';
- document.querySelectorAll(".build-chip").forEach(b=>b.onclick=()=>{if(b.classList.contains("used"))return;b.classList.add("used");buildSelected.push(b.dataset.i);refreshTarget(item)});
- document.getElementById("clearBuild").onclick=()=>{buildSelected=[];document.querySelectorAll(".build-chip").forEach(x=>x.classList.remove("used"));refreshTarget(item)};
- document.getElementById("checkBuild").onclick=()=>{const made=buildSelected.map(x=>item.words[+x]).join(" ");const fb=document.getElementById("buildFeedback");if(norm(made)===norm(item.answer)){fb.textContent="✓ "+item.answer;fb.className="feedback-inline ok";state.scores.build++;save();setTimeout(()=>{if(i===BUILDS.length-1)nextStage();else{state.build++;save();renderBuild()}},550)}else{fb.textContent="Перевір порядок слів.";fb.className="feedback-inline bad"}};
+function startTest(){
+ const qs=[];
+ const picked=WORDS.slice().sort(()=>Math.random()-.5);
+ for(let i=0;i<10;i++){
+   const w=picked[i%picked.length],type=["choice","write","context","spelling","choice"][i%5];
+   qs.push({w,type});
+ }
+ testState={qs,submitted:false};renderTest();
 }
-function refreshTarget(item){document.getElementById("buildTarget").innerHTML=buildSelected.map(i=>'<span class="chip">'+esc(item.words[+i])+'</span>').join("")}
+function renderTest(){
+ panel().innerHTML='<div class="panel-head"><div><h2>Test</h2><span class="muted">10 запитань · без миттєвих підказок</span></div><button class="btn secondary" id="newTest">Новий тест</button></div><div class="test-list">'+
+ testState.qs.map((q,i)=>testQuestion(q,i)).join("")+'</div><div class="center-actions"><button class="btn" id="submitTest">Перевірити тест</button></div>';
+ document.getElementById("newTest").onclick=startTest;document.getElementById("submitTest").onclick=gradeTest;
+ testState.qs.forEach((q,i)=>{const sp=document.getElementById("speakT"+i);if(sp)sp.onclick=()=>speak(q.w.display)});
+}
+function testQuestion(q,i){
+ if(q.type==="choice"){
+   const opts=distractors(q.w,"uk");
+   return '<div class="test-item" data-i="'+i+'"><h3>'+(i+1)+'. '+esc(q.w.display)+'</h3><div class="test-options">'+opts.map((o,j)=>'<label class="test-option"><input type="radio" name="q'+i+'" value="'+esc(o)+'"> '+esc(o)+'</label>').join("")+'</div></div>';
+ }
+ if(q.type==="write")return '<div class="test-item" data-i="'+i+'"><h3>'+(i+1)+'. Напиши каталонською: '+esc(q.w.uk)+'</h3><input class="test-input" id="q'+i+'" autocomplete="off"></div>';
+ if(q.type==="context")return '<div class="test-item" data-i="'+i+'"><h3>'+(i+1)+'. '+esc(q.w.context)+'</h3><input class="test-input" id="q'+i+'" autocomplete="off"></div>';
+ return '<div class="test-item" data-i="'+i+'"><h3>'+(i+1)+'. Диктант <button type="button" class="btn secondary" id="speakT'+i+'">🔊</button></h3><input class="test-input" id="q'+i+'" autocomplete="off" spellcheck="false"></div>';
+}
+function gradeTest(){
+ let score=0,details=[];
+ testState.qs.forEach((q,i)=>{
+   let answer="",ok=false,skill="recall";
+   if(q.type==="choice"){const r=document.querySelector('input[name="q'+i+'"]:checked');answer=r?r.value:"";ok=answer===q.w.uk;skill="recognition"}
+   else{answer=(document.getElementById("q"+i)||{}).value||"";if(q.type==="spelling"){ok=strict(answer)===strict(q.w.word);skill="spelling"}else if(q.type==="context"){ok=loose(answer)===loose(q.w.contextAnswer);skill="context"}else{ok=loose(answer)===loose(q.w.word);skill="recall"}}
+   if(ok)score++;bump(q.w.id,skill,ok);details.push({q,ok});
+ });
+ panel().innerHTML='<div class="panel-head"><div><h2>Результат Test</h2></div></div><div class="result-grid"><div class="result-box"><span class="muted">Score</span><b>'+score+' / 10</b></div><div class="result-box"><span class="muted">Accuracy</span><b>'+Math.round(score*10)+'%</b></div></div><div class="test-list" style="margin-top:18px">'+details.map((d,i)=>'<div class="test-item"><b>'+(d.ok?"✓":"✗")+' '+esc(d.q.w.display)+'</b><div class="muted">'+esc(d.q.w.uk)+'</div></div>').join("")+'</div><div class="center-actions"><button class="btn" id="againTest">Новий тест</button></div>';
+ document.getElementById("againTest").onclick=startTest;
+}
+function masteryTable(){
+ return '<table class="words-table"><thead><tr><th>Слово</th><th>Mastery</th><th>Статус</th></tr></thead><tbody>'+WORDS.map(w=>{const a=Math.round(average(w.id));const st=status(w.id);return '<tr><td><b>'+esc(w.display)+'</b><div class="muted">'+esc(w.uk)+'</div></td><td><div class="mastery-dots">'+[1,2,3,4,5].map(n=>'<i class="'+(a>=n?"on":"")+'"></i>').join("")+'</div></td><td><span class="'+(st==="known"?"badge-ok":"badge-due")+'">'+(st==="known"?"Known":st==="weak"?"Weak":"Learning")+'</span></td></tr>'}).join("")+'</tbody></table>';
+}
 
-function renderChallenge(){
- const total=10+5+5+3;
- const got=state.scores.connect+state.scores.recall+state.scores.context+state.scores.collocations+state.scores.build;
- card().innerHTML=stageHeader("7 · Challenge","Фінальний виклик","Останнє завдання — без готового варіанта відповіді.")+
- '<div class="challenge-card"><div class="prompt-label">Напиши каталонською</div><div class="context-sentence" style="text-align:left">Я відчиняю вікно, тому що мені спекотно.</div>'+
- '<input id="challengeInput" type="text" autocomplete="off" placeholder="Català"><div class="nav-row"><span></span><button class="btn" id="checkChallenge">Завершити урок</button></div>'+
- '<div class="feedback-inline" id="challengeFeedback"></div></div>';
- document.getElementById("challengeInput").focus();
- document.getElementById("checkChallenge").onclick=()=>{
-   const a=norm(document.getElementById("challengeInput").value),expected=norm("Obro la finestra perquè tinc calor");
-   const loose=a.includes("obro")&&a.includes("finestra")&&(a.includes("calor")||a.includes("fa calor"));
-   state.scores.challenge=loose?1:0;if(loose){addMastery("obrir");addMastery("finestra")}state.completed=true;save();
-   renderSummary();
- };
-}
-function renderSummary(){
- state.stage=6;save();renderStrip();
- const total=29,got=Object.values(state.scores).reduce((a,b)=>a+b,0);
- card().innerHTML=stageHeader("Урок завершено","Дім · результат",got+" / "+total+" правильних відповідей")+
- '<div class="score-grid">'+
- scoreBox("Connect",state.scores.connect+"/10")+scoreBox("Recall",state.scores.recall+"/5")+scoreBox("Context",state.scores.context+"/5")+
- scoreBox("Collocations",state.scores.collocations+"/5")+scoreBox("Build",state.scores.build+"/3")+scoreBox("Challenge",state.scores.challenge+"/1")+
- '</div><table class="mastery-table"><thead><tr><th>Слово</th><th>Знання</th></tr></thead><tbody>'+
- WORDS.map(w=>'<tr><td><strong>'+esc(w.display)+'</strong><div class="muted">'+esc(w.uk)+'</div></td><td><div class="mastery-meter">'+[1,2,3,4,5].map(n=>'<span class="'+((state.mastery[w.id]||0)>=n?'on':'')+'"></span>').join("")+'</div></td></tr>').join("")+
- '</tbody></table><div class="nav-row"><a class="btn secondary" href="study.html" style="text-decoration:none">← Study</a><button class="btn" id="repeatLesson">Повторити урок</button></div>';
- document.getElementById("repeatLesson").onclick=resetLesson;
-}
-function scoreBox(name,val){return '<div class="mini-score"><span class="muted">'+name+'</span><b>'+val+'</b></div>'}
-function resetLesson(){localStorage.removeItem(STORE);location.reload()}
-document.getElementById("resetBtn").onclick=()=>{if(confirm("Скинути прогрес цього уроку?"))resetLesson()};
-if(state.completed) renderSummary(); else render();
+document.getElementById("weakBtn").onclick=()=>{
+ weakOnly=!weakOnly;
+ document.getElementById("weakBtn").textContent=weakOnly?"Усі слова":"Слабкі слова";
+ if(weakOnly&&!weakWords().length){alert("Поки що слабких слів немає.");weakOnly=false;document.getElementById("weakBtn").textContent="Слабкі слова";return}
+ if(mode==="cards"){cardIndex=0;renderCards()}else if(mode==="learn")startLearn();
+};
+document.getElementById("resetAll").onclick=()=>{if(confirm("Скинути весь прогрес прототипу Study words?")){localStorage.removeItem(STORE);location.reload()}};
+
+refreshStats();
+renderCards();
 </script>
 </body>
 </html>
