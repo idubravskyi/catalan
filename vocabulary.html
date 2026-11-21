@@ -275,9 +275,7 @@ function topicProgress(topic){
    for(const type of ["choice","write","build"]){
      const done=new Set(
        phraseRecords
-         .filter(r=>r.mode===type&&
-           (selectedLevel==="all"||r.scopeLevel===selectedLevel||r.level===selectedLevel)&&
-           (topic==="all"||r.scopeTopic===topic))
+         .filter(r=>r.mode===type)
          .map(r=>r.phraseCa)
      );
      completed+=phrasePool.filter(p=>done.has(p.ca)).length;
@@ -304,9 +302,7 @@ function exerciseProgress(modeId){
    if(!pool.length)return 0;
    const completed=new Set(
      phraseRecords
-       .filter(r=>r.mode===type&&
-         (selectedLevel==="all"||r.scopeLevel===selectedLevel||r.level===selectedLevel)&&
-         (selectedTopic==="all"||r.scopeTopic===selectedTopic))
+       .filter(r=>r.mode===type)
        .map(r=>r.phraseCa)
    );
    return Math.round(pool.filter(p=>completed.has(p.ca)).length/pool.length*100);
