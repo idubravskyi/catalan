@@ -254,10 +254,38 @@ function scopeWords(){
  return weakOnly?base.filter(w=>status(w.id)==="weak"):base;
 }
 function topicProgress(topic){
- const items=WORDS.filter(w=>(selectedLevel==="all"||w.level===selectedLevel)&&(topic==="all"||w.topic===topic));
- if(!items.length)return 0;
- const passed=items.filter(w=>(data.words[w.id]?.seen||0)>0).length;
- return Math.round(passed/items.length*100);
+ const words=WORDS.filter(w=>(selectedLevel==="all"||w.level===selectedLevel)&&(topic==="all"||w.topic===topic));
+ if(!words.length)return 0;
+
+ let completed=0,total=0;
+ const wordModes=["cards","meaning","recall","form","match"];
+ for(const modeId of wordModes){
+   const done=new Set(data.modeCoverage[modeId]||[]);
+   completed+=words.filter(w=>done.has(w.id)).length;
+   total+=words.length;
+ }
+
+ const allowedLevel=selectedLevel==="all"?null:selectedLevel;
+ const phrasePool=ALL_PHRASES
+   .filter(p=>!allowedLevel||p.level===allowedLevel)
+   .map(p=>({...p,matchedWords:words.filter(w=>phraseContainsWord(p,w))}))
+   .filter(p=>p.matchedWords.length>0);
+
+ if(phrasePool.length){
+   for(const type of ["choice","write","build"]){
+     const done=new Set(
+       phraseRecords
+         .filter(r=>r.mode===type&&
+           (selectedLevel==="all"||r.scopeLevel===selectedLevel||r.level===selectedLevel)&&
+           (topic==="all"||r.scopeTopic===topic))
+         .map(r=>r.phraseCa)
+     );
+     completed+=phrasePool.filter(p=>done.has(p.ca)).length;
+     total+=phrasePool.length;
+   }
+ }
+
+ return total?Math.round(completed/total*100):0;
 }
 function markModeCoverage(modeId,id){
  if(!data.modeCoverage[modeId])data.modeCoverage[modeId]=[];
