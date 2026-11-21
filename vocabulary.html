@@ -210,11 +210,11 @@ const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>{
 }));
 
 const STORE="catVocabularyAdaptiveV3";
-const SKILLS=["meaning","recall","spelling","form","context"];
-const SKILL_LABEL={meaning:"Meaning",recall:"Recall",spelling:"Spelling",form:"Form",context:"Context"};
+const SKILLS=["meaning","recall","form","context"];
+const SKILL_LABEL={meaning:"Meaning",recall:"Recall",form:"Form",context:"Context"};
 const POS_UK={noun:"іменник",verb:"дієслово",adjective:"прикметник",adverb:"прислівник",pronoun:"займенник",interjection:"вигук",number:"числівник",conjunction:"сполучник",preposition:"прийменник"};
 
-function blankWord(){return {meaning:0,recall:0,spelling:0,form:0,context:0,seen:0,errors:0,streak:0,last:0,next:0}}
+function blankWord(){return {meaning:0,recall:0,form:0,context:0,seen:0,errors:0,streak:0,last:0,next:0}}
 let data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:{},bestMatch:null};
 for(const w of WORDS) if(!data.words[w.id]) data.words[w.id]=blankWord();
 
@@ -383,11 +383,6 @@ function renderWordExercise(){
    document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeWordChoice(b,b.dataset.a===w.uk,w,"meaning",w.uk));
  }else if(t==="recall"){
    renderWordInput(w,"Написання","Напиши каталонською",w.uk,w.word,"recall",false);
- }else if(t==="spell"){
-   panel().innerHTML=exerciseHead("Диктант","Spelling")+'<div class="learn-shell"><div class="task-kicker">Прослухай і напиши слово</div><div class="task-title">🔊</div><div class="center-actions"><button class="btn secondary" id="playWord">Прослухати ще раз</button></div><div class="answer-input-row"><input id="answerInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Català"><button class="btn" id="checkInput">Перевірити</button></div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
-   document.getElementById("playWord").onclick=()=>speak(w.display);
-   setTimeout(()=>speak(w.display),180);
-   wireWordInput(w,w.word,"spelling",true);
  }else if(t==="form"){
    const q=formOptions(w);
    panel().innerHTML=exerciseHead("Форма слова","Form")+'<div class="learn-shell"><div class="task-kicker">'+esc(q.label)+'</div><div class="task-title">'+esc(w.word)+'</div><div class="answers">'+q.options.map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
@@ -422,7 +417,7 @@ function gradeWordChoice(btn,ok,w,skill,correctText){
  setTimeout(nextWordExercise,650);
 }
 function renderWordInput(w,title,instruction,prompt,answer,skill,isStrict){
- panel().innerHTML=exerciseHead(title,skill==="recall"?"Recall":"Spelling")+'<div class="learn-shell"><div class="task-kicker">'+instruction+'</div><div class="task-title">'+esc(prompt)+'</div><div class="answer-input-row"><input id="answerInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Català"><button class="btn" id="checkInput">Перевірити</button></div><div class="hint-line" id="hint"></div><div class="center-actions"><button class="btn ghost" id="hintBtn">Підказка</button></div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+ panel().innerHTML=exerciseHead(title,"Recall")+'<div class="learn-shell"><div class="task-kicker">'+instruction+'</div><div class="task-title">'+esc(prompt)+'</div><div class="answer-input-row"><input id="answerInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Català"><button class="btn" id="checkInput">Перевірити</button></div><div class="hint-line" id="hint"></div><div class="center-actions"><button class="btn ghost" id="hintBtn">Підказка</button></div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
  document.getElementById("hintBtn").onclick=()=>document.getElementById("hint").textContent="Початок: "+w.word.slice(0,Math.max(1,Math.ceil(w.word.length/3)))+"…";
  wireWordInput(w,answer,skill,isStrict);
 }
@@ -481,12 +476,11 @@ function renderMatchDone(sec){
 }
 
 function makeTestQuestion(w,i){
- const cycle=["choice","write","spell","form","topic","choice","write","form","topic","spell"];
+ const cycle=["choice","write","form","topic","choice","write","form","topic","choice","write"];
  let kind=cycle[i%cycle.length];
  if(w.rich&&i===4)kind="context";
  if(kind==="choice")return{w,kind,skill:"meaning",expected:w.uk,options:translationOptions(w)};
  if(kind==="write")return{w,kind,skill:"recall",expected:w.word};
- if(kind==="spell")return{w,kind,skill:"spelling",expected:w.word};
  if(kind==="form"){const q=formOptions(w);return{w,kind,skill:"form",expected:q.expected,label:q.label,options:q.options}}
  if(kind==="context")return{w,kind,skill:"context",expected:w.rich.answer,prompt:w.rich.context};
  return{w,kind:"topic",skill:"context",expected:w.topic,options:topicOptions(w)};
@@ -498,14 +492,12 @@ function startTest(){
 function renderTest(){
  panel().innerHTML='<div class="panel-head"><div><h2>Test</h2><span class="muted">10 змішаних запитань · без миттєвих підказок</span></div><button class="btn secondary" id="newTest">Новий тест</button></div><div class="test-list">'+testState.qs.map((q,i)=>testQuestionHtml(q,i)).join("")+'</div><div class="center-actions"><button class="btn" id="submitTest">Перевірити тест</button></div>';
  document.getElementById("newTest").onclick=startTest;document.getElementById("submitTest").onclick=gradeTest;
- testState.qs.forEach((q,i)=>{const sp=document.getElementById("speakT"+i);if(sp)sp.onclick=()=>speak(q.w.display)});
 }
 function radioOptions(i,opts){return '<div class="test-options">'+opts.map(o=>'<label class="test-option"><input type="radio" name="q'+i+'" value="'+esc(o)+'"> '+esc(o)+'</label>').join("")+'</div>'}
 function testQuestionHtml(q,i){
  const n=i+1;
  if(q.kind==="choice")return'<div class="test-item"><h3>'+n+'. '+esc(q.w.display)+'</h3>'+radioOptions(i,q.options)+'</div>';
  if(q.kind==="write")return'<div class="test-item"><h3>'+n+'. Напиши каталонською: '+esc(q.w.uk)+'</h3><input class="test-input" id="q'+i+'" autocomplete="off"></div>';
- if(q.kind==="spell")return'<div class="test-item"><h3>'+n+'. Диктант <button type="button" class="btn secondary" id="speakT'+i+'">🔊</button></h3><input class="test-input" id="q'+i+'" autocomplete="off" spellcheck="false"></div>';
  if(q.kind==="form")return'<div class="test-item"><h3>'+n+'. '+esc(q.label)+': '+esc(q.w.word)+'</h3>'+radioOptions(i,q.options)+'</div>';
  if(q.kind==="context")return'<div class="test-item"><h3>'+n+'. '+esc(q.prompt)+'</h3><input class="test-input" id="q'+i+'" autocomplete="off"></div>';
  return'<div class="test-item"><h3>'+n+'. До якої теми належить '+esc(q.w.display)+'?</h3>'+radioOptions(i,q.options)+'</div>';
@@ -516,7 +508,7 @@ function gradeTest(){
    let answer="";
    if(["choice","form","topic"].includes(q.kind)){const r=document.querySelector('input[name="q'+i+'"]:checked');answer=r?r.value:""}
    else answer=(document.getElementById("q"+i)||{}).value||"";
-   const ok=(q.kind==="spell"?strict(answer):loose(answer))===(q.kind==="spell"?strict(q.expected):loose(q.expected));
+   const ok=loose(answer)===loose(q.expected);
    if(ok)score++;bump(q.w.id,q.skill,ok);details.push({q,ok});
  });
  panel().innerHTML='<div class="panel-head"><div><h2>Результат Test</h2></div></div><div class="result-grid"><div class="result-box"><span class="muted">Score</span><b>'+score+' / 10</b></div><div class="result-box"><span class="muted">Accuracy</span><b>'+Math.round(score*10)+'%</b></div></div><div class="test-list" style="margin-top:18px">'+details.map(d=>'<div class="test-item"><b>'+(d.ok?"✓":"✗")+' '+esc(d.q.w.display)+'</b><div class="muted">'+esc(d.q.w.uk)+'</div></div>').join("")+'</div><div class="center-actions"><button class="btn" id="againTest">Новий тест</button></div>';
