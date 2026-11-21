@@ -260,3 +260,19 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
     font-size:.9rem;
   }
 }
+
+/* Header layout hardening */
+.header-inner{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+}
+.header-inner>.global-home,
+.study-word-header-inner>.global-home{
+  display:inline-flex!important;
+  width:auto!important;
+  max-width:max-content!important;
+  flex:0 0 auto!important;
+  margin-left:auto!important;
+  align-self:center!important;
+}
