@@ -103,3 +103,39 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
 @media(min-width:900px){.split{grid-template-columns:320px 1fr}.sticky{position:sticky;top:18px;align-self:start}}
 @media(max-width:620px){.flashcard{min-height:290px}.block-row{grid-template-columns:1fr}.header-title{font-size:2.35rem}}
 @media(min-width:900px) and (orientation:landscape){body{font-size:17px}.page{padding:28px 20px 52px}.flashcard{min-height:360px}}
+
+
+/* Study words section navigation */
+.study-section-nav{
+  position:sticky;top:0;z-index:40;
+  background:rgba(246,247,251,.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.study-section-nav-inner{
+  max-width:1180px;margin:0 auto;padding:10px 18px;
+  display:flex;align-items:center;gap:10px;overflow-x:auto;
+}
+.study-section-back{
+  flex:0 0 auto;text-decoration:none;color:var(--muted);font-weight:750;
+  padding:9px 11px;border-radius:11px;
+}
+.study-section-back:hover{background:#fff;color:var(--ink)}
+.study-tabs{
+  display:flex;gap:6px;padding:4px;background:#e9ecf3;border-radius:14px;
+  min-width:max-content;
+}
+.study-tabs a{
+  text-decoration:none;padding:9px 14px;border-radius:10px;
+  color:#536075;font-weight:800;white-space:nowrap;
+}
+.study-tabs a:hover{background:#f7f8fb;color:var(--ink)}
+.study-tabs a.active{
+  background:#fff;color:var(--ink);
+  box-shadow:0 3px 10px rgba(34,46,80,.10);
+}
+@media(max-width:620px){
+  .study-section-nav-inner{padding:8px 12px;gap:6px}
+  .study-section-back{padding:8px}
+  .study-tabs a{padding:8px 11px}
+}
