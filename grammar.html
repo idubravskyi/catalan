@@ -426,6 +426,63 @@ summary{
 }
 
 </style>
+
+<style id="grammar-v2-style">
+:root{--gv:#6757e8;--gvs:#f0edff;--ggs:#eaf8f2;--grs:#fff0f0;--gas:#fff7e7}
+.grammar-v2-page{max-width:1180px;margin:0 auto;padding:24px 18px 48px}
+.grammar-v2-title{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.grammar-v2-title h1{margin:0;font-size:clamp(2.4rem,5vw,3.5rem);line-height:1;letter-spacing:-.035em}
+.grammar-v2-summary{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.grammar-v2-summary span{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 11px;color:var(--muted);font-size:.86rem}
+.grammar-v2-summary b{color:var(--ink)}
+.grammar-v2-summary button{min-height:40px;padding:7px 11px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.grammar-v2-topics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.g-topic{position:relative;min-height:94px;padding:13px 13px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;color:var(--ink);box-shadow:var(--shadow)}
+.g-topic:hover{border-color:#b5acf7;background:#fbfaff}
+.g-topic.active{border-color:var(--gv);background:var(--gvs)}
+.g-topic strong{display:block;padding-right:42px;font-size:.95rem;line-height:1.18;margin-bottom:8px}
+.g-topic small{display:block;color:var(--muted);font-size:.74rem;line-height:1.2}
+.g-topic-progress{position:absolute;top:9px;right:9px;min-width:38px;padding:3px 7px;border-radius:999px;background:#eef1f6;color:#5e6b80;font-size:.69rem;font-weight:850;text-align:center}
+.g-topic.active .g-topic-progress{background:#fff;color:#4b3fc5}
+.grammar-v2-lesson{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:24px}
+.grammar-v2-lesson-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
+.grammar-v2-lesson-head h2{margin:0 0 4px;font-size:1.75rem}
+.grammar-v2-lesson-head p{margin:0;color:var(--muted)}
+#gLessonCount,#gProgress{white-space:nowrap;color:var(--muted);font-weight:750}
+.grammar-v2-theory{border:1px solid #e3defc;background:#faf9ff;border-radius:18px;padding:18px;margin-bottom:18px}
+.grammar-v2-theory h3{margin:0 0 10px;font-size:1rem;color:#4137a8}
+.grammar-v2-theory ul{display:grid;gap:8px;margin:0;padding-left:20px}
+.grammar-v2-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.g-example{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px}
+.g-example b{display:block;margin-bottom:3px}
+.g-example span{display:block;color:var(--muted);font-size:.84rem}
+.grammar-v2-exercise{border-top:1px solid var(--line);padding-top:20px}
+.grammar-v2-exercise-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+#gType{display:inline-flex;padding:5px 9px;border-radius:999px;background:#eaf2ff;color:#2e63ad;font-size:.76rem;font-weight:800}
+.grammar-v2-question{font-size:clamp(1.35rem,3vw,2rem);font-weight:800;line-height:1.25;margin:12px 0 18px}
+.grammar-v2-help{color:var(--muted);margin:-8px 0 16px}
+.g-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.g-option{min-height:52px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);padding:11px 13px;text-align:left;font-weight:700}
+.g-option:hover{border-color:#a99df5;background:#fbfaff}
+.g-option.selected{border-color:var(--gv);background:var(--gvs);color:#4036a7}
+.g-answer-row input{width:100%;min-height:50px;border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:#fff;color:var(--ink)}
+.g-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.g-chip{min-height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:8px 11px}
+.g-chip:disabled{opacity:.35}
+.g-target{min-height:58px;border:2px dashed #cfd6e4;border-radius:14px;padding:12px;background:#fafbfe;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.g-target span{background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 9px}
+.grammar-v2-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.grammar-v2-actions button{min-height:46px;border-radius:12px;padding:10px 15px;font-weight:800}
+.g-primary{border:1px solid var(--gv);background:var(--gv);color:#fff}
+.g-secondary{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.grammar-v2-feedback{display:none;margin-top:14px;padding:13px 14px;border-radius:13px;border:1px solid var(--line)}
+.grammar-v2-feedback.show{display:block}
+.grammar-v2-feedback.ok{background:var(--ggs);color:#0d6d4e;border-color:#bfe4d5}
+.grammar-v2-feedback.bad{background:var(--grs);color:#993939;border-color:#efc9c9}
+.grammar-v2-feedback.info{background:var(--gas);color:#825811;border-color:#ead7ae}
+@media(max-width:980px){.grammar-v2-topics{grid-template-columns:repeat(3,minmax(0,1fr))}.grammar-v2-examples{grid-template-columns:1fr}}
+@media(max-width:760px){.grammar-v2-page{padding:18px 12px 38px}.grammar-v2-title{align-items:flex-start;flex-direction:column}.grammar-v2-summary{justify-content:flex-start}.grammar-v2-topics{grid-template-columns:repeat(2,minmax(0,1fr))}.grammar-v2-lesson{padding:17px}.g-options{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="study-word-header">
@@ -437,174 +494,53 @@ summary{
   </div>
 </header>
 
-<main class="grammar-page">
-  <div class="grammar-page-title"><h1>Граматика</h1></div>
-  <div class="grammar-layout">
-  <aside class="card">
-    <h2>Основи граматики</h2>
-    <p class="muted">Невеликий базовий набір слів і фраз використовується тільки як матеріал для граматичних вправ.</p>
 
-    <select id="levelSelect" class="hidden" aria-hidden="true">
-      <option value="core">Основи</option>
-    </select>
-    <select id="blockSelect" class="hidden" aria-hidden="true">
-      <option value="grammar_core">Основи</option>
-    </select>
-    <p class="hidden" id="blockDescription"></p>
-    <button class="hidden" id="studyMode" type="button">Вивчити слова</button>
-    <button class="hidden" id="practiceMode" type="button">Практика</button>
+<main class="grammar-v2-page">
+  <div class="grammar-v2-title">
+    <h1>Граматика</h1>
+    <div class="grammar-v2-summary">
+      <span><b id="gTopicsDone">0 / 9</b> тем</span>
+      <span><b id="gTasksDone">0 / 0</b> вправ</span>
+      <span><b id="gWeakCount">0</b> до повторення</span>
+      <button id="gReset" title="Скинути прогрес">↺</button>
+    </div>
+  </div>
 
-    <div id="grammarControls">
-      <label for="personSelect"><b>Граматична особа</b></label>
-      <select id="personSelect">
-        <option value="random">Випадково — всі особи</option>
-        <option value="jo">jo</option>
-        <option value="tu">tu</option>
-        <option value="ell">ell / ella</option>
-        <option value="nosaltres">nosaltres</option>
-        <option value="vosaltres">vosaltres</option>
-        <option value="ells">ells / elles</option>
-      </select>
+  <section class="grammar-v2-topics" id="gTopicGrid"></section>
 
-      <h3>Теми</h3>
-      <div class="lesson-group">
-        <div class="lesson-group-title">Модальні конструкції</div>
-        <button class="lesson" data-lesson="modal">He de / Puc / Vull</button>
+  <section class="grammar-v2-lesson">
+    <div class="grammar-v2-lesson-head">
+      <div>
+        <h2 id="gTopicTitle"></h2>
+        <p id="gTopicSubtitle"></p>
       </div>
-
-      <div class="lesson-group">
-        <div class="lesson-group-title">Склади речення</div>
-        <button class="lesson" data-lesson="present_build">Теперішній час</button>
-        <button class="lesson" data-lesson="negative_build">Заперечення</button>
-        <button class="lesson" data-lesson="question_build">Питання</button>
-        <button class="lesson" data-lesson="past_build">Минулий час</button>
-        <button class="lesson" data-lesson="future_build">Майбутній час</button>
-      </div>
-
-      <div class="lesson-group">
-        <div class="lesson-group-title">Заповни</div>
-        <button class="lesson active" data-lesson="present_fill">Теперішній час</button>
-        <button class="lesson" data-lesson="negative_fill">Заперечення</button>
-        <button class="lesson" data-lesson="question_fill">Питання</button>
-        <button class="lesson" data-lesson="past_fill">Минулий час</button>
-        <button class="lesson" data-lesson="future_fill">Майбутній час</button>
-      </div>
-
-      <div class="lesson-group">
-        <div class="lesson-group-title">Повторення</div>
-        <button class="lesson" data-lesson="mixed">Змішана практика</button>
-      </div>
+      <div id="gLessonCount"></div>
     </div>
 
-    <h3>Поточний результат</h3>
-    <div class="progress"><div class="bar" id="bar"></div></div>
-    <p class="score"><span id="correct">0</span> / <span id="total">0</span></p>
-    <p class="muted">Виконано правильно / максимум завдань для вибраних налаштувань</p>
-    <p class="muted" id="filterMaximum"></p>
-
-    <button class="secondary" id="showReport">Показати звіт</button>
-    <button class="secondary" id="exportCsv">Експорт CSV</button>
-    <button class="danger" id="reset">Очистити результат</button>
-  </aside>
-
-  <section class="card">
-    <div id="studyPanel" class="hidden">
-      <h2>Вивчення нової лексики</h2>
-      <p class="muted">Переглянь слова у блоці — не більше 5. Прочитай переклад і познач фразу як вивчену. Для дієслів також вивчи відмінювання за всіма особами.</p>
-
-      <div id="beginnerProgress" class="study-progress"></div>
-
-      <div class="study-card">
-        <div class="muted" id="studyCounter"></div>
-        <div class="study-ca" id="studyCa"></div>
-        <div class="study-uk" id="studyUk"></div>
-        <div class="study-conjugation" id="studyConjugation"></div>
-      </div>
-
-      <div class="study-actions">
-        <button class="secondary" id="studyPrev" type="button">← Попередня</button>
-        <button class="secondary" id="studyNext" type="button">Наступна →</button>
-        <button class="secondary" id="markLearned" type="button">Позначити як вивчене</button>
-      </div>
-
-      <details>
-        <summary>Показати всі фрази цього блоку</summary>
-        <table class="vocab-table" id="vocabTable">
-          <thead><tr><th>Каталонською</th><th>Українською</th><th>Статус</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </details>
-
-      <button id="goToPractice" type="button">Перейти до граматичної практики</button>
+    <div class="grammar-v2-theory" id="gTheory">
+      <h3>Коротко</h3>
+      <ul id="gRules"></ul>
+      <div class="grammar-v2-examples" id="gExamples"></div>
     </div>
 
-    <div id="practicePanel" class="hidden">
-      <h2 id="lessonTitle"></h2>
-
-      <div class="phrase-box">
-        <div class="phrase-main" id="ukPhrase"></div>
-        <div class="muted">Блок: <b id="activeBlockTitle"></b></div>
-        <div class="muted">Каталонська фраза після перевірки: <b id="caPhrase">—</b></div>
+    <div class="grammar-v2-exercise">
+      <div class="grammar-v2-exercise-head">
+        <span id="gType"></span>
+        <span id="gProgress"></span>
       </div>
-
-      <div class="grammar-note" id="grammarNote"></div>
-      <div id="exercise"></div>
-      <div id="feedback" class="feedback"></div>
-
-      <button id="check">Перевірити</button>
-      <button class="secondary" id="next" disabled>Наступне завдання</button>
-      <p class="muted">Оцінюється тільки перша перевірка. Великі/малі літери та каталонські наголоси не знижують бал. Якщо відкрити підказку до перевірки, бал не нараховується.</p>
-    </div>
-
-    <div id="reportPanel" class="hidden">
-      <h2>Звіт про якість роботи</h2>
-      <p class="muted">Дані зберігаються локально в браузері цього пристрою.</p>
-
-      <div id="qualityLevel" class="level"></div>
-
-      <div class="metrics">
-        <div class="metric"><div class="value" id="mAccuracy">0%</div><div>Виконання вибраного набору</div></div>
-        <div class="metric"><div class="value" id="mCorrect">0</div><div>Правильно без підказки</div></div>
-        <div class="metric"><div class="value" id="mHints">0</div><div>Використано підказок</div></div>
-        <div class="metric"><div class="value" id="mAttempts">0</div><div>Усього спроб</div></div>
-        <div class="metric"><div class="value" id="mTime">0 c</div><div>Середній час</div></div>
-        <div class="metric"><div class="value" id="mSpelling">0</div><div>Підказки з написання</div></div>
+      <div class="grammar-v2-question" id="gQuestion"></div>
+      <div class="grammar-v2-help" id="gHelp"></div>
+      <div id="gAnswer"></div>
+      <div class="grammar-v2-feedback" id="gFeedback"></div>
+      <div class="grammar-v2-actions">
+        <button class="g-primary" id="gCheck">Перевірити</button>
+        <button class="g-secondary" id="gNext" disabled>Наступна →</button>
       </div>
-
-      <h3>Час роботи сьогодні — поточний блок</h3>
-      <div class="time-summary" id="todayTimeSummary">
-        <div class="metrics">
-          <div class="metric"><div class="value" id="tElapsed">—</div><div>Від початку до завершення</div></div>
-          <div class="metric"><div class="value" id="tActive">—</div><div>Активний час</div></div>
-          <div class="metric"><div class="value" id="tIdle">—</div><div>Неактивний час</div></div>
-          <div class="metric"><div class="value" id="tWindow">—</div><div>Початок → остання активність</div></div>
-        </div>
-        <div id="tLessons" class="grammar-note"></div>
-        <p class="muted">Неактивність визначається за паузами між діями. Якщо немає кліків, вводу з клавіатури або прокручування понад 2 хвилини, час після перших 2 хвилин паузи рахується як неактивний. Час до першої та після останньої активності не враховується.</p>
-      </div>
-
-      <h3>Результат за блоками</h3>
-      <table id="blockTable"><thead><tr><th>Блок</th><th>Правильно</th><th>Усього</th><th>Точність</th><th>Оцінка</th></tr></thead><tbody></tbody></table>
-
-      <h3>Результат за мініуроками</h3>
-      <table id="lessonTable"><thead><tr><th>Мініурок</th><th>Правильно</th><th>Усього</th><th>Точність</th><th>Оцінка</th></tr></thead><tbody></tbody></table>
-
-      <h3>Результат за особами</h3>
-      <table id="personTable"><thead><tr><th>Особа</th><th>Правильно</th><th>Усього</th><th>Точність</th><th>Оцінка</th></tr></thead><tbody></tbody></table>
-
-      <h3>Що потрібно повторити</h3>
-      <div id="recommendations"></div>
-
-      <h3>Останні незараховані відповіді</h3>
-      <div id="mistakes" class="mistakes"></div>
-
-      <button class="secondary" id="backToPractice">Повернутися до вправ</button>
     </div>
   </section>
-  </div>
 </main>
 
-<script>
+<script type="text/plain" id="legacy-disabled">
 const BLOCKS = [
   {
     "id": "beginner1_five1",
@@ -3913,6 +3849,100 @@ updateMiniScore();
 pickPhrase();
 render();
 switchMode("practice");
+</script>
+
+<script id="grammar-v2-script">
+const G_STORE="catGrammarBasicsV1";
+const G_TOPICS=[
+{id:"articles",title:"Артиклі",short:"el · la · l’ · els · les",subtitle:"Означені й неозначені артиклі",rules:["Означені: el, la, l’, els, les — коли говоримо про конкретну річ.","Неозначені: un, una, uns, unes — коли називаємо щось уперше.","Перед голосною часто вживаємо l’: l’amic, l’escola."],examples:[["el llibre","книжка"],["la casa","будинок"],["una poma","яблуко"]],tasks:[
+{id:"a1",type:"choice",q:"___ llibre és nou.",help:"Обери правильний означений артикль.",opts:["El","La","L’","Els"],a:"El"},
+{id:"a2",type:"choice",q:"___ casa és gran.",help:"Жіночий рід, однина.",opts:["El","La","Les","Un"],a:"La"},
+{id:"a3",type:"choice",q:"___ amic és aquí.",help:"Перед голосною.",opts:["El","La","L’","Els"],a:"L’"},
+{id:"a4",type:"fill",q:"el llibre → множина",help:"Зміни артикль і іменник.",a:"els llibres"},
+{id:"a5",type:"choice",q:"Veig ___ poma.",help:"Згадуємо одне яблуко вперше.",opts:["un","una","uns","unes"],a:"una"}]},
+{id:"gender",title:"Рід і число",short:"nen → nena · llibre → llibres",subtitle:"Іменники та прикметники узгоджуються",rules:["Багато слів мають форми чоловічого й жіночого роду: nen / nena.","У множині часто додаємо -s або -es: llibre / llibres, casa / cases.","Прикметник узгоджується з іменником: nen alt, nena alta, noies altes."],examples:[["un nen alt","високий хлопчик"],["una nena alta","висока дівчинка"],["dues cases blanques","два білі будинки"]],tasks:[
+{id:"g1",type:"fill",q:"nen → жіночий рід",help:"Напиши тільки слово.",a:"nena"},
+{id:"g2",type:"fill",q:"amiga → множина",help:"Напиши тільки слово.",a:"amigues"},
+{id:"g3",type:"choice",q:"La casa és ___.",help:"Узгодь «білий».",opts:["blanc","blanca","blancs","blanques"],a:"blanca"},
+{id:"g4",type:"build",q:"Склади: Книжки нові.",help:"Правильний порядок слів.",words:["Els","llibres","són","nous."],a:"Els llibres són nous."},
+{id:"g5",type:"fill",q:"el gat negre → множина",help:"Зміни всі три слова.",a:"els gats negres"}]},
+{id:"serestar",title:"Ser · estar · haver-hi",short:"soc · estic · hi ha",subtitle:"Хто це, який стан і що є",rules:["SER: представлення та постійні характеристики — Soc la Marta. La casa és gran.","ESTAR: тимчасовий стан — Estic cansada. Estan nerviosos.","HAVER-HI: щось існує або є — Hi ha un llibre."],examples:[["Soc alumna.","Я учениця."],["Estic cansada.","Я втомлена."],["Hi ha un llibre.","Є книжка."]],tasks:[
+{id:"s1",type:"fill",q:"Jo ___ la Marta.",help:"Представлення: ser.",a:"soc"},
+{id:"s2",type:"choice",q:"La casa ___ gran.",help:"Постійна характеристика.",opts:["és","està","hi ha"],a:"és"},
+{id:"s3",type:"fill",q:"Avui jo ___ cansada.",help:"Тимчасовий стан.",a:"estic"},
+{id:"s4",type:"choice",q:"A la classe ___ vint alumnes.",help:"Говоримо, що щось є.",opts:["és","estan","hi ha"],a:"hi ha"},
+{id:"s5",type:"choice",q:"Ells ___ nerviosos.",help:"Тимчасовий стан.",opts:["són","estan","hi ha"],a:"estan"}]},
+{id:"present",title:"Теперішній час",short:"parlo · vius · llegeixo",subtitle:"Основні моделі й часті дієслова",rules:["Форма дієслова залежить від особи: jo parlo, tu parles, nosaltres parlem.","Основні групи інфінітивів: -ar, -er/-re, -ir.","Часті неправильні: tenir → tinc, anar → vaig, fer → faig."],examples:[["Jo parlo català.","Я говорю каталонською."],["Tu vius aquí.","Ти живеш тут."],["Jo faig els deures.","Я роблю домашнє завдання."]],tasks:[
+{id:"p1",type:"fill",q:"jo + parlar →",help:"Форма для jo.",a:"parlo"},
+{id:"p2",type:"choice",q:"Nosaltres ___ a casa.",help:"menjar, nosaltres",opts:["menjo","menges","mengem","mengen"],a:"mengem"},
+{id:"p3",type:"fill",q:"tu + viure →",help:"Форма для tu.",a:"vius"},
+{id:"p4",type:"choice",q:"Jo ___ una germana.",help:"tenir, jo",opts:["tinc","tens","té","tenim"],a:"tinc"},
+{id:"p5",type:"build",q:"Склади: Ми говоримо каталонською.",help:"Почни з Nosaltres.",words:["Nosaltres","parlem","català."],a:"Nosaltres parlem català."}]},
+{id:"negative",title:"Заперечення",short:"no + verb",subtitle:"No ставимо перед дієсловом",rules:["Основна модель: no + дієслово — No parlo anglès.","Із займенниковими дієсловами: no + займенник + дієслово — No em llevo tard.","Інші частини речення зазвичай не змінюємо."],examples:[["No tinc gana.","Я не голодна."],["No volem anar-hi.","Ми не хочемо туди йти."],["No em llevo tard.","Я не встаю пізно."]],tasks:[
+{id:"n1",type:"build",q:"Склади: Я не говорю англійською.",help:"No перед дієсловом.",words:["No","parlo","anglès."],a:"No parlo anglès."},
+{id:"n2",type:"fill",q:"Jo ___ tinc gana.",help:"Встав заперечення.",a:"no"},
+{id:"n3",type:"choice",q:"Обери правильне речення.",help:"Заперечення перед дієсловом.",opts:["Ella està no cansada.","Ella no està cansada.","No ella està cansada."],a:"Ella no està cansada."},
+{id:"n4",type:"fill",q:"Jo ___ em llevo tard.",help:"No + em + verb.",a:"no"},
+{id:"n5",type:"write",q:"Зроби заперечення: Tinc temps.",help:"Напиши повне речення.",a:"No tinc temps."}]},
+{id:"questions",title:"Питання",short:"qui · què · on · quan · quant",subtitle:"Питальні слова",rules:["qui — хто; què — що; on — де/куди; quan — коли; com — як.","quant/quanta/quants/quantes — скільки.","quin/quina/quins/quines стоїть перед іменником: Quin color?"],examples:[["Qui és ella?","Хто вона?"],["On vius?","Де ти живеш?"],["Quants anys tens?","Скільки тобі років?"]],tasks:[
+{id:"q1",type:"choice",q:"___ és ella?",help:"Питаємо про людину.",opts:["Qui","Què","On","Quan"],a:"Qui"},
+{id:"q2",type:"choice",q:"___ fas?",help:"Питаємо «що?».",opts:["Qui","Què","On","Com"],a:"Què"},
+{id:"q3",type:"choice",q:"___ vius?",help:"Питаємо про місце.",opts:["On","Quan","Qui","Quant"],a:"On"},
+{id:"q4",type:"choice",q:"___ anys tens?",help:"«Скільки років?»",opts:["Quan","Quants","Quin","Què"],a:"Quants"},
+{id:"q5",type:"choice",q:"___ color t’agrada?",help:"Перед іменником color.",opts:["Què","Quin","Quant","Qui"],a:"Quin"}]},
+{id:"prepositions",title:"Прийменники",short:"a · de · amb · al · del",subtitle:"Напрямок, походження й скорочення",rules:["a — напрямок; de — звідки; amb — з ким/чим.","a + el = al; a + els = als; de + el = del; de + els = dels.","Перед l’ скорочення не робимо: a l’escola, de l’escola."],examples:[["Vaig al parc.","Я йду до парку."],["Vinc del parc.","Я йду з парку."],["Parlo amb la mare.","Я говорю з мамою."]],tasks:[
+{id:"r1",type:"choice",q:"Vaig ___ escola.",help:"a + l’escola",opts:["al","a la","a l’","del"],a:"a l’"},
+{id:"r2",type:"choice",q:"Vinc ___ parc.",help:"de + el parc",opts:["de la","del","al","amb"],a:"del"},
+{id:"r3",type:"fill",q:"Parlo ___ la mare.",help:"«з мамою»",a:"amb"},
+{id:"r4",type:"choice",q:"Caminem ___ carrer.",help:"per + el carrer",opts:["pel","per la","al","del"],a:"pel"},
+{id:"r5",type:"fill",q:"Anem ___ banc.",help:"a + el banc",a:"al"}]},
+{id:"modals",title:"Vull · Puc · He de",short:"+ infinitiu",subtitle:"Бажання, можливість і необхідність",rules:["vull + інфінітив — хочу щось зробити.","puc + інфінітив — можу щось зробити.","he de + інфінітив — маю / потрібно щось зробити."],examples:[["Vull menjar.","Я хочу їсти."],["Puc entrar?","Можна мені зайти?"],["He de estudiar.","Мені треба вчитися."]],tasks:[
+{id:"m1",type:"fill",q:"Vull ___ català.",help:"Після vull — інфінітив.",a:"parlar"},
+{id:"m2",type:"fill",q:"Puc ___ la porta?",help:"Після puc — інфінітив.",a:"obrir"},
+{id:"m3",type:"fill",q:"He de ___ els deures.",help:"Після he de — інфінітив.",a:"fer"},
+{id:"m4",type:"build",q:"Склади: Я хочу з’їсти яблуко.",help:"Vull + infinitiu.",words:["Vull","menjar","una","poma."],a:"Vull menjar una poma."},
+{id:"m5",type:"build",q:"Склади: Я можу піти до парку.",help:"Puc + infinitiu.",words:["Puc","anar","al","parc."],a:"Puc anar al parc."}]},
+{id:"reflexive",title:"Займенникові дієслова",short:"em · et · es · ens · us",subtitle:"Дії, спрямовані на себе",rules:["Займенник змінюється за особою: em, et, es, ens, us, es.","Займенник стоїть перед відмінюваним дієсловом: em llevo, et rentes.","В інфінітиві бачимо -se: llevar-se, rentar-se, vestir-se."],examples:[["Em llevo a les set.","Я встаю о сьомій."],["Et rentes la cara.","Ти миєш обличчя."],["Ens preparem.","Ми готуємося."]],tasks:[
+{id:"x1",type:"fill",q:"jo + llevar-se →",help:"Займенник + форма дієслова.",a:"em llevo"},
+{id:"x2",type:"fill",q:"tu + rentar-se →",help:"Займенник + форма дієслова.",a:"et rentes"},
+{id:"x3",type:"choice",q:"ella + vestir-se →",help:"Обери правильну форму.",opts:["em vesteixo","et vesteixes","es vesteix","ens vestim"],a:"es vesteix"},
+{id:"x4",type:"fill",q:"nosaltres + preparar-se →",help:"Форма для nosaltres.",a:"ens preparem"},
+{id:"x5",type:"build",q:"Склади: Я встаю о сьомій.",help:"Займенник перед дієсловом.",words:["Jo","em","llevo","a","les","set."],a:"Jo em llevo a les set."}]}
+];
+const G_REVIEW={id:"review",title:"Повторення",short:"слабкі та незавершені",subtitle:"Спочатку повертаємо вправи, де були помилки."};
+let gs={mastered:{},stats:{},topic:"articles",indexes:{}};
+try{const x=JSON.parse(localStorage.getItem(G_STORE)||"null");if(x&&typeof x==="object")gs=Object.assign(gs,x)}catch(e){}
+if(!G_TOPICS.some(t=>t.id===gs.topic))gs.topic="articles";
+let gChoice="",gBuild=[],gBuildBank=[],gTaskId="",gWrong=0,gResolved=false;
+const ge=id=>document.getElementById(id);
+function gSave(){localStorage.setItem(G_STORE,JSON.stringify(gs))}
+function gNorm(s){return String(s||"").trim().toLocaleLowerCase("ca").replace(/[’´]/g,"'").replace(/[.!?;,]/g,"").replace(/\s+/g," ")}
+function gShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function gAll(){return G_TOPICS.flatMap(t=>t.tasks.map(z=>Object.assign({topicId:t.id},z)))}
+function gStat(id){if(!gs.stats[id])gs.stats[id]={correct:0,wrong:0};return gs.stats[id]}
+function gWeak(t){const s=gStat(t.id);return s.wrong>0&&s.correct<=s.wrong}
+function gProg(t){const d=t.tasks.filter(x=>gs.mastered[x.id]).length;return{done:d,total:t.tasks.length,pct:Math.round(d/t.tasks.length*100)}}
+function gReview(){const all=gAll(),w=all.filter(gWeak),inc=all.filter(t=>!gs.mastered[t.id]&&!w.some(x=>x.id===t.id)),done=all.filter(t=>gs.mastered[t.id]&&!w.some(x=>x.id===t.id));return w.concat(inc,done).slice(0,12)}
+function gTopic(){return gs.topic==="review"?G_REVIEW:G_TOPICS.find(t=>t.id===gs.topic)||G_TOPICS[0]}
+function gTasks(){return gs.topic==="review"?gReview():gTopic().tasks}
+function gIndex(){const a=gTasks();return a.length?Number(gs.indexes[gs.topic]||0)%a.length:0}
+function gTask(){return gTasks()[gIndex()]||null}
+function gType(x){return({choice:"Обери",fill:"Заповни",build:"Склади",write:"Напиши"})[x]||"Вправа"}
+function gSummary(){const topics=G_TOPICS.filter(t=>gProg(t).done===t.tasks.length).length,all=gAll(),done=all.filter(t=>gs.mastered[t.id]).length,weak=all.filter(gWeak).length;ge("gTopicsDone").textContent=topics+" / "+G_TOPICS.length;ge("gTasksDone").textContent=done+" / "+all.length;ge("gWeakCount").textContent=weak}
+function gRenderTopics(){const box=ge("gTopicGrid");box.innerHTML="";G_TOPICS.forEach(t=>{const p=gProg(t),b=document.createElement("button");b.className="g-topic"+(gs.topic===t.id?" active":"");b.type="button";b.innerHTML="<span class='g-topic-progress'>"+p.pct+"%</span><strong>"+t.title+"</strong><small>"+t.short+"</small>";b.onclick=()=>{gs.topic=t.id;gSave();gStart()};box.appendChild(b)});const weak=gAll().filter(gWeak).length,b=document.createElement("button");b.className="g-topic"+(gs.topic==="review"?" active":"");b.type="button";b.innerHTML="<span class='g-topic-progress'>"+weak+"</span><strong>Повторення</strong><small>слабкі та незавершені</small>";b.onclick=()=>{gs.topic="review";gs.indexes.review=0;gSave();gStart()};box.appendChild(b)}
+function gTheory(){const t=gTopic();ge("gTopicTitle").textContent=t.title;ge("gTopicSubtitle").textContent=t.subtitle;if(gs.topic==="review"){ge("gTheory").style.display="none";return}ge("gTheory").style.display="";ge("gRules").innerHTML=t.rules.map(x=>"<li>"+x+"</li>").join("");ge("gExamples").innerHTML=t.examples.map(x=>"<div class='g-example'><b>"+x[0]+"</b><span>"+x[1]+"</span></div>").join("")}
+function gResetRound(t){gChoice="";gBuild=[];gBuildBank=t&&t.type==="build"?gShuffle(t.words.map((w,i)=>({w,i}))):[];gWrong=0;gResolved=false;gTaskId=t?t.id:"";ge("gFeedback").className="grammar-v2-feedback";ge("gFeedback").textContent="";ge("gCheck").disabled=false;ge("gNext").disabled=true}
+function gRenderTask(){const tasks=gTasks(),t=gTask();ge("gLessonCount").textContent=tasks.length?(gIndex()+1)+" / "+tasks.length:"";ge("gProgress").textContent=ge("gLessonCount").textContent;if(!t)return;if(gTaskId!==t.id)gResetRound(t);ge("gType").textContent=gType(t.type);ge("gQuestion").textContent=t.q;ge("gHelp").textContent=t.help||"";const a=ge("gAnswer");a.innerHTML="";
+if(t.type==="choice"){const box=document.createElement("div");box.className="g-options";t.opts.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="g-option"+(gChoice===o?" selected":"");b.textContent=o;b.onclick=()=>{if(!gResolved){gChoice=o;gRenderTask()}};box.appendChild(b)});a.appendChild(box)}
+else if(t.type==="fill"||t.type==="write"){const row=document.createElement("div"),inp=document.createElement("input");row.className="g-answer-row";inp.id="gInput";inp.autocomplete="off";inp.placeholder="Введи відповідь";inp.onkeydown=e=>{if(e.key==="Enter"&&!ge("gCheck").disabled)gCheck()};row.appendChild(inp);a.appendChild(row);setTimeout(()=>inp.focus(),0)}
+else if(t.type==="build"){const bank=document.createElement("div");bank.className="g-bank";gBuildBank.forEach((it,idx)=>{const b=document.createElement("button");b.type="button";b.className="g-chip";b.textContent=it.w;b.disabled=gBuild.some(x=>x.idx===idx);b.onclick=()=>{if(!gResolved){gBuild.push({idx,w:it.w});gRenderTask()}};bank.appendChild(b)});const target=document.createElement("div");target.className="g-target";(gBuild.length?gBuild:[{w:"Натискай слова у правильному порядку",placeholder:true}]).forEach(it=>{const s=document.createElement("span");s.textContent=it.w;if(it.placeholder)s.style.color="var(--muted)";target.appendChild(s)});a.append(bank,target);const reset=document.createElement("button");reset.type="button";reset.className="g-secondary";reset.style.marginTop="9px";reset.textContent="Очистити";reset.onclick=()=>{if(!gResolved){gBuild=[];gRenderTask()}};a.appendChild(reset)}}
+function gUser(t){if(t.type==="choice")return gChoice;if(t.type==="build")return gBuild.map(x=>x.w).join(" ");const i=ge("gInput");return i?i.value:""}
+function gFeed(kind,text){const f=ge("gFeedback");f.className="grammar-v2-feedback show "+kind;f.textContent=text}
+function gCheck(){const t=gTask();if(!t||gResolved)return;const u=gUser(t);if(!String(u).trim()){gFeed("info","Спочатку введи або обери відповідь.");return}const s=gStat(t.id);if(gNorm(u)===gNorm(t.a)){s.correct++;gs.mastered[t.id]=true;gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;gFeed("ok","Правильно: "+t.a)}else{s.wrong++;gWrong++;if(gWrong>=2){gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;gFeed("bad","Правильна відповідь: "+t.a)}else gFeed("bad","Не зовсім. Спробуй ще раз.")}gSave();gSummary();gRenderTopics()}
+function gNext(){const a=gTasks();if(!a.length)return;gs.indexes[gs.topic]=(gIndex()+1)%a.length;gSave();gTaskId="";gRender()}
+function gRender(){gRenderTopics();gTheory();if(gs.topic==="review"){const w=gAll().filter(gWeak).length;ge("gTopicSubtitle").textContent=w?"Слабких вправ: "+w+". Далі — незавершені.":"Слабких вправ немає. Повторюємо незавершені та засвоєні."}gRenderTask();gSummary()}
+function gStart(){gTaskId="";gRender()}
+ge("gCheck").onclick=gCheck;ge("gNext").onclick=gNext;ge("gReset").onclick=()=>{if(confirm("Скинути весь прогрес граматики на цьому пристрої?")){gs={mastered:{},stats:{},topic:"articles",indexes:{}};gSave();gTaskId="";gRender()}};gRender();
 </script>
 </body>
 </html>
