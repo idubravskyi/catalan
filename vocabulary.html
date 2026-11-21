@@ -23,6 +23,11 @@
 }
 .study-word-header-action:hover{background:#ffffff20}
 .study-word-header-action.icon{width:40px;padding:8px 0;text-align:center}
+.study-word-review{
+  border:0;background:#ffffff16;color:#fff;
+  padding:8px 12px;border-radius:9px;font:inherit;font-weight:800;white-space:nowrap;
+}
+.study-word-review:hover{background:#ffffff24}
 @media(max-width:900px){
   .study-word-header-actions{margin-left:0}
   .study-word-header-action{padding:8px 9px}
@@ -128,11 +133,11 @@
     <a class="study-word-back" href="study.html">← Study</a>
     <nav class="study-word-tabs" aria-label="Study words">
       <a class="active" aria-current="page" href="vocabulary.html">Вивчення слів</a>
+      <button class="study-word-review" id="weakBtn">Слова для повторення</button>
       <a href="dictionary.html">Словник</a>
       <a href="progress.html">Прогрес</a>
     </nav>
     <div class="study-word-header-actions">
-      <button class="study-word-header-action" id="weakBtn">Слова для повторення</button>
       <button class="study-word-header-action icon" id="resetAll" title="Скинути прогрес">↺</button>
     </div>
     <a class="study-word-homework" href="homework/">Homework</a>
