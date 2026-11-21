@@ -22,6 +22,14 @@
 .mode-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:11px 12px;text-align:left;min-height:70px;box-shadow:var(--shadow)}
 .mode-card strong{display:block;font-size:.96rem;margin-bottom:3px}
 .mode-card span{color:var(--muted);font-size:.78rem}
+.mode-card{position:relative}
+.mode-progress{
+  position:absolute;top:8px;right:8px;
+  min-width:40px;padding:3px 7px;border-radius:999px;
+  background:#eef1f6;color:#58647a;font-size:.72rem;font-weight:850;
+  text-align:center;
+}
+.mode-card.active .mode-progress{background:#fff;color:#4a45b8}
 .mode-card.active{border-color:var(--violet);background:var(--violet-soft)}
 .mode-card.learn.active{border-color:var(--green);background:var(--green-soft)}
 .mode-card.match.active{border-color:var(--orange);background:var(--orange-soft)}
@@ -227,7 +235,7 @@ let phraseSeen=new Set();
 const levelSelect=document.getElementById("levelSelect");
 const topicSelect=document.getElementById("topicSelect");
 
-function save(){localStorage.setItem(STORE,JSON.stringify(data));refreshStats();updateTopics()}
+function save(){localStorage.setItem(STORE,JSON.stringify(data));refreshStats();updateTopics();refreshModeProgress()}
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
 function loose(s){return stripArticle(String(s)).toLocaleLowerCase("ca").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").replace(/[.,!?;:]/g,"").trim().replace(/\s+/g," ")}
 function strict(s){return stripArticle(String(s)).toLocaleLowerCase("ca").replace(/[’]/g,"'").replace(/[.,!?;:]/g,"").trim().replace(/\s+/g," ")}
@@ -247,6 +255,45 @@ function topicProgress(topic){
  const passed=items.filter(w=>(data.words[w.id]?.seen||0)>0).length;
  return Math.round(passed/items.length*100);
 }
+function exerciseProgress(modeId){
+ const words=baseScope();
+ if(!words.length)return 0;
+ if(modeId==="cards")return Math.round(words.filter(w=>(data.words[w.id]?.seen||0)>0).length/words.length*100);
+ const skillMap={meaning:"meaning",recall:"recall",form:"form"};
+ if(skillMap[modeId]){
+   const skill=skillMap[modeId];
+   return Math.round(words.filter(w=>(data.words[w.id]?.[skill]||0)>0).length/words.length*100);
+ }
+ if(modeId==="match"){
+   return Math.round(words.filter(w=>(data.words[w.id]?.meaning||0)>0).length/words.length*100);
+ }
+ if(["phrase-choice","phrase-write","phrase-build"].includes(modeId)){
+   const type=modeId.replace("phrase-","");
+   const pool=matchedPhrasesForScope();
+   if(!pool.length)return 0;
+   const completed=new Set(
+     phraseRecords
+       .filter(r=>r.mode===type&&
+         (selectedLevel==="all"||r.scopeLevel===selectedLevel||r.level===selectedLevel)&&
+         (selectedTopic==="all"||r.scopeTopic===selectedTopic))
+       .map(r=>r.phraseCa)
+   );
+   return Math.round(pool.filter(p=>completed.has(p.ca)).length/pool.length*100);
+ }
+ if(modeId==="test"){
+   const attempts=phraseRecords.filter(r=>r.mode==="test").length;
+   return attempts?100:0;
+ }
+ return 0;
+}
+function refreshModeProgress(){
+ document.querySelectorAll(".mode-card[data-mode]").forEach(btn=>{
+   let badge=btn.querySelector(".mode-progress");
+   if(!badge){badge=document.createElement("span");badge.className="mode-progress";btn.appendChild(badge);}
+   badge.textContent=exerciseProgress(btn.dataset.mode)+"%";
+ });
+}
+
 function updateTopics(){
  const pool=WORDS.filter(w=>selectedLevel==="all"||w.level===selectedLevel);
  const topics=[...new Set(pool.map(w=>w.topic))];
@@ -273,9 +320,36 @@ function bump(id,skill,ok){
  else{s.errors++;s.streak=0;s[skill]=Math.max(0,(s[skill]||0)-1);s.next=Date.now();}
  save();
 }
+let catalanVoice=null;
+function resolveCatalanVoice(){
+ if(!("speechSynthesis" in window))return null;
+ const voices=speechSynthesis.getVoices()||[];
+ const catalan=voices.filter(v=>String(v.lang||"").toLowerCase().startsWith("ca"));
+ catalanVoice=
+   catalan.find(v=>/google|microsoft|natural|premium|enhanced/i.test(v.name))||
+   catalan.find(v=>String(v.lang||"").toLowerCase()==="ca-es")||
+   catalan[0]||null;
+ return catalanVoice;
+}
+if("speechSynthesis" in window){
+ resolveCatalanVoice();
+ speechSynthesis.onvoiceschanged=resolveCatalanVoice;
+}
 function speak(text){
  if(!("speechSynthesis" in window))return;
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(stripArticle(text));u.lang="ca-ES";u.rate=.82;speechSynthesis.speak(u);
+ const voice=catalanVoice||resolveCatalanVoice();
+ if(!voice){
+   alert("На цьому пристрої немає каталонського голосу для якісної озвучки.");
+   return;
+ }
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(String(text));
+ u.voice=voice;
+ u.lang=voice.lang||"ca-ES";
+ u.rate=.76;
+ u.pitch=1;
+ u.volume=1;
+ speechSynthesis.speak(u);
 }
 function panel(){return document.getElementById("panel")}
 function posLabel(pos){return POS_UK[pos]||pos}
@@ -333,8 +407,8 @@ function renderCards(){
  '<div class="center-actions"><button class="btn ghost" id="stillLearning">Ще вчу</button><button class="btn green" id="knowCard">✓ Знаю</button></div>'+skillView(w);
  const flash=document.getElementById("flashV2"),flip=()=>flash.classList.toggle("flipped");
  flash.onclick=flip;document.getElementById("flipCard").onclick=flip;
- document.getElementById("prevCard").onclick=()=>{cardIndex=(cardIndex-1+list.length)%list.length;renderCards()};
- document.getElementById("nextCard").onclick=()=>{cardIndex=(cardIndex+1)%list.length;renderCards()};
+ document.getElementById("prevCard").onclick=()=>{data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);save();cardIndex=(cardIndex-1+list.length)%list.length;renderCards()};
+ document.getElementById("nextCard").onclick=()=>{data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);save();cardIndex=(cardIndex+1)%list.length;renderCards()};
  document.getElementById("randomCard").onclick=()=>{cardIndex=Math.floor(Math.random()*list.length);renderCards()};
  document.getElementById("speakCard").onclick=()=>speak(w.display);
  document.getElementById("knowCard").onclick=()=>{bump(w.id,"meaning",true);cardIndex=(cardIndex+1)%list.length;renderCards()};
@@ -628,6 +702,7 @@ function checkPhrase(){
    correct:ok
  });
  localStorage.setItem(PHRASE_RECORD_KEY,JSON.stringify(phraseRecords.slice(-3000)));
+ refreshModeProgress();
  const fb=document.getElementById("phraseFeedback");
  fb.className="feedback show "+(ok?"ok":"bad");
  fb.innerHTML=ok?'<strong>Правильно.</strong><br>'+esc(phraseExpected):'<strong>Потрібно повторити.</strong><br>Правильно: <strong>'+esc(phraseExpected)+'</strong>';
@@ -657,8 +732,8 @@ function statusBadge(w){
  return'<span class="muted">Learning</span>';
 }
 
-levelSelect.onchange=()=>{selectedLevel=levelSelect.value;selectedTopic="";weakOnly=false;phraseSeen.clear();document.getElementById("weakBtn").textContent="Слова для повторення";updateTopics();cardIndex=0;dictPage=0;refreshStats();modeRender()};
-topicSelect.onchange=()=>{selectedTopic=topicSelect.value;weakOnly=false;phraseSeen.clear();document.getElementById("weakBtn").textContent="Слова для повторення";cardIndex=0;dictPage=0;refreshStats();modeRender()};
+levelSelect.onchange=()=>{selectedLevel=levelSelect.value;selectedTopic="";weakOnly=false;phraseSeen.clear();document.getElementById("weakBtn").textContent="Слова для повторення";updateTopics();cardIndex=0;dictPage=0;refreshStats();refreshModeProgress();modeRender()};
+topicSelect.onchange=()=>{selectedTopic=topicSelect.value;weakOnly=false;phraseSeen.clear();document.getElementById("weakBtn").textContent="Слова для повторення";cardIndex=0;dictPage=0;refreshStats();refreshModeProgress();modeRender()};
 document.getElementById("weakBtn").onclick=()=>{
  weakOnly=!weakOnly;
  if(weakOnly&&!baseScope().some(w=>status(w.id)==="weak")){weakOnly=false;alert("У цій вибірці поки немає слів для повторення.");return}
@@ -669,6 +744,7 @@ document.getElementById("resetAll").onclick=()=>{if(confirm("Скинути ве
 
 updateTopics();
 refreshStats();
+refreshModeProgress();
 const requestedMode=new URLSearchParams(location.search).get("mode");
 const normalizedMode=requestedMode==="phrases"?"phrase-choice":requestedMode;
 if(["phrase-choice","phrase-write","phrase-build","meaning","recall","form","match","test"].includes(normalizedMode)) selectMode(normalizedMode); else renderCards();
