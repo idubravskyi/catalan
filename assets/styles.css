@@ -150,9 +150,10 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
 .study-word-header-inner{
   max-width:1180px;
   margin:0 auto;
-  padding:12px 18px;
+  padding:12px 120px 12px 18px;
   min-height:64px;
   display:flex;
+  position:relative;
   align-items:center;
   gap:10px;
   flex-wrap:nowrap;
@@ -203,7 +204,7 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
 .study-subpage.page{padding-top:24px}
 
 @media(max-width:1100px){
-  .study-word-header-inner{padding:8px 12px;gap:6px}
+  .study-word-header-inner{padding:8px 100px 8px 12px;gap:6px}
   .study-word-header .brand span:last-child{display:none}
   .study-word-tabs{gap:5px;margin-left:0}
   .study-word-back,
@@ -249,18 +250,5 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
 }
 
 
-
-.study-word-header .section-home-nav{
-  position:absolute;
-  right:20px;
-  top:50%;
-  transform:translateY(-50%);
-  margin:0;
-}
-.study-word-header .study-word-header-inner{
-  padding-right:120px;
-}
-@media(max-width:1100px){
-  .study-word-header .section-home-nav{right:12px}
   .study-word-header .study-word-header-inner{padding-right:100px}
 }
