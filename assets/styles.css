@@ -13,7 +13,15 @@ button,input,select{font:inherit}
 button,select,input{min-height:46px}
 button{cursor:pointer}
 .site-header{background:linear-gradient(120deg,#5446ca,#3378d6);color:#fff;position:relative}
-.header-inner{max-width:1180px;margin:auto;padding:22px 20px 26px}
+.header-inner{
+  max-width:1180px;
+  margin:auto;
+  padding:22px 20px 26px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:nowrap;
+}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:1.15rem}
 .brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#ffffff22;border:1px solid #ffffff35}
 .header-title{margin:22px 0 6px;font-size:clamp(2rem,5vw,3.7rem);line-height:1.03}
