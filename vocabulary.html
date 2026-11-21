@@ -79,12 +79,6 @@
 .build-target-v2{min-height:64px;border:2px dashed #ccd3df;background:#fafbff;border-radius:15px;padding:11px;align-items:center}
 .word-chip-v2{border:1px solid #ccd3df;border-radius:11px;background:#fff;padding:9px 11px;font-weight:750}
 .word-chip-v2.used{opacity:.3}
-.skill-box{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}
-.skill-title{display:flex;justify-content:space-between;gap:12px;align-items:center}
-.skill-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
-.skill{font-size:.74rem;color:var(--muted)}
-.skillbar{height:7px;border-radius:99px;background:#eceef5;overflow:hidden;margin-top:4px}
-.skillbar span{display:block;height:100%;background:var(--green)}
 .match-board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:920px;margin:0 auto}
 .match-tile{min-height:86px;border:1px solid var(--line);background:#fff;border-radius:15px;padding:12px;display:grid;place-items:center;text-align:center;font-weight:800}
 .match-tile.selected{border-color:var(--violet);background:var(--violet-soft)}
@@ -396,11 +390,6 @@ function formOptions(w){
  const labels=[...new Set(WORDS.map(x=>posLabel(x.pos)).filter(x=>x!==posLabel(w.pos)))];
  return {label:"Визнач частину мови",expected:posLabel(w.pos),options:shuffle([posLabel(w.pos),...sample(labels,3)])};
 }
-function skillView(w){
- const s=data.words[w.id];
- return '<div class="skill-box"><div class="skill-title"><b>Профіль слова</b><span class="muted">'+(s.seen||0)+' відповідей</span></div><div class="skill-bars">'+
- SKILLS.map(k=>'<div class="skill">'+SKILL_LABEL[k]+'<div class="skillbar"><span style="width:'+((s[k]||0)*20)+'%"></span></div></div>').join("")+'</div></div>';
-}
 function modeRender(){
  if(mode==="cards")renderCards();
  else if(["meaning","recall","form"].includes(mode))startWordExercise(mode);
@@ -425,7 +414,7 @@ function renderCards(){
  '<div class="flash-stage"><div class="flash-v2" id="flashV2"><div class="flash-side flash-front-v2"><div class="muted">Català</div><div class="term">'+esc(w.display)+'</div><div class="word-meta"><span class="chip">'+esc(w.levelLabel)+'</span><span class="chip">'+esc(w.topic)+'</span><span class="chip">'+esc(posLabel(w.pos))+'</span></div><div class="muted" style="margin-top:14px">Натисни, щоб перевернути</div></div>'+
  '<div class="flash-side flash-back-v2"><div class="translation">'+esc(w.uk)+'</div>'+(w.rich?'<div class="example-box"><b>'+esc(w.rich.example)+'</b><small>'+esc(w.rich.exampleUk)+'</small></div>':'<div class="word-meta"><span class="chip">'+esc(posLabel(w.pos))+'</span><span class="chip">'+esc(w.topic)+'</span></div>')+'</div></div></div>'+
  '<div class="center-actions"><button class="btn secondary" id="prevCard">←</button><button class="btn" id="flipCard">Перевернути</button><button class="btn secondary" id="nextCard">→</button></div>'+
- '<div class="center-actions"><button class="btn ghost" id="stillLearning">Ще вчу</button><button class="btn green" id="knowCard">✓ Знаю</button></div>'+skillView(w);
+ '<div class="center-actions"><button class="btn ghost" id="stillLearning">Ще вчу</button><button class="btn green" id="knowCard">✓ Знаю</button></div>';
  const flash=document.getElementById("flashV2"),flip=()=>flash.classList.toggle("flipped");
  flash.onclick=flip;document.getElementById("flipCard").onclick=flip;
  document.getElementById("prevCard").onclick=()=>{markModeCoverage("cards",w.id);data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);save();cardIndex=(cardIndex-1+list.length)%list.length;renderCards()};
@@ -478,13 +467,13 @@ function renderWordExercise(){
  const w=learnSession.current,t=learnSession.task;
  if(t==="meaning"){
    const opts=translationOptions(w);
-   panel().innerHTML=exerciseHead("Значення","Meaning")+'<div class="learn-shell"><div class="task-kicker">Обери переклад</div><div class="task-title">'+esc(w.display)+'</div><div class="answers">'+opts.map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+   panel().innerHTML=exerciseHead("Значення","Meaning")+'<div class="learn-shell"><div class="task-kicker">Обери переклад</div><div class="task-title">'+esc(w.display)+'</div><div class="answers">'+opts.map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+'</div>';
    document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeWordChoice(b,b.dataset.a===w.uk,w,"meaning",w.uk));
  }else if(t==="recall"){
    renderWordInput(w,"Написання","Напиши каталонською",w.uk,w.word,"recall",false);
  }else if(t==="form"){
    const q=formOptions(w);
-   panel().innerHTML=exerciseHead("Форма слова","Form")+'<div class="learn-shell"><div class="task-kicker">'+esc(q.label)+'</div><div class="task-title">'+esc(w.word)+'</div><div class="answers">'+q.options.map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+   panel().innerHTML=exerciseHead("Форма слова","Form")+'<div class="learn-shell"><div class="task-kicker">'+esc(q.label)+'</div><div class="task-title">'+esc(w.word)+'</div><div class="answers">'+q.options.map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+'</div>';
    document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeWordChoice(b,b.dataset.a===q.expected,w,"form",q.expected));
  } 
 }
@@ -503,7 +492,7 @@ function gradeWordChoice(btn,ok,w,skill,correctText){
  setTimeout(nextWordExercise,650);
 }
 function renderWordInput(w,title,instruction,prompt,answer,skill,isStrict){
- panel().innerHTML=exerciseHead(title,"Recall")+'<div class="learn-shell"><div class="task-kicker">'+instruction+'</div><div class="task-title">'+esc(prompt)+'</div><div class="answer-input-row"><input id="answerInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Català"><button class="btn" id="checkInput">Перевірити</button></div><div class="hint-line" id="hint"></div><div class="center-actions"><button class="btn ghost" id="hintBtn">Підказка</button></div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+ panel().innerHTML=exerciseHead(title,"Recall")+'<div class="learn-shell"><div class="task-kicker">'+instruction+'</div><div class="task-title">'+esc(prompt)+'</div><div class="answer-input-row"><input id="answerInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Català"><button class="btn" id="checkInput">Перевірити</button></div><div class="hint-line" id="hint"></div><div class="center-actions"><button class="btn ghost" id="hintBtn">Підказка</button></div><div class="feedback-v2" id="fb"></div>'+'</div>';
  document.getElementById("hintBtn").onclick=()=>document.getElementById("hint").textContent="Початок: "+w.word.slice(0,Math.max(1,Math.ceil(w.word.length/3)))+"…";
  wireWordInput(w,answer,skill,isStrict);
 }
