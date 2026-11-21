@@ -243,12 +243,16 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
   background:transparent;
   text-decoration:none;
 }
+.site-header > .section-home-nav a,
+.study-word-header > .section-home-nav a{
+  background:transparent!important;
+  color:#eef2ff!important;
+  border:1px solid #ffffff30;
+}
 .site-header > .section-home-nav a:hover,
-.site-header > .section-home-nav a.active,
-.study-word-header > .section-home-nav a:hover,
-.study-word-header > .section-home-nav a.active{
-  background:#fff;
-  color:#38366d;
+.study-word-header > .section-home-nav a:hover{
+  background:#ffffff18!important;
+  color:#fff!important;
 }
 @media(max-width:760px){
   .site-header > .section-home-nav,
