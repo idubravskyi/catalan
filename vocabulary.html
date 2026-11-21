@@ -228,6 +228,7 @@ const PHRASE_RECORD_KEY="catVocabularyPracticeV1";
 let phraseRecords=JSON.parse(localStorage.getItem(PHRASE_RECORD_KEY)||"[]");
 let phrase=null,phraseExpected="",phraseSelected="",phraseBuilt=[],phraseChecked=false;
 let phraseCorrect=0,phraseTotal=0;
+let phraseSeen=new Set();
 
 const levelSelect=document.getElementById("levelSelect");
 const topicSelect=document.getElementById("topicSelect");
@@ -313,6 +314,7 @@ function modeRender(){
 }
 function selectMode(m){
  mode=m;dictPage=0;
+ if(["phrase-choice","phrase-write","phrase-build"].includes(m))phraseSeen.clear();
  document.querySelectorAll(".mode-card").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));
  modeRender();
 }
@@ -350,14 +352,19 @@ function chooseLearnWord(){
 function chooseWordForExercise(){
  let pool=scopeWords();
  if(!pool.length)return null;
+ const unused=pool.filter(w=>!learnSession.used.has(w.id));
+ if(unused.length)pool=unused;
+ else learnSession.used.clear();
  const duePool=pool.filter(w=>due(w.id));
  if(duePool.length)pool=duePool;
- return pool.map(w=>({w,score:average(w.id)+(Math.random()*.5)-(data.words[w.id].errors*.14)}))
+ const chosen=pool.map(w=>({w,score:average(w.id)+(Math.random()*.5)-(data.words[w.id].errors*.14)}))
    .sort((a,b)=>a.score-b.score)[0].w;
+ if(chosen)learnSession.used.add(chosen.id);
+ return chosen;
 }
 function startWordExercise(type){
  if(!scopeWords().length){renderEmpty();return}
- learnSession={n:0,correct:0,current:null,task:type,locked:false};
+ learnSession={n:0,correct:0,current:null,task:type,locked:false,used:new Set()};
  nextWordExercise();
 }
 function nextWordExercise(){
@@ -567,7 +574,12 @@ function phraseModeLabel(){
 }
 function choosePhrase(){
  const pool=matchedPhrasesForScope();
- return pool.length?pool[Math.floor(Math.random()*pool.length)]:null;
+ if(!pool.length)return null;
+ let available=pool.filter(p=>!phraseSeen.has(p.ca));
+ if(!available.length){phraseSeen.clear();available=pool;}
+ const chosen=available[Math.floor(Math.random()*available.length)];
+ phraseSeen.add(chosen.ca);
+ return chosen;
 }
 function renderPhrasePractice(){
  const pool=matchedPhrasesForScope(),words=scopeWords();
@@ -669,8 +681,8 @@ function statusBadge(w){
  return'<span class="muted">Learning</span>';
 }
 
-levelSelect.onchange=()=>{selectedLevel=levelSelect.value;selectedTopic="all";weakOnly=false;document.getElementById("weakBtn").textContent="Слова для повторення";updateTopics();cardIndex=0;dictPage=0;refreshStats();modeRender()};
-topicSelect.onchange=()=>{selectedTopic=topicSelect.value;weakOnly=false;document.getElementById("weakBtn").textContent="Слова для повторення";cardIndex=0;dictPage=0;refreshStats();modeRender()};
+levelSelect.onchange=()=>{selectedLevel=levelSelect.value;selectedTopic="all";weakOnly=false;phraseSeen.clear();document.getElementById("weakBtn").textContent="Слова для повторення";updateTopics();cardIndex=0;dictPage=0;refreshStats();modeRender()};
+topicSelect.onchange=()=>{selectedTopic=topicSelect.value;weakOnly=false;phraseSeen.clear();document.getElementById("weakBtn").textContent="Слова для повторення";cardIndex=0;dictPage=0;refreshStats();modeRender()};
 document.getElementById("weakBtn").onclick=()=>{
  weakOnly=!weakOnly;
  if(weakOnly&&!baseScope().some(w=>status(w.id)==="weak")){weakOnly=false;alert("У цій вибірці поки немає слів для повторення.");return}
