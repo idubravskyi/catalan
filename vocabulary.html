@@ -148,9 +148,7 @@
   <section class="mode-grid-v2 flat-modes">
     <button class="mode-card active" data-mode="cards"><strong>Картки</strong><span>слово ↔ переклад</span></button>
     <button class="mode-card" data-mode="meaning"><strong>Значення</strong><span>обери переклад</span></button>
-    <button class="mode-card" data-mode="recall"><strong>Написати слово</strong><span>Українська → Català</span></button>    <button class="mode-card" data-mode="form"><strong>Форма</strong><span>артикль / частина мови</span></button>
-    <button class="mode-card" data-mode="context"><strong>Контекст</strong><span>тема / речення</span></button>
-    <button class="mode-card match" data-mode="match"><strong>Match</strong><span>пари на швидкість</span></button>
+    <button class="mode-card" data-mode="recall"><strong>Написати слово</strong><span>Українська → Català</span></button>    <button class="mode-card" data-mode="form"><strong>Форма</strong><span>артикль / частина мови</span></button>    <button class="mode-card match" data-mode="match"><strong>Match</strong><span>пари на швидкість</span></button>
     <button class="mode-card phrases" data-mode="phrase-choice"><strong>Обрати фразу</strong><span>Українська → варіанти</span></button>
     <button class="mode-card phrases" data-mode="phrase-write"><strong>Написати фразу</strong><span>Українська → Català</span></button>
     <button class="mode-card phrases" data-mode="phrase-build"><strong>Скласти фразу</strong><span>слова в порядку</span></button>
@@ -179,16 +177,16 @@ const RAW_LEVELS=[
 ];
 
 const RICH={
- "casa":{example:"La meva casa és petita.",exampleUk:"Мій будинок маленький.",context:"La meva ______ és petita.",answer:"casa",collocations:["anar a casa","ser a casa"],build:["La","meva","casa","és","petita."]},
- "porta":{example:"Tanco la porta.",exampleUk:"Я зачиняю двері.",context:"Has de tancar la ______.",answer:"porta",collocations:["obrir la porta","tancar la porta"],build:["Tanco","la","porta."]},
- "finestra":{example:"Obro la finestra.",exampleUk:"Я відчиняю вікно.",context:"Obro la ______ perquè fa calor.",answer:"finestra",collocations:["obrir la finestra","tancar la finestra"],build:["Obro","la","finestra."]},
- "taula":{example:"El llibre és sobre la taula.",exampleUk:"Книжка лежить на столі.",context:"El llibre és sobre la ______.",answer:"taula",collocations:["posar la taula","sobre la taula"],build:["El","llibre","és","sobre","la","taula."]},
- "cadira":{example:"Sec a la cadira.",exampleUk:"Я сідаю на стілець.",context:"Sec a la ______.",answer:"cadira",collocations:["seure a la cadira","una cadira còmoda"],build:["Sec","a","la","cadira."]},
- "habitació":{example:"Entro a l’habitació.",exampleUk:"Я заходжу до кімнати.",context:"Entro a l’______.",answer:"habitació",collocations:["entrar a l’habitació","sortir de l’habitació"],build:["Entro","a","l’habitació."]},
- "cuina":{example:"La mare és a la cuina.",exampleUk:"Мама на кухні.",context:"La mare prepara el sopar a la ______.",answer:"cuina",collocations:["ser a la cuina","cuinar a la cuina"],build:["La","mare","és","a","la","cuina."]},
- "llit":{example:"Dormo al llit.",exampleUk:"Я сплю в ліжку.",context:"A la nit dormo al ______.",answer:"llit",collocations:["anar al llit","dormir al llit"],build:["Dormo","al","llit."]},
- "obrir":{example:"Vull obrir la finestra.",exampleUk:"Я хочу відчинити вікно.",context:"Vull ______ la finestra.",answer:"obrir",collocations:["obrir la porta","obrir la finestra"],build:["Vull","obrir","la","finestra."]},
- "tancar":{example:"Has de tancar la porta.",exampleUk:"Треба зачинити двері.",context:"Has de ______ la porta.",answer:"tancar",collocations:["tancar la porta","tancar la finestra"],build:["Has","de","tancar","la","porta."]}
+ "casa":{example:"La meva casa és petita.",exampleUk:"Мій будинок маленький."},
+ "porta":{example:"Tanco la porta.",exampleUk:"Я зачиняю двері."},
+ "finestra":{example:"Obro la finestra.",exampleUk:"Я відчиняю вікно."},
+ "taula":{example:"El llibre és sobre la taula.",exampleUk:"Книжка лежить на столі."},
+ "cadira":{example:"Sec a la cadira.",exampleUk:"Я сідаю на стілець."},
+ "habitació":{example:"Entro a l’habitació.",exampleUk:"Я заходжу до кімнати."},
+ "cuina":{example:"La mare és a la cuina.",exampleUk:"Мама на кухні."},
+ "llit":{example:"Dormo al llit.",exampleUk:"Я сплю в ліжку."},
+ "obrir":{example:"Vull obrir la finestra.",exampleUk:"Я хочу відчинити вікно."},
+ "tancar":{example:"Has de tancar la porta.",exampleUk:"Треба зачинити двері."}
 };
 
 function normalizeApostrophe(s){return String(s).replace(/'/g,"’")}
@@ -210,11 +208,11 @@ const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>{
 }));
 
 const STORE="catVocabularyAdaptiveV3";
-const SKILLS=["meaning","recall","form","context"];
-const SKILL_LABEL={meaning:"Meaning",recall:"Recall",form:"Form",context:"Context"};
+const SKILLS=["meaning","recall","form"];
+const SKILL_LABEL={meaning:"Meaning",recall:"Recall",form:"Form"};
 const POS_UK={noun:"іменник",verb:"дієслово",adjective:"прикметник",adverb:"прислівник",pronoun:"займенник",interjection:"вигук",number:"числівник",conjunction:"сполучник",preposition:"прийменник"};
 
-function blankWord(){return {meaning:0,recall:0,form:0,context:0,seen:0,errors:0,streak:0,last:0,next:0}}
+function blankWord(){return {meaning:0,recall:0,form:0,seen:0,errors:0,streak:0,last:0,next:0}}
 let data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:{},bestMatch:null};
 for(const w of WORDS) if(!data.words[w.id]) data.words[w.id]=blankWord();
 
@@ -311,7 +309,7 @@ function skillView(w){
 }
 function modeRender(){
  if(mode==="cards")renderCards();
- else if(["meaning","recall","form","context"].includes(mode))startWordExercise(mode);
+ else if(["meaning","recall","form"].includes(mode))startWordExercise(mode);
  else if(mode==="match")startMatch();
  else if(mode==="test")startTest();
  else if(["phrase-choice","phrase-write","phrase-build"].includes(mode))renderPhrasePractice(mode);
@@ -395,21 +393,7 @@ function renderWordExercise(){
    const q=formOptions(w);
    panel().innerHTML=exerciseHead("Форма слова","Form")+'<div class="learn-shell"><div class="task-kicker">'+esc(q.label)+'</div><div class="task-title">'+esc(w.word)+'</div><div class="answers">'+q.options.map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
    document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeWordChoice(b,b.dataset.a===q.expected,w,"form",q.expected));
- }else{
-   renderContextExercise(w);
- }
-}
-function renderContextExercise(w){
- if(w.rich){
-   const candidates=sample(scopeWords().filter(x=>x.id!==w.id&&x.pos===w.pos),3).map(x=>x.word);
-   const opts=shuffle([w.rich.answer,...candidates]);
-   panel().innerHTML=exerciseHead("Контекст","Context")+'<div class="learn-shell"><div class="task-kicker">Встав правильне слово</div><div class="task-title">'+esc(w.rich.context)+'</div><div class="answers">'+opts.map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
-   document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeWordChoice(b,loose(b.dataset.a)===loose(w.rich.answer),w,"context",w.rich.answer));
- }else{
-   const opts=topicOptions(w);
-   panel().innerHTML=exerciseHead("Контекст","Topic")+'<div class="learn-shell"><div class="task-kicker">До якої теми належить слово?</div><div class="task-title">'+esc(w.display)+'</div><div class="answers">'+opts.map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
-   document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeWordChoice(b,b.dataset.a===w.topic,w,"context",w.topic));
- }
+ } 
 }
 function gradeWordChoice(btn,ok,w,skill,correctText){
  if(learnSession.locked)return;
@@ -448,7 +432,7 @@ function wireWordInput(w,answer,skill,isStrict){
  inp.onkeydown=e=>{if(e.key==="Enter")go()};
 }
 function renderWordExerciseSummary(){
- const names={meaning:"Значення",recall:"Написання",form:"Форма",context:"Контекст"};
+ const names={meaning:"Значення",recall:"Написання",form:"Форма"};
  panel().innerHTML='<div class="panel-head"><div><h2>'+names[learnSession.task]+' завершено</h2><span class="muted">Результат сеансу</span></div></div>'+
  '<div class="result-grid"><div class="result-box"><span class="muted">Правильно</span><b>'+learnSession.correct+' / '+learnSession.total+'</b></div><div class="result-box"><span class="muted">Для повторення</span><b>'+baseScope().filter(w=>status(w.id)==="weak").length+'</b></div><div class="result-box"><span class="muted">Засвоєно</span><b>'+baseScope().filter(w=>status(w.id)==="known").length+'</b></div></div>'+
  '<div class="center-actions"><button class="btn green" id="againExercise">Повторити групу</button></div>';
@@ -484,14 +468,12 @@ function renderMatchDone(sec){
 }
 
 function makeTestQuestion(w,i){
- const cycle=["choice","write","form","topic","choice","write","form","topic","choice","write"];
+ const cycle=["choice","write","form","choice","write","form","choice","write","form","choice"];
  let kind=cycle[i%cycle.length];
- if(w.rich&&i===4)kind="context";
  if(kind==="choice")return{w,kind,skill:"meaning",expected:w.uk,options:translationOptions(w)};
  if(kind==="write")return{w,kind,skill:"recall",expected:w.word};
  if(kind==="form"){const q=formOptions(w);return{w,kind,skill:"form",expected:q.expected,label:q.label,options:q.options}}
- if(kind==="context")return{w,kind,skill:"context",expected:w.rich.answer,prompt:w.rich.context};
- return{w,kind:"topic",skill:"context",expected:w.topic,options:topicOptions(w)};
+ return{w,kind:"choice",skill:"meaning",expected:w.uk,options:translationOptions(w)};
 }
 function startTest(){
  const pool=scopeWords();if(pool.length<10){renderEmpty();return}
@@ -507,14 +489,13 @@ function testQuestionHtml(q,i){
  if(q.kind==="choice")return'<div class="test-item"><h3>'+n+'. '+esc(q.w.display)+'</h3>'+radioOptions(i,q.options)+'</div>';
  if(q.kind==="write")return'<div class="test-item"><h3>'+n+'. Напиши каталонською: '+esc(q.w.uk)+'</h3><input class="test-input" id="q'+i+'" autocomplete="off"></div>';
  if(q.kind==="form")return'<div class="test-item"><h3>'+n+'. '+esc(q.label)+': '+esc(q.w.word)+'</h3>'+radioOptions(i,q.options)+'</div>';
- if(q.kind==="context")return'<div class="test-item"><h3>'+n+'. '+esc(q.prompt)+'</h3><input class="test-input" id="q'+i+'" autocomplete="off"></div>';
- return'<div class="test-item"><h3>'+n+'. До якої теми належить '+esc(q.w.display)+'?</h3>'+radioOptions(i,q.options)+'</div>';
+ return '<div class="test-item"><h3>'+n+'. '+esc(q.w.display)+'</h3>'+radioOptions(i,q.options)+'</div>';
 }
 function gradeTest(){
  let score=0,details=[];
  testState.qs.forEach((q,i)=>{
    let answer="";
-   if(["choice","form","topic"].includes(q.kind)){const r=document.querySelector('input[name="q'+i+'"]:checked');answer=r?r.value:""}
+   if(["choice","form"].includes(q.kind)){const r=document.querySelector('input[name="q'+i+'"]:checked');answer=r?r.value:""}
    else answer=(document.getElementById("q"+i)||{}).value||"";
    const ok=loose(answer)===loose(q.expected);
    if(ok)score++;bump(q.w.id,q.skill,ok);details.push({q,ok});
@@ -692,7 +673,7 @@ updateTopics();
 refreshStats();
 const requestedMode=new URLSearchParams(location.search).get("mode");
 const normalizedMode=requestedMode==="phrases"?"phrase-choice":requestedMode;
-if(["phrase-choice","phrase-write","phrase-build","meaning","recall","form","context","match","test","dictionary"].includes(normalizedMode)) selectMode(normalizedMode); else renderCards();
+if(["phrase-choice","phrase-write","phrase-build","meaning","recall","form","match","test","dictionary"].includes(normalizedMode)) selectMode(normalizedMode); else renderCards();
 </script>
 </body>
 </html>
