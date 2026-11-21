@@ -6,42 +6,50 @@
 <meta name="robots" content="noindex">
 <title>Catalan · Study words</title>
 <link rel="stylesheet" href="assets/styles.css">
+<script src="assets/vocab-level1.js"></script>
+<script src="assets/vocab-level2.js"></script>
+<script src="assets/vocab-level3.js"></script>
+<script src="assets/vocab-level4.js"></script>
 <style>
-.vocab-app{max-width:1120px;margin:0 auto}
-.app-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.vocab-app{max-width:1180px;margin:0 auto}
+.app-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .app-head h1{margin:0;font-size:clamp(2rem,5vw,3.2rem)}
 .topic-line{color:var(--muted);margin-top:4px}
-.mode-grid-v2{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.mode-card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px;text-align:left;min-height:112px;box-shadow:var(--shadow)}
-.mode-card strong{display:block;font-size:1.05rem;margin-bottom:5px}
-.mode-card span{color:var(--muted);font-size:.9rem}
+.filter-bar{display:grid;grid-template-columns:180px 1fr auto;gap:10px;align-items:end;margin-bottom:14px}
+.filter-bar label{margin:0}
+.mode-grid-v2{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.mode-card{border:1px solid var(--line);border-radius:17px;background:#fff;padding:15px;text-align:left;min-height:105px;box-shadow:var(--shadow)}
+.mode-card strong{display:block;font-size:1.02rem;margin-bottom:4px}
+.mode-card span{color:var(--muted);font-size:.86rem}
 .mode-card.active{border-color:var(--violet);background:var(--violet-soft)}
 .mode-card.learn.active{border-color:var(--green);background:var(--green-soft)}
 .mode-card.match.active{border-color:var(--orange);background:var(--orange-soft)}
 .mode-card.test.active{border-color:var(--blue);background:var(--blue-soft)}
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
-.stat-mini{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 14px}
-.stat-mini b{font-size:1.45rem;display:block}
-.stat-mini span{color:var(--muted);font-size:.84rem}
-.panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:24px;min-height:500px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.mode-card.dictionary.active{border-color:var(--rose);background:var(--rose-soft)}
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:14px}
+.stat-mini{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.stat-mini b{font-size:1.35rem;display:block}
+.stat-mini span{color:var(--muted);font-size:.8rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:24px;min-height:520px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .panel-head h2{margin:0}
 .panel-tools{display:flex;gap:8px;flex-wrap:wrap}
 .progress-track{height:9px;background:#eceef5;border-radius:999px;overflow:hidden;margin:14px 0}
 .progress-track span{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--blue));width:0}
-.flash-stage{perspective:1100px;max-width:780px;margin:10px auto 0}
-.flash-v2{position:relative;min-height:330px;transform-style:preserve-3d;transition:transform .35s;cursor:pointer}
+.flash-stage{perspective:1100px;max-width:790px;margin:10px auto 0}
+.flash-v2{position:relative;min-height:340px;transform-style:preserve-3d;transition:transform .35s;cursor:pointer}
 .flash-v2.flipped{transform:rotateY(180deg)}
 .flash-side{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}
 .flash-front-v2{background:linear-gradient(145deg,#fff,#f3f0ff)}
 .flash-back-v2{transform:rotateY(180deg);background:linear-gradient(145deg,#fff,#eaf7f1)}
 .term{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:900;line-height:1.04}
-.translation{font-size:clamp(1.7rem,5vw,2.8rem);font-weight:850}
-.example-box{margin-top:18px;padding:13px 16px;border:1px solid var(--line);background:#fff;border-radius:14px;max-width:600px}
+.translation{font-size:clamp(1.7rem,5vw,2.7rem);font-weight:850}
+.word-meta{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.example-box{margin-top:18px;padding:13px 16px;border:1px solid var(--line);background:#fff;border-radius:14px;max-width:620px}
 .example-box b{display:block}
 .example-box small{color:var(--muted)}
 .center-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px}
-.learn-shell{max-width:780px;margin:0 auto}
+.learn-shell{max-width:800px;margin:0 auto}
 .task-kicker{text-transform:uppercase;letter-spacing:.08em;font-size:.79rem;font-weight:850;color:var(--violet)}
 .task-title{font-size:clamp(1.65rem,5vw,2.6rem);font-weight:900;line-height:1.12;margin:13px 0 20px;text-align:center}
 .task-sub{text-align:center;color:var(--muted);margin:-10px 0 22px}
@@ -50,7 +58,7 @@
 .answer-btn:hover{border-color:#aeb7cb;background:#fafbff}
 .answer-btn.ok{background:var(--green-soft);border-color:#b9e2d1;color:#166646}
 .answer-btn.bad{background:#fff0f0;border-color:#f0c7c7;color:#9a3131}
-.answer-input-row{display:flex;gap:9px;max-width:650px;margin:0 auto}
+.answer-input-row{display:flex;gap:9px;max-width:660px;margin:0 auto}
 .answer-input-row input{flex:1;font-size:1.15rem}
 .feedback-v2{min-height:42px;padding-top:12px;text-align:center;font-weight:800}
 .feedback-v2.ok{color:var(--green)}
@@ -64,11 +72,11 @@
 .skill-box{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}
 .skill-title{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .skill-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
-.skill{font-size:.75rem;color:var(--muted)}
+.skill{font-size:.74rem;color:var(--muted)}
 .skillbar{height:7px;border-radius:99px;background:#eceef5;overflow:hidden;margin-top:4px}
 .skillbar span{display:block;height:100%;background:var(--green)}
-.match-board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:900px;margin:0 auto}
-.match-tile{min-height:84px;border:1px solid var(--line);background:#fff;border-radius:15px;padding:12px;display:grid;place-items:center;text-align:center;font-weight:800}
+.match-board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:920px;margin:0 auto}
+.match-tile{min-height:86px;border:1px solid var(--line);background:#fff;border-radius:15px;padding:12px;display:grid;place-items:center;text-align:center;font-weight:800}
 .match-tile.selected{border-color:var(--violet);background:var(--violet-soft)}
 .match-tile.matched{visibility:hidden}
 .match-top{display:flex;justify-content:center;gap:28px;align-items:center;margin:10px 0 20px}
@@ -82,17 +90,21 @@
 .result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:18px}
 .result-box{border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff}
 .result-box b{font-size:1.5rem;display:block}
-.words-table{width:100%;border-collapse:collapse;margin-top:18px}
-.words-table th,.words-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+.words-table{width:100%;border-collapse:collapse;margin-top:14px}
+.words-table th,.words-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 .mastery-dots{display:flex;gap:3px}
 .mastery-dots i{display:block;width:16px;height:7px;border-radius:99px;background:#e5e8ef}
 .mastery-dots i.on{background:var(--green)}
 .badge-due{display:inline-block;padding:4px 8px;border-radius:99px;background:var(--orange-soft);color:#9a5a18;font-size:.75rem;font-weight:800}
 .badge-ok{display:inline-block;padding:4px 8px;border-radius:99px;background:var(--green-soft);color:#166646;font-size:.75rem;font-weight:800}
 .notice-v2{padding:12px 14px;border-radius:13px;background:var(--blue-soft);border:1px solid #c9dff7;color:#245a9f;margin-bottom:14px}
-@media(max-width:850px){.mode-grid-v2{grid-template-columns:repeat(2,1fr)}.stats-row{grid-template-columns:repeat(2,1fr)}.match-board{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.panel{padding:17px}.answer-input-row{flex-direction:column}.skill-bars{grid-template-columns:1fr}.match-board{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:900px) and (orientation:landscape){.panel{min-height:540px}.mode-card{min-height:105px}}
+.dictionary-tools{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.dictionary-tools input{margin:0}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px}
+.scope-note{font-size:.82rem;color:var(--muted)}
+@media(max-width:900px){.mode-grid-v2{grid-template-columns:repeat(3,1fr)}.stats-row{grid-template-columns:repeat(3,1fr)}.filter-bar{grid-template-columns:1fr 1fr}.filter-bar .scope-note{grid-column:1/-1}.match-board{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.mode-grid-v2{grid-template-columns:repeat(2,1fr)}.stats-row{grid-template-columns:repeat(2,1fr)}.filter-bar{grid-template-columns:1fr}.panel{padding:17px}.answer-input-row{flex-direction:column}.skill-bars{grid-template-columns:1fr}.match-board{grid-template-columns:repeat(2,1fr)}.dictionary-tools{grid-template-columns:1fr}}
+@media(min-width:900px) and (orientation:landscape){.panel{min-height:560px}.mode-card{min-height:100px}}
 </style>
 </head>
 <body>
@@ -106,22 +118,40 @@
 <main class="page">
 <div class="vocab-app">
   <div class="app-head">
-    <div><h1>Study words</h1><div class="topic-line">Prototype · Level 1 · Дім · 10 слів</div></div>
-    <div class="panel-tools"><button class="btn secondary" id="weakBtn">Слабкі слова</button><button class="btn secondary" id="resetAll" title="Скинути прогрес">↺</button></div>
+    <div><h1>Study words</h1><div class="topic-line">1000 слів · 4 рівні · 40 тем</div></div>
+    <div class="panel-tools"><button class="btn secondary" id="weakBtn">Слова для повторення</button><button class="btn secondary" id="resetAll" title="Скинути прогрес">↺</button></div>
   </div>
 
+  <section class="card filter-bar">
+    <label>Рівень
+      <select id="levelSelect">
+        <option value="level1">Level 1 · 250</option>
+        <option value="level2">Level 2 · 250</option>
+        <option value="level3">Level 3 · 250</option>
+        <option value="level4">Level 4 · 250</option>
+        <option value="all">Усі рівні · 1000</option>
+      </select>
+    </label>
+    <label>Тема
+      <select id="topicSelect"></select>
+    </label>
+    <div class="scope-note" id="scopeNote"></div>
+  </section>
+
   <section class="mode-grid-v2">
-    <button class="mode-card active" data-mode="cards"><strong>Flashcards</strong><span>Знайомство та повторення</span></button>
+    <button class="mode-card active" data-mode="cards"><strong>Flashcards</strong><span>Картки й озвучення</span></button>
     <button class="mode-card learn" data-mode="learn"><strong>Learn</strong><span>Адаптивні вправи</span></button>
     <button class="mode-card match" data-mode="match"><strong>Match</strong><span>Пари на швидкість</span></button>
     <button class="mode-card test" data-mode="test"><strong>Test</strong><span>Контроль знань</span></button>
+    <button class="mode-card dictionary" data-mode="dictionary"><strong>Словник</strong><span>Пошук усіх 1000 слів</span></button>
   </section>
 
   <section class="stats-row">
+    <div class="stat-mini"><b id="totalStat">250</b><span>у вибірці</span></div>
     <div class="stat-mini"><b id="knownStat">0</b><span>засвоєно</span></div>
-    <div class="stat-mini"><b id="learningStat">10</b><span>в процесі</span></div>
-    <div class="stat-mini"><b id="weakStat">0</b><span>слабкі</span></div>
-    <div class="stat-mini"><b id="dueStat">10</b><span>до повторення</span></div>
+    <div class="stat-mini"><b id="learningStat">250</b><span>в процесі</span></div>
+    <div class="stat-mini"><b id="weakStat">0</b><span>для повторення</span></div>
+    <div class="stat-mini"><b id="dueStat">250</b><span>до повторення</span></div>
   </section>
 
   <section class="panel" id="panel"></section>
@@ -129,153 +159,237 @@
 </main>
 
 <script>
-const WORDS=[
- {id:"casa",display:"la casa",word:"casa",uk:"дім, будинок",type:"noun",gender:"f",example:"La meva casa és petita.",exampleUk:"Мій будинок маленький.",context:"La meva ______ és petita.",contextAnswer:"casa",collocations:["anar a casa","ser a casa"],build:["La","meva","casa","és","petita."]},
- {id:"porta",display:"la porta",word:"porta",uk:"двері",type:"noun",gender:"f",example:"Tanco la porta.",exampleUk:"Я зачиняю двері.",context:"Has de tancar la ______.",contextAnswer:"porta",collocations:["obrir la porta","tancar la porta"],build:["Tanco","la","porta."]},
- {id:"finestra",display:"la finestra",word:"finestra",uk:"вікно",type:"noun",gender:"f",example:"Obro la finestra.",exampleUk:"Я відчиняю вікно.",context:"Obro la ______ perquè fa calor.",contextAnswer:"finestra",collocations:["obrir la finestra","tancar la finestra"],build:["Obro","la","finestra."]},
- {id:"taula",display:"la taula",word:"taula",uk:"стіл",type:"noun",gender:"f",example:"El llibre és sobre la taula.",exampleUk:"Книжка лежить на столі.",context:"El llibre és sobre la ______.",contextAnswer:"taula",collocations:["posar la taula","sobre la taula"],build:["El","llibre","és","sobre","la","taula."]},
- {id:"cadira",display:"la cadira",word:"cadira",uk:"стілець",type:"noun",gender:"f",example:"Sec a la cadira.",exampleUk:"Я сідаю на стілець.",context:"Sec a la ______.",contextAnswer:"cadira",collocations:["seure a la cadira","una cadira còmoda"],build:["Sec","a","la","cadira."]},
- {id:"habitacio",display:"l’habitació",word:"habitació",uk:"кімната",type:"noun",gender:"f",example:"Entro a l’habitació.",exampleUk:"Я заходжу до кімнати.",context:"Entro a l’______.",contextAnswer:"habitació",collocations:["entrar a l’habitació","sortir de l’habitació"],build:["Entro","a","l’habitació."]},
- {id:"cuina",display:"la cuina",word:"cuina",uk:"кухня",type:"noun",gender:"f",example:"La mare és a la cuina.",exampleUk:"Мама на кухні.",context:"La mare prepara el sopar a la ______.",contextAnswer:"cuina",collocations:["ser a la cuina","cuinar a la cuina"],build:["La","mare","és","a","la","cuina."]},
- {id:"llit",display:"el llit",word:"llit",uk:"ліжко",type:"noun",gender:"m",example:"Dormo al llit.",exampleUk:"Я сплю в ліжку.",context:"A la nit dormo al ______.",contextAnswer:"llit",collocations:["anar al llit","dormir al llit"],build:["Dormo","al","llit."]},
- {id:"obrir",display:"obrir",word:"obrir",uk:"відчиняти, відкривати",type:"verb",example:"Vull obrir la finestra.",exampleUk:"Я хочу відчинити вікно.",context:"Vull ______ la finestra.",contextAnswer:"obrir",collocations:["obrir la porta","obrir la finestra"],build:["Vull","obrir","la","finestra."]},
- {id:"tancar",display:"tancar",word:"tancar",uk:"зачиняти, закривати",type:"verb",example:"Has de tancar la porta.",exampleUk:"Треба зачинити двері.",context:"Has de ______ la porta.",contextAnswer:"tancar",collocations:["tancar la porta","tancar la finestra"],build:["Has","de","tancar","la","porta."]}
+const RAW_LEVELS=[
+ {id:"level1",label:"Level 1",items:window.CATALAN_VOCAB_LEVEL1||[]},
+ {id:"level2",label:"Level 2",items:window.CATALAN_VOCAB_LEVEL2||[]},
+ {id:"level3",label:"Level 3",items:window.CATALAN_VOCAB_LEVEL3||[]},
+ {id:"level4",label:"Level 4",items:window.CATALAN_VOCAB_LEVEL4||[]}
 ];
 
-const STORE="catVocabularyAdaptiveV2";
-const SESSION_LEN=20;
-const SKILLS=["recognition","recall","spelling","context","usage"];
-const SKILL_LABEL={recognition:"Recognition",recall:"Recall",spelling:"Spelling",context:"Context",usage:"Usage"};
+const RICH={
+ "casa":{example:"La meva casa és petita.",exampleUk:"Мій будинок маленький.",context:"La meva ______ és petita.",answer:"casa",collocations:["anar a casa","ser a casa"],build:["La","meva","casa","és","petita."]},
+ "porta":{example:"Tanco la porta.",exampleUk:"Я зачиняю двері.",context:"Has de tancar la ______.",answer:"porta",collocations:["obrir la porta","tancar la porta"],build:["Tanco","la","porta."]},
+ "finestra":{example:"Obro la finestra.",exampleUk:"Я відчиняю вікно.",context:"Obro la ______ perquè fa calor.",answer:"finestra",collocations:["obrir la finestra","tancar la finestra"],build:["Obro","la","finestra."]},
+ "taula":{example:"El llibre és sobre la taula.",exampleUk:"Книжка лежить на столі.",context:"El llibre és sobre la ______.",answer:"taula",collocations:["posar la taula","sobre la taula"],build:["El","llibre","és","sobre","la","taula."]},
+ "cadira":{example:"Sec a la cadira.",exampleUk:"Я сідаю на стілець.",context:"Sec a la ______.",answer:"cadira",collocations:["seure a la cadira","una cadira còmoda"],build:["Sec","a","la","cadira."]},
+ "habitació":{example:"Entro a l’habitació.",exampleUk:"Я заходжу до кімнати.",context:"Entro a l’______.",answer:"habitació",collocations:["entrar a l’habitació","sortir de l’habitació"],build:["Entro","a","l’habitació."]},
+ "cuina":{example:"La mare és a la cuina.",exampleUk:"Мама на кухні.",context:"La mare prepara el sopar a la ______.",answer:"cuina",collocations:["ser a la cuina","cuinar a la cuina"],build:["La","mare","és","a","la","cuina."]},
+ "llit":{example:"Dormo al llit.",exampleUk:"Я сплю в ліжку.",context:"A la nit dormo al ______.",answer:"llit",collocations:["anar al llit","dormir al llit"],build:["Dormo","al","llit."]},
+ "obrir":{example:"Vull obrir la finestra.",exampleUk:"Я хочу відчинити вікно.",context:"Vull ______ la finestra.",answer:"obrir",collocations:["obrir la porta","obrir la finestra"],build:["Vull","obrir","la","finestra."]},
+ "tancar":{example:"Has de tancar la porta.",exampleUk:"Треба зачинити двері.",context:"Has de ______ la porta.",answer:"tancar",collocations:["tancar la porta","tancar la finestra"],build:["Has","de","tancar","la","porta."]}
+};
 
-function blankWord(){return {recognition:0,recall:0,spelling:0,context:0,usage:0,seen:0,errors:0,streak:0,last:0,next:0}}
-let data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:Object.fromEntries(WORDS.map(w=>[w.id,blankWord()])),bestMatch:null};
+function normalizeApostrophe(s){return String(s).replace(/'/g,"’")}
+function getArticle(display){
+ const s=normalizeApostrophe(display);
+ if(/^l’/i.test(s))return"l’";
+ const m=s.match(/^(el|la|els|les)\s/i);return m?m[1].toLowerCase():"";
+}
+function stripArticle(display){
+ const s=normalizeApostrophe(display);
+ return s.replace(/^(el|la|els|les)\s+/i,"").replace(/^l’/i,"").trim();
+}
+function slug(s){return stripArticle(s).toLocaleLowerCase("ca").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9ç·]+/g,"-").replace(/^-|-$/g,"")}
+let counter=0;
+const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>{
+ counter++;
+ const display=row[0],word=stripArticle(display),rich=RICH[word]||null;
+ return {id:"v"+String(counter).padStart(4,"0"),display,word,uk:row[1],pos:row[2],topic:row[3],level:level.id,levelLabel:level.label,article:getArticle(display),rich};
+}));
+
+const STORE="catVocabularyAdaptiveV3";
+const SESSION_LEN=20;
+const SKILLS=["meaning","recall","spelling","form","context"];
+const SKILL_LABEL={meaning:"Meaning",recall:"Recall",spelling:"Spelling",form:"Form",context:"Context"};
+const POS_UK={noun:"іменник",verb:"дієслово",adjective:"прикметник",adverb:"прислівник",pronoun:"займенник",interjection:"вигук",number:"числівник",conjunction:"сполучник",preposition:"прийменник"};
+
+function blankWord(){return {meaning:0,recall:0,spelling:0,form:0,context:0,seen:0,errors:0,streak:0,last:0,next:0}}
+let data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:{},bestMatch:null};
 for(const w of WORDS) if(!data.words[w.id]) data.words[w.id]=blankWord();
-let mode="cards",cardIndex=0,cardOrder=WORDS.map((_,i)=>i),learnSession=null,matchState=null,testState=null,weakOnly=false;
+
+let mode="cards",selectedLevel="level1",selectedTopic="all",weakOnly=false,cardIndex=0;
+let learnSession=null,matchState=null,testState=null,dictPage=0,dictSearch="";
+
+const levelSelect=document.getElementById("levelSelect");
+const topicSelect=document.getElementById("topicSelect");
 
 function save(){localStorage.setItem(STORE,JSON.stringify(data));refreshStats()}
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
-function loose(s){return String(s).toLocaleLowerCase("ca").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").replace(/[.,!?]/g,"").replace(/^(la|el|l'|l’|un|una)\s*/,"").trim().replace(/\s+/g," ")}
-function strict(s){return String(s).toLocaleLowerCase("ca").replace(/[’]/g,"'").replace(/[.,!?]/g,"").trim().replace(/\s+/g," ")}
-function average(id){const s=data.words[id];return SKILLS.reduce((a,k)=>a+s[k],0)/SKILLS.length}
-function status(id){const a=average(id),s=data.words[id];if(s.errors>=3&&a<3)return"weak";if(a>=4)return"known";return"learning"}
+function loose(s){return stripArticle(String(s)).toLocaleLowerCase("ca").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").replace(/[.,!?;:]/g,"").trim().replace(/\s+/g," ")}
+function strict(s){return stripArticle(String(s)).toLocaleLowerCase("ca").replace(/[’]/g,"'").replace(/[.,!?;:]/g,"").trim().replace(/\s+/g," ")}
+function average(id){const s=data.words[id];return SKILLS.reduce((a,k)=>a+(s[k]||0),0)/SKILLS.length}
+function status(id){const s=data.words[id],a=average(id);if(s.errors>=2&&a<3.5)return"weak";if(a>=4)return"known";return"learning"}
 function due(id){return !data.words[id].next||data.words[id].next<=Date.now()}
-function weakWords(){return WORDS.filter(w=>status(w.id)==="weak"||data.words[w.id].errors>=2)}
+function baseScope(){
+ return WORDS.filter(w=>(selectedLevel==="all"||w.level===selectedLevel)&&(selectedTopic==="all"||w.topic===selectedTopic));
+}
+function scopeWords(){
+ const base=baseScope();
+ return weakOnly?base.filter(w=>status(w.id)==="weak"):base;
+}
+function updateTopics(){
+ const pool=WORDS.filter(w=>selectedLevel==="all"||w.level===selectedLevel);
+ const topics=[...new Set(pool.map(w=>w.topic))].sort((a,b)=>a.localeCompare(b,"uk"));
+ topicSelect.innerHTML='<option value="all">Усі теми</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("");
+ if(!topics.includes(selectedTopic))selectedTopic="all";
+ topicSelect.value=selectedTopic;
+}
 function refreshStats(){
+ const base=baseScope(),scope=scopeWords();
  let known=0,learning=0,weak=0,dueN=0;
- WORDS.forEach(w=>{const st=status(w.id);if(st==="known")known++;else learning++;if(st==="weak")weak++;if(due(w.id))dueN++});
+ base.forEach(w=>{const st=status(w.id);if(st==="known")known++;else learning++;if(st==="weak")weak++;if(due(w.id))dueN++});
+ document.getElementById("totalStat").textContent=scope.length;
  document.getElementById("knownStat").textContent=known;
  document.getElementById("learningStat").textContent=learning;
  document.getElementById("weakStat").textContent=weak;
  document.getElementById("dueStat").textContent=dueN;
+ document.getElementById("scopeNote").textContent=(weakOnly?"Режим повторення · ":"")+scope.length+" слів у поточній вибірці";
 }
 function bump(id,skill,ok){
  const s=data.words[id];s.seen++;s.last=Date.now();
- if(ok){s[skill]=Math.min(5,s[skill]+1);s.streak++;const avg=average(id);const days=avg>=4?7:avg>=3?3:avg>=2?1:0;s.next=Date.now()+days*86400000;}
- else{s.errors++;s.streak=0;s[skill]=Math.max(0,s[skill]-1);s.next=Date.now();}
+ if(ok){s[skill]=Math.min(5,(s[skill]||0)+1);s.streak++;const a=average(id);const days=a>=4?7:a>=3?3:a>=2?1:0;s.next=Date.now()+days*86400000;}
+ else{s.errors++;s.streak=0;s[skill]=Math.max(0,(s[skill]||0)-1);s.next=Date.now();}
  save();
 }
-function speak(text){if(!("speechSynthesis" in window))return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text);u.lang="ca-ES";u.rate=.85;speechSynthesis.speak(u)}
-function panel(){return document.getElementById("panel")}
-function selectMode(m){
- mode=m;weakOnly=false;
- document.querySelectorAll(".mode-card").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));
- if(m==="cards")renderCards();if(m==="learn")startLearn();if(m==="match")startMatch();if(m==="test")startTest();
+function speak(text){
+ if(!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(stripArticle(text));u.lang="ca-ES";u.rate=.82;speechSynthesis.speak(u);
 }
-document.querySelectorAll(".mode-card").forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
-
+function panel(){return document.getElementById("panel")}
+function posLabel(pos){return POS_UK[pos]||pos}
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+function sample(arr,n){return shuffle(arr).slice(0,n)}
+function distractorPool(w){
+ let p=WORDS.filter(x=>x.id!==w.id&&x.pos===w.pos&&x.topic===w.topic);
+ if(p.length<3)p=WORDS.filter(x=>x.id!==w.id&&x.pos===w.pos&&x.level===w.level);
+ if(p.length<3)p=WORDS.filter(x=>x.id!==w.id&&x.pos===w.pos);
+ return p;
+}
+function translationOptions(w){return shuffle([w,...sample(distractorPool(w),3)]).map(x=>x.uk)}
+function catalanOptions(w){return shuffle([w,...sample(distractorPool(w),3)]).map(x=>x.display)}
+function topicOptions(w){
+ const ts=[...new Set(WORDS.filter(x=>x.level===w.level).map(x=>x.topic).filter(t=>t!==w.topic))];
+ return shuffle([w.topic,...sample(ts,3)]);
+}
+function formOptions(w){
+ if(w.pos==="noun"&&w.article){
+   const all=["el","la","l’","els","les"].filter(x=>x!==w.article);
+   return {label:"Обери артикль",expected:w.article,options:shuffle([w.article,...sample(all,3)])};
+ }
+ const labels=[...new Set(WORDS.map(x=>posLabel(x.pos)).filter(x=>x!==posLabel(w.pos)))];
+ return {label:"Визнач частину мови",expected:posLabel(w.pos),options:shuffle([posLabel(w.pos),...sample(labels,3)])};
+}
 function skillView(w){
  const s=data.words[w.id];
  return '<div class="skill-box"><div class="skill-title"><b>Профіль слова</b><span class="muted">'+(s.seen||0)+' відповідей</span></div><div class="skill-bars">'+
- SKILLS.map(k=>'<div class="skill">'+SKILL_LABEL[k]+'<div class="skillbar"><span style="width:'+(s[k]*20)+'%"></span></div></div>').join("")+'</div></div>';
+ SKILLS.map(k=>'<div class="skill">'+SKILL_LABEL[k]+'<div class="skillbar"><span style="width:'+((s[k]||0)*20)+'%"></span></div></div>').join("")+'</div></div>';
 }
+function modeRender(){
+ if(mode==="cards")renderCards();
+ else if(mode==="learn")startLearn();
+ else if(mode==="match")startMatch();
+ else if(mode==="test")startTest();
+ else renderDictionary();
+}
+function selectMode(m){
+ mode=m;dictPage=0;
+ document.querySelectorAll(".mode-card").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));
+ modeRender();
+}
+document.querySelectorAll(".mode-card").forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
 
 function renderCards(){
- const list=weakOnly&&weakWords().length?weakWords():WORDS;
+ const list=scopeWords();
+ if(!list.length){renderEmpty();return}
  if(cardIndex>=list.length)cardIndex=0;
- const w=list[cardIndex];
- panel().innerHTML='<div class="panel-head"><div><h2>Flashcards</h2><span class="muted">'+(cardIndex+1)+' / '+list.length+'</span></div><div class="panel-tools">'+
- '<button class="btn secondary" id="shuffleCards">Перемішати</button><button class="btn secondary" id="speakCard">🔊</button></div></div>'+
- (weakOnly?'<div class="notice-v2">Показуються тільки слова, які потребують більше практики.</div>':'')+
- '<div class="flash-stage"><div class="flash-v2" id="flashV2"><div class="flash-side flash-front-v2"><div class="muted">Català</div><div class="term">'+esc(w.display)+'</div><div class="muted">Натисни, щоб перевернути</div></div>'+
- '<div class="flash-side flash-back-v2"><div class="translation">'+esc(w.uk)+'</div><div class="example-box"><b>'+esc(w.example)+'</b><small>'+esc(w.exampleUk)+'</small></div></div></div></div>'+
+ const w=list[cardIndex],s=data.words[w.id];
+ panel().innerHTML='<div class="panel-head"><div><h2>Flashcards</h2><span class="muted">'+(cardIndex+1)+' / '+list.length+'</span></div><div class="panel-tools"><button class="btn secondary" id="randomCard">Випадкова</button><button class="btn secondary" id="speakCard">🔊</button></div></div>'+
+ '<div class="flash-stage"><div class="flash-v2" id="flashV2"><div class="flash-side flash-front-v2"><div class="muted">Català</div><div class="term">'+esc(w.display)+'</div><div class="word-meta"><span class="chip">'+esc(w.levelLabel)+'</span><span class="chip">'+esc(w.topic)+'</span><span class="chip">'+esc(posLabel(w.pos))+'</span></div><div class="muted" style="margin-top:14px">Натисни, щоб перевернути</div></div>'+
+ '<div class="flash-side flash-back-v2"><div class="translation">'+esc(w.uk)+'</div>'+(w.rich?'<div class="example-box"><b>'+esc(w.rich.example)+'</b><small>'+esc(w.rich.exampleUk)+'</small></div>':'<div class="word-meta"><span class="chip">'+esc(posLabel(w.pos))+'</span><span class="chip">'+esc(w.topic)+'</span></div>')+'</div></div></div>'+
  '<div class="center-actions"><button class="btn secondary" id="prevCard">←</button><button class="btn" id="flipCard">Перевернути</button><button class="btn secondary" id="nextCard">→</button></div>'+
  '<div class="center-actions"><button class="btn ghost" id="stillLearning">Ще вчу</button><button class="btn green" id="knowCard">✓ Знаю</button></div>'+skillView(w);
- const flash=document.getElementById("flashV2");
- const flip=()=>flash.classList.toggle("flipped");
+ const flash=document.getElementById("flashV2"),flip=()=>flash.classList.toggle("flipped");
  flash.onclick=flip;document.getElementById("flipCard").onclick=flip;
  document.getElementById("prevCard").onclick=()=>{cardIndex=(cardIndex-1+list.length)%list.length;renderCards()};
  document.getElementById("nextCard").onclick=()=>{cardIndex=(cardIndex+1)%list.length;renderCards()};
- document.getElementById("shuffleCards").onclick=()=>{cardIndex=Math.floor(Math.random()*list.length);renderCards()};
+ document.getElementById("randomCard").onclick=()=>{cardIndex=Math.floor(Math.random()*list.length);renderCards()};
  document.getElementById("speakCard").onclick=()=>speak(w.display);
- document.getElementById("knowCard").onclick=()=>{bump(w.id,"recognition",true);cardIndex=(cardIndex+1)%list.length;renderCards()};
- document.getElementById("stillLearning").onclick=()=>{bump(w.id,"recognition",false);cardIndex=(cardIndex+1)%list.length;renderCards()};
+ document.getElementById("knowCard").onclick=()=>{bump(w.id,"meaning",true);cardIndex=(cardIndex+1)%list.length;renderCards()};
+ document.getElementById("stillLearning").onclick=()=>{bump(w.id,"meaning",false);cardIndex=(cardIndex+1)%list.length;renderCards()};
+}
+function renderEmpty(){
+ panel().innerHTML='<div class="panel-head"><div><h2>Немає слів у вибірці</h2></div></div><div class="notice-v2">Для цього фільтра поки немає слів, що відповідають умовам. Вимкни «Слова для повторення» або обери іншу тему.</div>';
 }
 
 function chooseLearnWord(){
- let pool=weakOnly&&weakWords().length?weakWords():WORDS.filter(w=>due(w.id));
- if(!pool.length)pool=WORDS;
- const scored=pool.map(w=>({w,score:average(w.id)+(Math.random()*.7)-(data.words[w.id].errors*.12)})).sort((a,b)=>a.score-b.score);
- return scored[0].w;
+ let pool=scopeWords();
+ if(!pool.length)return null;
+ let duePool=pool.filter(w=>due(w.id));if(duePool.length)pool=duePool;
+ return pool.map(w=>({w,score:average(w.id)+(Math.random()*.55)-(data.words[w.id].errors*.15)})).sort((a,b)=>a.score-b.score)[0].w;
 }
 function chooseTask(w){
  const s=data.words[w.id];
- if(s.recognition<2)return"choice";
- if(s.recall<2)return"recall";
- if(s.spelling<2)return"spell";
- if(s.context<2)return"context";
- if(s.usage<2)return Math.random()<.5?"collocation":"build";
- const bag=["recall","spell","context","collocation","build","choice"];
- return bag[Math.floor(Math.random()*bag.length)];
+ const vals=[
+  ["meaning",s.meaning||0],["recall",s.recall||0],["spelling",s.spelling||0],["form",s.form||0],["context",s.context||0]
+ ].sort((a,b)=>a[1]-b[1]);
+ const weakest=vals[0][0];
+ if(weakest==="meaning")return"choice";
+ if(weakest==="recall")return"recall";
+ if(weakest==="spelling")return"spell";
+ if(weakest==="form")return"form";
+ if(w.rich)return["context","collocation","build"][Math.floor(Math.random()*3)];
+ return"topic";
 }
 function startLearn(){
+ if(!scopeWords().length){renderEmpty();return}
  learnSession={n:0,correct:0,current:null,task:null,locked:false};
- renderLearn();
+ panel().innerHTML='<div class="panel-head"><div><h2>Adaptive Learn</h2><span class="muted">20 завдань із поточної вибірки.</span></div></div><div class="notice-v2">Learn відстежує п’ять складових: значення, активне згадування, правопис, форму слова та контекст. Слабші складові з’являються частіше.</div><div class="center-actions"><button class="btn green" id="beginLearn">Почати Learn</button></div>';
+ document.getElementById("beginLearn").onclick=nextLearn;
 }
 function nextLearn(){
  if(learnSession.n>=SESSION_LEN){renderLearnSummary();return}
- const w=chooseLearnWord();learnSession.current=w;learnSession.task=chooseTask(w);learnSession.locked=false;renderLearnTask();
-}
-function renderLearn(){
- panel().innerHTML='<div class="panel-head"><div><h2>Adaptive Learn</h2><span class="muted">Система підбирає вправу за слабким місцем слова.</span></div><div class="panel-tools"><button class="btn secondary" id="restartLearn">Новий сеанс</button></div></div><div class="notice-v2">20 коротких завдань. Помилкове слово повертається частіше, а тип вправи змінюється залежно від профілю знань.</div><div class="center-actions"><button class="btn green" id="beginLearn">Почати Learn</button></div>';
- document.getElementById("beginLearn").onclick=nextLearn;document.getElementById("restartLearn").onclick=startLearn;
+ const w=chooseLearnWord();if(!w){renderEmpty();return}
+ learnSession.current=w;learnSession.task=chooseTask(w);learnSession.locked=false;renderLearnTask();
 }
 function learnHead(label){
- return '<div class="panel-head"><div><h2>Learn</h2><span class="muted">'+(learnSession.n+1)+' / '+SESSION_LEN+'</span></div><div class="chip">'+label+'</div></div>'+
- '<div class="progress-track"><span style="width:'+(learnSession.n/SESSION_LEN*100)+'%"></span></div>';
-}
-function distractors(w,field="uk"){
- return [w,...WORDS.filter(x=>x.id!==w.id).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5).map(x=>field==="uk"?x.uk:x.display);
+ return '<div class="panel-head"><div><h2>Learn</h2><span class="muted">'+(learnSession.n+1)+' / '+SESSION_LEN+'</span></div><div class="chip">'+label+'</div></div><div class="progress-track"><span style="width:'+(learnSession.n/SESSION_LEN*100)+'%"></span></div>';
 }
 function renderLearnTask(){
  const w=learnSession.current,t=learnSession.task;
  if(t==="choice"){
-   panel().innerHTML=learnHead("Recognition")+'<div class="learn-shell"><div class="task-kicker">Обери переклад</div><div class="task-title">'+esc(w.display)+'</div><div class="answers">'+distractors(w,"uk").map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
-   document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeChoice(b,b.dataset.a===w.uk,w,"recognition",w.uk));
+   const opts=translationOptions(w);
+   panel().innerHTML=learnHead("Meaning")+'<div class="learn-shell"><div class="task-kicker">Обери переклад</div><div class="task-title">'+esc(w.display)+'</div><div class="answers">'+opts.map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+   document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeChoice(b,b.dataset.a===w.uk,w,"meaning",w.uk));
  }else if(t==="recall"){
    inputTask(w,"Recall","Напиши каталонською",w.uk,w.word,"recall",false);
  }else if(t==="spell"){
-   panel().innerHTML=learnHead("Spelling")+'<div class="learn-shell"><div class="task-kicker">Диктант</div><div class="task-title">Прослухай і напиши слово</div><div class="center-actions"><button class="btn secondary" id="playWord">🔊 Прослухати</button></div><div class="answer-input-row"><input id="answerInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Català"><button class="btn" id="checkInput">Перевірити</button></div><div class="hint-line" id="hint"></div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
-   document.getElementById("playWord").onclick=()=>speak(w.display);setTimeout(()=>speak(w.display),200);wireInput(w,w.word,"spelling",true);
+   panel().innerHTML=learnHead("Spelling")+'<div class="learn-shell"><div class="task-kicker">Диктант</div><div class="task-title">Прослухай і напиши слово</div><div class="center-actions"><button class="btn secondary" id="playWord">🔊 Прослухати</button></div><div class="answer-input-row"><input id="answerInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Català"><button class="btn" id="checkInput">Перевірити</button></div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+   document.getElementById("playWord").onclick=()=>speak(w.display);setTimeout(()=>speak(w.display),180);wireInput(w,w.word,"spelling",true);
+ }else if(t==="form"){
+   const q=formOptions(w);
+   panel().innerHTML=learnHead("Form")+'<div class="learn-shell"><div class="task-kicker">'+esc(q.label)+'</div><div class="task-title">'+esc(w.word)+'</div><div class="answers">'+q.options.map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+   document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeChoice(b,b.dataset.a===q.expected,w,"form",q.expected));
+ }else if(t==="topic"){
+   const opts=topicOptions(w);
+   panel().innerHTML=learnHead("Context")+'<div class="learn-shell"><div class="task-kicker">До якої теми належить слово?</div><div class="task-title">'+esc(w.display)+'</div><div class="answers">'+opts.map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+   document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeChoice(b,b.dataset.a===w.topic,w,"context",w.topic));
  }else if(t==="context"){
-   const opts=distractors(w,"word");
-   panel().innerHTML=learnHead("Context")+'<div class="learn-shell"><div class="task-kicker">Слово в контексті</div><div class="task-title">'+esc(w.context)+'</div><div class="answers">'+opts.map(x=>'<button class="answer-btn" data-a="'+esc(x.replace(/^(la |el |l’|l')/,""))+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
-   document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeChoice(b,loose(b.dataset.a)===loose(w.contextAnswer),w,"context",w.contextAnswer));
+   const candidates=sample(scopeWords().filter(x=>x.id!==w.id&&x.pos===w.pos),3).map(x=>x.word);
+   const opts=shuffle([w.rich.answer,...candidates]);
+   panel().innerHTML=learnHead("Context")+'<div class="learn-shell"><div class="task-kicker">Слово в реченні</div><div class="task-title">'+esc(w.rich.context)+'</div><div class="answers">'+opts.map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+   document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeChoice(b,loose(b.dataset.a)===loose(w.rich.answer),w,"context",w.rich.answer));
  }else if(t==="collocation"){
-   const good=w.collocations[Math.floor(Math.random()*w.collocations.length)];
-   const wrong=WORDS.filter(x=>x.id!==w.id).flatMap(x=>x.collocations).sort(()=>Math.random()-.5).slice(0,3);
-   const opts=[good,...wrong].sort(()=>Math.random()-.5);
-   panel().innerHTML=learnHead("Usage")+'<div class="learn-shell"><div class="task-kicker">Collocation</div><div class="task-title">Яке поєднання природне для <u>'+esc(w.display)+'</u>?</div><div class="answers">'+opts.map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
-   document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeChoice(b,b.dataset.a===good,w,"usage",good));
- }else if(t==="build"){
-   renderBuildTask(w);
- }
+   const richOthers=WORDS.filter(x=>x.rich&&x.id!==w.id).flatMap(x=>x.rich.collocations);
+   const good=w.rich.collocations[Math.floor(Math.random()*w.rich.collocations.length)],opts=shuffle([good,...sample(richOthers,3)]);
+   panel().innerHTML=learnHead("Context")+'<div class="learn-shell"><div class="task-kicker">Collocation</div><div class="task-title">Яке поєднання природне для <u>'+esc(w.display)+'</u>?</div><div class="answers">'+opts.map(x=>'<button class="answer-btn" data-a="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+   document.querySelectorAll(".answer-btn").forEach(b=>b.onclick=()=>gradeChoice(b,b.dataset.a===good,w,"context",good));
+ }else renderBuildTask(w);
 }
 function gradeChoice(btn,ok,w,skill,correctText){
  if(learnSession.locked)return;learnSession.locked=true;
  document.querySelectorAll(".answer-btn").forEach(x=>x.disabled=true);btn.classList.add(ok?"ok":"bad");
  const fb=document.getElementById("fb");fb.textContent=ok?"✓ Правильно":"Правильно: "+correctText;fb.className="feedback-v2 "+(ok?"ok":"bad");
- bump(w.id,skill,ok);if(ok)learnSession.correct++;learnSession.n++;
- setTimeout(nextLearn,650);
+ bump(w.id,skill,ok);if(ok)learnSession.correct++;learnSession.n++;setTimeout(nextLearn,650);
 }
 function inputTask(w,label,instruction,prompt,answer,skill,isStrict){
  panel().innerHTML=learnHead(label)+'<div class="learn-shell"><div class="task-kicker">'+instruction+'</div><div class="task-title">'+esc(prompt)+'</div><div class="answer-input-row"><input id="answerInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Català"><button class="btn" id="checkInput">Перевірити</button></div><div class="hint-line" id="hint"></div><div class="center-actions"><button class="btn ghost" id="hintBtn">Підказка</button></div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
@@ -288,40 +402,40 @@ function wireInput(w,answer,skill,isStrict){
  check.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};
 }
 function renderBuildTask(w){
- const target=w.build.join(" ").replace(/\s+([.,!?])/g,"$1");
- const pieces=w.build.map((x,i)=>({x,i})).sort(()=>Math.random()-.5),selected=[];
- panel().innerHTML=learnHead("Usage")+'<div class="learn-shell"><div class="task-kicker">Build sentence</div><div class="task-title">'+esc(w.exampleUk)+'</div><div class="build-target-v2" id="buildTarget"></div><div class="word-bank-v2">'+pieces.map((p,j)=>'<button class="word-chip-v2" data-j="'+j+'">'+esc(p.x)+'</button>').join("")+'</div><div class="center-actions"><button class="btn secondary" id="clearBuild">Очистити</button><button class="btn" id="checkBuild">Перевірити</button></div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
+ const target=w.rich.build.join(" ").replace(/\s+([.,!?])/g,"$1");
+ const pieces=w.rich.build.map((x,i)=>({x,i})).sort(()=>Math.random()-.5),selected=[];
+ panel().innerHTML=learnHead("Context")+'<div class="learn-shell"><div class="task-kicker">Build sentence</div><div class="task-title">'+esc(w.rich.exampleUk)+'</div><div class="build-target-v2" id="buildTarget"></div><div class="word-bank-v2">'+pieces.map((p,j)=>'<button class="word-chip-v2" data-j="'+j+'">'+esc(p.x)+'</button>').join("")+'</div><div class="center-actions"><button class="btn secondary" id="clearBuild">Очистити</button><button class="btn" id="checkBuild">Перевірити</button></div><div class="feedback-v2" id="fb"></div>'+skillView(w)+'</div>';
  const buttons=[...document.querySelectorAll(".word-chip-v2")];
  function paint(){document.getElementById("buildTarget").innerHTML=selected.map(j=>'<span class="chip">'+esc(pieces[j].x)+'</span>').join("")}
  buttons.forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(selected.includes(j))return;selected.push(j);b.classList.add("used");paint()});
  document.getElementById("clearBuild").onclick=()=>{selected.length=0;buttons.forEach(b=>b.classList.remove("used"));paint()};
- document.getElementById("checkBuild").onclick=()=>{if(learnSession.locked)return;learnSession.locked=true;const made=selected.map(j=>pieces[j].x).join(" ").replace(/\s+([.,!?])/g,"$1");const ok=loose(made)===loose(target);const fb=document.getElementById("fb");fb.textContent=ok?"✓ "+target:"Правильно: "+target;fb.className="feedback-v2 "+(ok?"ok":"bad");bump(w.id,"usage",ok);if(ok)learnSession.correct++;learnSession.n++;setTimeout(nextLearn,800)};
+ document.getElementById("checkBuild").onclick=()=>{if(learnSession.locked)return;learnSession.locked=true;const made=selected.map(j=>pieces[j].x).join(" ").replace(/\s+([.,!?])/g,"$1"),ok=loose(made)===loose(target);const fb=document.getElementById("fb");fb.textContent=ok?"✓ "+target:"Правильно: "+target;fb.className="feedback-v2 "+(ok?"ok":"bad");bump(w.id,"context",ok);if(ok)learnSession.correct++;learnSession.n++;setTimeout(nextLearn,800)};
 }
 function renderLearnSummary(){
- panel().innerHTML='<div class="panel-head"><div><h2>Learn завершено</h2><span class="muted">Результат сеансу</span></div></div><div class="result-grid"><div class="result-box"><span class="muted">Правильно</span><b>'+learnSession.correct+' / '+SESSION_LEN+'</b></div><div class="result-box"><span class="muted">Слабкі слова</span><b>'+weakWords().length+'</b></div><div class="result-box"><span class="muted">Засвоєно</span><b>'+WORDS.filter(w=>status(w.id)==="known").length+'</b></div></div><div class="center-actions"><button class="btn green" id="againLearn">Ще один сеанс</button></div>'+masteryTable();
+ panel().innerHTML='<div class="panel-head"><div><h2>Learn завершено</h2><span class="muted">Результат сеансу</span></div></div><div class="result-grid"><div class="result-box"><span class="muted">Правильно</span><b>'+learnSession.correct+' / '+SESSION_LEN+'</b></div><div class="result-box"><span class="muted">Для повторення</span><b>'+baseScope().filter(w=>status(w.id)==="weak").length+'</b></div><div class="result-box"><span class="muted">Засвоєно</span><b>'+baseScope().filter(w=>status(w.id)==="known").length+'</b></div></div><div class="center-actions"><button class="btn green" id="againLearn">Ще один сеанс</button></div>';
  document.getElementById("againLearn").onclick=startLearn;
 }
 
 function startMatch(){
- const selected=WORDS.slice().sort(()=>Math.random()-.5).slice(0,6);
- const tiles=selected.flatMap(w=>[{id:w.id,t:"ca",text:w.display},{id:w.id,t:"uk",text:w.uk}]).sort(()=>Math.random()-.5);
- matchState={tiles,start:null,selected:null,matched:new Set(),timer:null,elapsed:0,mistakes:0};
- renderMatch(tiles);
+ const pool=scopeWords();if(pool.length<6){renderEmpty();return}
+ const selected=sample(pool,6),tiles=shuffle(selected.flatMap(w=>[{id:w.id,t:"ca",text:w.display},{id:w.id,t:"uk",text:w.uk}]));
+ matchState={tiles,start:null,selected:null,matched:new Set(),timer:null,elapsed:0,mistakes:0};renderMatch();
 }
-function renderMatch(tiles){
- panel().innerHTML='<div class="panel-head"><div><h2>Match</h2><span class="muted">Знайди 6 пар якомога швидше.</span></div><button class="btn secondary" id="restartMatch">Заново</button></div><div class="match-top"><div><span class="muted">Час</span><div class="match-clock" id="clock">0.0</div></div><div><span class="muted">Помилки</span><div class="match-clock" id="mistakes">0</div></div></div><div class="match-board">'+tiles.map((t,i)=>'<button class="match-tile" data-i="'+i+'" data-id="'+t.id+'" data-t="'+t.t+'">'+esc(t.text)+'</button>').join("")+'</div><div class="feedback-v2" id="matchFb"></div>';
+function renderMatch(){
+ const tiles=matchState.tiles;
+ panel().innerHTML='<div class="panel-head"><div><h2>Match</h2><span class="muted">Знайди 6 пар якомога швидше.</span></div><button class="btn secondary" id="restartMatch">Заново</button></div><div class="match-top"><div><span class="muted">Час</span><div class="match-clock" id="clock">0.0</div></div><div><span class="muted">Помилки</span><div class="match-clock" id="mistakes">0</div></div></div><div class="match-board">'+tiles.map((t,i)=>'<button class="match-tile" data-i="'+i+'" data-id="'+t.id+'" data-t="'+t.t+'">'+esc(t.text)+'</button>').join("")+'</div>';
  document.getElementById("restartMatch").onclick=startMatch;
  const btns=[...document.querySelectorAll(".match-tile")];
  btns.forEach(b=>b.onclick=()=>{
-   if(!matchState.start){matchState.start=performance.now();matchState.timer=setInterval(()=>{matchState.elapsed=(performance.now()-matchState.start)/1000;document.getElementById("clock").textContent=matchState.elapsed.toFixed(1)},100)}
+   if(!matchState.start){matchState.start=performance.now();matchState.timer=setInterval(()=>{matchState.elapsed=(performance.now()-matchState.start)/1000;const c=document.getElementById("clock");if(c)c.textContent=matchState.elapsed.toFixed(1)},100)}
    if(b.classList.contains("selected"))return;
    if(matchState.selected===null){matchState.selected=b;b.classList.add("selected");return}
    const a=matchState.selected;
    if(a.dataset.id===b.dataset.id&&a.dataset.t!==b.dataset.t){
-     a.classList.remove("selected");a.classList.add("matched");b.classList.add("matched");matchState.matched.add(a.dataset.id);bump(a.dataset.id,"recognition",true);matchState.selected=null;
-     if(matchState.matched.size===6){clearInterval(matchState.timer);const sec=((performance.now()-matchState.start)/1000);if(!data.bestMatch||sec<data.bestMatch)data.bestMatch=sec;save();setTimeout(()=>renderMatchDone(sec),300)}
+     a.classList.remove("selected");a.classList.add("matched");b.classList.add("matched");matchState.matched.add(a.dataset.id);bump(a.dataset.id,"meaning",true);matchState.selected=null;
+     if(matchState.matched.size===6){clearInterval(matchState.timer);const sec=(performance.now()-matchState.start)/1000;if(!data.bestMatch||sec<data.bestMatch)data.bestMatch=sec;save();setTimeout(()=>renderMatchDone(sec),250)}
    }else{
-     matchState.mistakes++;document.getElementById("mistakes").textContent=matchState.mistakes;bump(a.dataset.id,"recognition",false);a.classList.remove("selected");matchState.selected=b;b.classList.add("selected");
+     matchState.mistakes++;document.getElementById("mistakes").textContent=matchState.mistakes;bump(a.dataset.id,"meaning",false);a.classList.remove("selected");matchState.selected=b;b.classList.add("selected");
    }
  });
 }
@@ -330,53 +444,81 @@ function renderMatchDone(sec){
  document.getElementById("againMatch").onclick=startMatch;
 }
 
+function makeTestQuestion(w,i){
+ const cycle=["choice","write","spell","form","topic","choice","write","form","topic","spell"];
+ let kind=cycle[i%cycle.length];
+ if(w.rich&&i===4)kind="context";
+ if(kind==="choice")return{w,kind,skill:"meaning",expected:w.uk,options:translationOptions(w)};
+ if(kind==="write")return{w,kind,skill:"recall",expected:w.word};
+ if(kind==="spell")return{w,kind,skill:"spelling",expected:w.word};
+ if(kind==="form"){const q=formOptions(w);return{w,kind,skill:"form",expected:q.expected,label:q.label,options:q.options}}
+ if(kind==="context")return{w,kind,skill:"context",expected:w.rich.answer,prompt:w.rich.context};
+ return{w,kind:"topic",skill:"context",expected:w.topic,options:topicOptions(w)};
+}
 function startTest(){
- const qs=[];
- const picked=WORDS.slice().sort(()=>Math.random()-.5);
- for(let i=0;i<10;i++){
-   const w=picked[i%picked.length],type=["choice","write","context","spelling","choice"][i%5];
-   qs.push({w,type});
- }
- testState={qs,submitted:false};renderTest();
+ const pool=scopeWords();if(pool.length<10){renderEmpty();return}
+ testState={qs:sample(pool,10).map(makeTestQuestion)};renderTest();
 }
 function renderTest(){
- panel().innerHTML='<div class="panel-head"><div><h2>Test</h2><span class="muted">10 запитань · без миттєвих підказок</span></div><button class="btn secondary" id="newTest">Новий тест</button></div><div class="test-list">'+
- testState.qs.map((q,i)=>testQuestion(q,i)).join("")+'</div><div class="center-actions"><button class="btn" id="submitTest">Перевірити тест</button></div>';
+ panel().innerHTML='<div class="panel-head"><div><h2>Test</h2><span class="muted">10 змішаних запитань · без миттєвих підказок</span></div><button class="btn secondary" id="newTest">Новий тест</button></div><div class="test-list">'+testState.qs.map((q,i)=>testQuestionHtml(q,i)).join("")+'</div><div class="center-actions"><button class="btn" id="submitTest">Перевірити тест</button></div>';
  document.getElementById("newTest").onclick=startTest;document.getElementById("submitTest").onclick=gradeTest;
  testState.qs.forEach((q,i)=>{const sp=document.getElementById("speakT"+i);if(sp)sp.onclick=()=>speak(q.w.display)});
 }
-function testQuestion(q,i){
- if(q.type==="choice"){
-   const opts=distractors(q.w,"uk");
-   return '<div class="test-item" data-i="'+i+'"><h3>'+(i+1)+'. '+esc(q.w.display)+'</h3><div class="test-options">'+opts.map((o,j)=>'<label class="test-option"><input type="radio" name="q'+i+'" value="'+esc(o)+'"> '+esc(o)+'</label>').join("")+'</div></div>';
- }
- if(q.type==="write")return '<div class="test-item" data-i="'+i+'"><h3>'+(i+1)+'. Напиши каталонською: '+esc(q.w.uk)+'</h3><input class="test-input" id="q'+i+'" autocomplete="off"></div>';
- if(q.type==="context")return '<div class="test-item" data-i="'+i+'"><h3>'+(i+1)+'. '+esc(q.w.context)+'</h3><input class="test-input" id="q'+i+'" autocomplete="off"></div>';
- return '<div class="test-item" data-i="'+i+'"><h3>'+(i+1)+'. Диктант <button type="button" class="btn secondary" id="speakT'+i+'">🔊</button></h3><input class="test-input" id="q'+i+'" autocomplete="off" spellcheck="false"></div>';
+function radioOptions(i,opts){return '<div class="test-options">'+opts.map(o=>'<label class="test-option"><input type="radio" name="q'+i+'" value="'+esc(o)+'"> '+esc(o)+'</label>').join("")+'</div>'}
+function testQuestionHtml(q,i){
+ const n=i+1;
+ if(q.kind==="choice")return'<div class="test-item"><h3>'+n+'. '+esc(q.w.display)+'</h3>'+radioOptions(i,q.options)+'</div>';
+ if(q.kind==="write")return'<div class="test-item"><h3>'+n+'. Напиши каталонською: '+esc(q.w.uk)+'</h3><input class="test-input" id="q'+i+'" autocomplete="off"></div>';
+ if(q.kind==="spell")return'<div class="test-item"><h3>'+n+'. Диктант <button type="button" class="btn secondary" id="speakT'+i+'">🔊</button></h3><input class="test-input" id="q'+i+'" autocomplete="off" spellcheck="false"></div>';
+ if(q.kind==="form")return'<div class="test-item"><h3>'+n+'. '+esc(q.label)+': '+esc(q.w.word)+'</h3>'+radioOptions(i,q.options)+'</div>';
+ if(q.kind==="context")return'<div class="test-item"><h3>'+n+'. '+esc(q.prompt)+'</h3><input class="test-input" id="q'+i+'" autocomplete="off"></div>';
+ return'<div class="test-item"><h3>'+n+'. До якої теми належить '+esc(q.w.display)+'?</h3>'+radioOptions(i,q.options)+'</div>';
 }
 function gradeTest(){
  let score=0,details=[];
  testState.qs.forEach((q,i)=>{
-   let answer="",ok=false,skill="recall";
-   if(q.type==="choice"){const r=document.querySelector('input[name="q'+i+'"]:checked');answer=r?r.value:"";ok=answer===q.w.uk;skill="recognition"}
-   else{answer=(document.getElementById("q"+i)||{}).value||"";if(q.type==="spelling"){ok=strict(answer)===strict(q.w.word);skill="spelling"}else if(q.type==="context"){ok=loose(answer)===loose(q.w.contextAnswer);skill="context"}else{ok=loose(answer)===loose(q.w.word);skill="recall"}}
-   if(ok)score++;bump(q.w.id,skill,ok);details.push({q,ok});
+   let answer="";
+   if(["choice","form","topic"].includes(q.kind)){const r=document.querySelector('input[name="q'+i+'"]:checked');answer=r?r.value:""}
+   else answer=(document.getElementById("q"+i)||{}).value||"";
+   const ok=(q.kind==="spell"?strict(answer):loose(answer))===(q.kind==="spell"?strict(q.expected):loose(q.expected));
+   if(ok)score++;bump(q.w.id,q.skill,ok);details.push({q,ok});
  });
- panel().innerHTML='<div class="panel-head"><div><h2>Результат Test</h2></div></div><div class="result-grid"><div class="result-box"><span class="muted">Score</span><b>'+score+' / 10</b></div><div class="result-box"><span class="muted">Accuracy</span><b>'+Math.round(score*10)+'%</b></div></div><div class="test-list" style="margin-top:18px">'+details.map((d,i)=>'<div class="test-item"><b>'+(d.ok?"✓":"✗")+' '+esc(d.q.w.display)+'</b><div class="muted">'+esc(d.q.w.uk)+'</div></div>').join("")+'</div><div class="center-actions"><button class="btn" id="againTest">Новий тест</button></div>';
+ panel().innerHTML='<div class="panel-head"><div><h2>Результат Test</h2></div></div><div class="result-grid"><div class="result-box"><span class="muted">Score</span><b>'+score+' / 10</b></div><div class="result-box"><span class="muted">Accuracy</span><b>'+Math.round(score*10)+'%</b></div></div><div class="test-list" style="margin-top:18px">'+details.map(d=>'<div class="test-item"><b>'+(d.ok?"✓":"✗")+' '+esc(d.q.w.display)+'</b><div class="muted">'+esc(d.q.w.uk)+'</div></div>').join("")+'</div><div class="center-actions"><button class="btn" id="againTest">Новий тест</button></div>';
  document.getElementById("againTest").onclick=startTest;
 }
-function masteryTable(){
- return '<table class="words-table"><thead><tr><th>Слово</th><th>Mastery</th><th>Статус</th></tr></thead><tbody>'+WORDS.map(w=>{const a=Math.round(average(w.id));const st=status(w.id);return '<tr><td><b>'+esc(w.display)+'</b><div class="muted">'+esc(w.uk)+'</div></td><td><div class="mastery-dots">'+[1,2,3,4,5].map(n=>'<i class="'+(a>=n?"on":"")+'"></i>').join("")+'</div></td><td><span class="'+(st==="known"?"badge-ok":"badge-due")+'">'+(st==="known"?"Known":st==="weak"?"Weak":"Learning")+'</span></td></tr>'}).join("")+'</tbody></table>';
+
+function renderDictionary(){
+ const scope=scopeWords();
+ const q=dictSearch.trim().toLocaleLowerCase("uk");
+ const filtered=q?scope.filter(w=>(w.display+" "+w.uk+" "+w.topic).toLocaleLowerCase("uk").includes(q)):scope;
+ const pageSize=50,pages=Math.max(1,Math.ceil(filtered.length/pageSize));if(dictPage>=pages)dictPage=pages-1;
+ const rows=filtered.slice(dictPage*pageSize,(dictPage+1)*pageSize);
+ panel().innerHTML='<div class="panel-head"><div><h2>Словник</h2><span class="muted">'+filtered.length+' слів знайдено</span></div></div><div class="dictionary-tools"><input id="dictSearch" type="text" value="'+esc(dictSearch)+'" placeholder="Пошук каталонською, українською або за темою"><button class="btn secondary" id="clearSearch">Очистити</button></div>'+
+ '<div style="overflow:auto"><table class="words-table"><thead><tr><th>#</th><th>Català</th><th>Українська</th><th>Тема</th><th>Статус</th></tr></thead><tbody>'+rows.map(w=>'<tr><td>'+w.id.slice(1)+'</td><td><b>'+esc(w.display)+'</b><div class="muted">'+esc(posLabel(w.pos))+'</div></td><td>'+esc(w.uk)+'</td><td>'+esc(w.topic)+'</td><td>'+statusBadge(w)+'</td></tr>').join("")+'</tbody></table></div>'+
+ '<div class="pager"><button class="btn secondary" id="prevPage" '+(dictPage===0?"disabled":"")+'>←</button><span>Сторінка '+(dictPage+1)+' / '+pages+'</span><button class="btn secondary" id="nextPage" '+(dictPage>=pages-1?"disabled":"")+'>→</button></div>';
+ const inp=document.getElementById("dictSearch");inp.oninput=()=>{dictSearch=inp.value;dictPage=0;renderDictionary()};
+ document.getElementById("clearSearch").onclick=()=>{dictSearch="";dictPage=0;renderDictionary()};
+ document.getElementById("prevPage").onclick=()=>{dictPage--;renderDictionary()};
+ document.getElementById("nextPage").onclick=()=>{dictPage++;renderDictionary()};
+}
+function statusBadge(w){
+ const st=status(w.id);
+ if(st==="known")return'<span class="badge-ok">Known</span>';
+ if(st==="weak")return'<span class="badge-due">Review</span>';
+ return'<span class="muted">Learning</span>';
 }
 
+levelSelect.onchange=()=>{selectedLevel=levelSelect.value;selectedTopic="all";weakOnly=false;document.getElementById("weakBtn").textContent="Слова для повторення";updateTopics();cardIndex=0;dictPage=0;refreshStats();modeRender()};
+topicSelect.onchange=()=>{selectedTopic=topicSelect.value;weakOnly=false;document.getElementById("weakBtn").textContent="Слова для повторення";cardIndex=0;dictPage=0;refreshStats();modeRender()};
 document.getElementById("weakBtn").onclick=()=>{
  weakOnly=!weakOnly;
- document.getElementById("weakBtn").textContent=weakOnly?"Усі слова":"Слабкі слова";
- if(weakOnly&&!weakWords().length){alert("Поки що слабких слів немає.");weakOnly=false;document.getElementById("weakBtn").textContent="Слабкі слова";return}
- if(mode==="cards"){cardIndex=0;renderCards()}else if(mode==="learn")startLearn();
+ if(weakOnly&&!baseScope().some(w=>status(w.id)==="weak")){weakOnly=false;alert("У цій вибірці поки немає слів для повторення.");return}
+ document.getElementById("weakBtn").textContent=weakOnly?"Показати всі слова":"Слова для повторення";
+ cardIndex=0;dictPage=0;refreshStats();modeRender();
 };
-document.getElementById("resetAll").onclick=()=>{if(confirm("Скинути весь прогрес прототипу Study words?")){localStorage.removeItem(STORE);location.reload()}};
+document.getElementById("resetAll").onclick=()=>{if(confirm("Скинути весь локальний прогрес Study words на цьому пристрої?")){localStorage.removeItem(STORE);location.reload()}};
 
+updateTopics();
 refreshStats();
 renderCards();
 </script>
