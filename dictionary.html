@@ -46,8 +46,10 @@
     <a class="study-word-back" href="study.html">← Back</a>
     <nav class="study-word-tabs" aria-label="Study words">
       <a href="vocabulary.html">Вивчення слів</a>
+      <a href="vocabulary.html?review=1">Слова для повторення</a>
       <a class="active" aria-current="page" href="dictionary.html">Словник</a>
       <a href="progress.html">Прогрес</a>
+      <button class="study-word-header-action icon" id="resetAll" title="Скинути прогрес">↺</button>
     </nav>
   </div>
     <nav class="topnav section-home-nav" aria-label="Навігація">
@@ -118,6 +120,7 @@ const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>({
  display:row[0],uk:row[1],pos:row[2],topic:row[3],level:level.id,levelLabel:level.label
 })));
 const STORE="catVocabularyAdaptiveV3";
+const PHRASE_STORE="catVocabularyPracticeV1";
 const SKILLS=["meaning","recall"];
 const data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:{}};
 
@@ -211,6 +214,14 @@ searchInput.oninput=()=>{
 };
 document.getElementById("prevPage").onclick=()=>{if(page>0){page--;render()}};
 document.getElementById("nextPage").onclick=()=>{page++;render()};
+
+document.getElementById("resetAll").onclick=()=>{
+ if(confirm("Скинути весь локальний прогрес Study words на цьому пристрої?")){
+   localStorage.removeItem(STORE);
+   localStorage.removeItem(PHRASE_STORE);
+   location.reload();
+ }
+};
 
 updateTopics();
 render();
