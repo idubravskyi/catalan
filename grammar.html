@@ -441,26 +441,20 @@ summary{
   <div class="grammar-page-title"><h1>Граматика</h1></div>
   <div class="grammar-layout">
   <aside class="card">
-    <h2>Налаштування</h2>
+    <h2>Основи граматики</h2>
+    <p class="muted">Невеликий базовий набір слів і фраз використовується тільки як матеріал для граматичних вправ.</p>
 
-    <label for="levelSelect"><b>Level</b></label>
-    <select id="levelSelect">
-      <option value="level1">Level 1</option>
-      <option value="level2">Level 2</option>
-      <option value="level3">Level 3</option>
-      <option value="level4">Level 4</option>
+    <select id="levelSelect" class="hidden" aria-hidden="true">
+      <option value="core">Основи</option>
     </select>
+    <select id="blockSelect" class="hidden" aria-hidden="true">
+      <option value="grammar_core">Основи</option>
+    </select>
+    <p class="hidden" id="blockDescription"></p>
+    <button class="hidden" id="studyMode" type="button">Вивчити слова</button>
+    <button class="hidden" id="practiceMode" type="button">Практика</button>
 
-    <label for="blockSelect"><b>Блок лексики</b></label>
-    <select id="blockSelect"></select>
-    <p class="muted" id="blockDescription"></p>
-
-    <div class="mode-switch" aria-label="Режим роботи">
-      <button class="mode active" id="studyMode" type="button">1. Вивчити слова</button>
-      <button class="mode" id="practiceMode" type="button">2. Практика</button>
-    </div>
-
-    <div id="grammarControls" class="hidden">
+    <div id="grammarControls">
       <label for="personSelect"><b>Граматична особа</b></label>
       <select id="personSelect">
         <option value="random">Випадково — всі особи</option>
@@ -472,39 +466,33 @@ summary{
         <option value="ells">ells / elles</option>
       </select>
 
-      <h3>Мініуроки</h3>
-      <div class="lesson-group">
-        <div class="lesson-group-title">Фрази</div>
-        <button class="lesson active" data-lesson="phrase">1. Переклад фрази</button>
-        <button class="lesson" data-lesson="choice">2. Обери фразу</button>
-      </div>
-
+      <h3>Теми</h3>
       <div class="lesson-group">
         <div class="lesson-group-title">Модальні конструкції</div>
-        <button class="lesson" data-lesson="modal">3. He de / Puc / Vull</button>
+        <button class="lesson" data-lesson="modal">He de / Puc / Vull</button>
       </div>
 
       <div class="lesson-group">
         <div class="lesson-group-title">Склади речення</div>
-        <button class="lesson" data-lesson="present_build">4. Теперішній час</button>
-        <button class="lesson" data-lesson="negative_build">5. Заперечення</button>
-        <button class="lesson" data-lesson="question_build">6. Питання</button>
-        <button class="lesson" data-lesson="past_build">7. Минулий час</button>
-        <button class="lesson" data-lesson="future_build">8. Майбутній час</button>
+        <button class="lesson" data-lesson="present_build">Теперішній час</button>
+        <button class="lesson" data-lesson="negative_build">Заперечення</button>
+        <button class="lesson" data-lesson="question_build">Питання</button>
+        <button class="lesson" data-lesson="past_build">Минулий час</button>
+        <button class="lesson" data-lesson="future_build">Майбутній час</button>
       </div>
 
       <div class="lesson-group">
         <div class="lesson-group-title">Заповни</div>
-        <button class="lesson" data-lesson="present_fill">9. Теперішній час</button>
-        <button class="lesson" data-lesson="negative_fill">10. Заперечення</button>
-        <button class="lesson" data-lesson="question_fill">11. Питання</button>
-        <button class="lesson" data-lesson="past_fill">12. Минулий час</button>
-        <button class="lesson" data-lesson="future_fill">13. Майбутній час</button>
+        <button class="lesson active" data-lesson="present_fill">Теперішній час</button>
+        <button class="lesson" data-lesson="negative_fill">Заперечення</button>
+        <button class="lesson" data-lesson="question_fill">Питання</button>
+        <button class="lesson" data-lesson="past_fill">Минулий час</button>
+        <button class="lesson" data-lesson="future_fill">Майбутній час</button>
       </div>
 
       <div class="lesson-group">
         <div class="lesson-group-title">Повторення</div>
-        <button class="lesson" data-lesson="mixed">14. Змішана практика</button>
+        <button class="lesson" data-lesson="mixed">Змішана практика</button>
       </div>
     </div>
 
@@ -520,7 +508,7 @@ summary{
   </aside>
 
   <section class="card">
-    <div id="studyPanel">
+    <div id="studyPanel" class="hidden">
       <h2>Вивчення нової лексики</h2>
       <p class="muted">Переглянь слова у блоці — не більше 5. Прочитай переклад і познач фразу як вивчену. Для дієслів також вивчи відмінювання за всіма особами.</p>
 
@@ -2579,6 +2567,21 @@ const BLOCKS = [
     "level": "level4"
   }
 ];
+
+const GRAMMAR_CORE_SOURCE = BLOCKS.filter(b=>b.level==="level1").slice(0,10);
+const GRAMMAR_CORE_PHRASES = [...new Map(
+  GRAMMAR_CORE_SOURCE
+    .flatMap(b=>b.phrases)
+    .map(p=>[p.ca,p])
+).values()];
+const GRAMMAR_CORE_BLOCK = {
+  id:"grammar_core",
+  level:"core",
+  title:"Основи",
+  description:"Базові повсякденні фрази для відпрацювання граматики.",
+  phrases:GRAMMAR_CORE_PHRASES
+};
+
 const PRESENT_FORMS = {"acceptar":["accepto","acceptes","accepta","acceptem","accepteu","accepten"],"aconseguir":["aconsegueixo","aconsegueixes","aconsegueix","aconseguim","aconseguiu","aconsegueixen"],"actuar":["actuo","actues","actua","actuem","actueu","actuen"],"adaptar":["adapto","adaptes","adapta","adaptem","adapteu","adapten"],"afrontar":["afronto","afrontes","afronta","afrontem","afronteu","afronten"],"ajudar":["ajudo","ajudes","ajuda","ajudem","ajudeu","ajuden"],"anar":["vaig","vas","va","anem","aneu","van"],"aprendre":["aprenc","aprens","aprèn","aprenem","apreneu","aprenen"],"aprofitar":["aprofito","aprofites","aprofita","aprofitem","aprofiteu","aprofiten"],"arribar":["arribo","arribes","arriba","arribem","arribeu","arriben"],"assolir":["assoleixo","assoleixes","assoleix","assolim","assoliu","assoleixen"],"assumir":["assumeixo","assumeixes","assumeix","assumim","assumiu","assumeixen"],"augmentar":["augmento","augmentes","augmenta","augmentem","augmenteu","augmenten"],"buscar":["busco","busques","busca","busquem","busqueu","busquen"],"canviar":["canvio","canvies","canvia","canviem","canvieu","canvien"],"causar":["causo","causes","causa","causem","causeu","causen"],"cometre":["cometo","comets","comet","cometem","cometeu","cometen"],"compartir":["comparteixo","comparteixes","comparteix","compartim","compartiu","comparteixen"],"complir":["compleixo","compleixes","compleix","complim","compliu","compleixen"],"comptar":["compto","comptes","compta","comptem","compteu","compten"],"confirmar":["confirmo","confirmes","confirma","confirmem","confirmeu","confirmen"],"corregir":["corregeixo","corregeixes","corregeix","corregim","corregiu","corregeixen"],"crear":["creo","crees","crea","creem","creeu","creen"],"defensar":["defenso","defenses","defensa","defensem","defenseu","defensen"],"demanar":["demano","demanes","demana","demanem","demaneu","demanen"],"dependre":["depenc","depens","depèn","depenem","depeneu","depenen"],"donar":["dono","dones","dona","donem","doneu","donen"],"dur":["duc","dus","duu","duem","dueu","duen"],"entendre":["entenc","entens","entén","entenem","enteneu","entenen"],"escoltar":["escolto","escoltes","escolta","escoltem","escolteu","escolten"],"escriure":["escric","escrius","escriu","escrivim","escriviu","escriuen"],"estalviar":["estalvio","estalvies","estalvia","estalviem","estalvieu","estalvien"],"estar":["estic","estàs","està","estem","esteu","estan"],"evitar":["evito","evites","evita","evitem","eviteu","eviten"],"explicar":["explico","expliques","explica","expliquem","expliqueu","expliquen"],"expressar":["expresso","expresses","expressa","expressem","expresseu","expressen"],"fer":["faig","fas","fa","fem","feu","fan"],"fomentar":["fomento","fomentes","fomenta","fomentem","fomenteu","fomenten"],"incomplir":["incompleixo","incompleixes","incompleix","incomplim","incompliu","incompleixen"],"limitar":["limito","limites","limita","limitem","limiteu","limiten"],"llegir":["llegeixo","llegeixes","llegeix","llegim","llegiu","llegeixen"],"mantenir":["mantinc","mantens","manté","mantenim","manteniu","mantenen"],"millorar":["milloro","millores","millora","millorem","milloreu","milloren"],"obtenir":["obtinc","obtens","obté","obtenim","obteniu","obtenen"],"parar":["paro","pares","para","parem","pareu","paren"],"participar":["participo","participes","participa","participem","participeu","participen"],"perdre":["perdo","perds","perd","perdem","perdeu","perden"],"posar":["poso","poses","posa","posem","poseu","posen"],"prendre":["prenc","prens","pren","prenem","preneu","prenen"],"preparar":["preparo","prepares","prepara","preparem","prepareu","preparen"],"promoure":["promoc","promous","promou","promovem","promoveu","promouen"],"protegir":["protegeixo","protegeixes","protegeix","protegim","protegiu","protegeixen"],"qüestionar":["qüestiono","qüestiones","qüestiona","qüestionem","qüestioneu","qüestionen"],"rebutjar":["rebutjo","rebutges","rebutja","rebutgem","rebutgeu","rebutgen"],"recollir":["recullo","reculls","recull","recollim","recolliu","recullen"],"reduir":["redueixo","redueixes","redueix","reduïm","reduïu","redueixen"],"resoldre":["resolc","resols","resol","resolem","resoleu","resolen"],"respectar":["respecto","respectes","respecta","respectem","respecteu","respecten"],"respondre":["responc","respons","respon","responem","responeu","responen"],"satisfer":["satisfac","satisfàs","satisfà","satisfem","satisfeu","satisfan"],"sentir":["sento","sents","sent","sentim","sentiu","senten"],"superar":["supero","superes","supera","superem","supereu","superen"],"tenir":["tinc","tens","té","tenim","teniu","tenen"],"tractar":["tracto","tractes","tracta","tractem","tracteu","tracten"],"treballar":["treballo","treballes","treballa","treballem","treballeu","treballen"],"trencar":["trenco","trenques","trenca","trenquem","trenqueu","trenquen"],"treure":["trec","treus","treu","traiem","traieu","treuen"],"trobar":["trobo","trobes","troba","trobem","trobeu","troben"],"valorar":["valoro","valores","valora","valorem","valoreu","valoren"],"menjar":["menjo","menges","menja","mengem","mengeu","mengen"],"beure":["bec","beus","beu","bevem","beveu","beuen"],"mirar":["miro","mires","mira","mirem","mireu","miren"],"parlar":["parlo","parles","parla","parlem","parleu","parlen"],"obrir":["obro","obres","obre","obrim","obriu","obren"],"tancar":["tanco","tanques","tanca","tanquem","tanqueu","tanquen"],"dormir":["dormo","dorms","dorm","dormim","dormiu","dormen"],"viure":["visc","vius","viu","vivim","viviu","viuen"],"entrar":["entro","entres","entra","entrem","entreu","entren"],"sortir":["surto","surts","surt","sortim","sortiu","surten"],"netejar":["netejo","neteges","neteja","netegem","netegeu","netegen"],"rentar":["rento","rentes","renta","rentem","renteu","renten"],"seure":["sec","seus","seu","seiem","seieu","seuen"],"estudiar":["estudio","estudies","estudia","estudiem","estudieu","estudien"],"preguntar":["pregunto","preguntes","pregunta","preguntem","pregunteu","pregunten"],"dibuixar":["dibuixo","dibuixes","dibuixa","dibuixem","dibuixeu","dibuixen"],"recordar":["recordo","recordes","recorda","recordem","recordeu","recorden"],"veure":["veig","veus","veu","veiem","veieu","veuen"],"visitar":["visito","visites","visita","visitem","visiteu","visiten"],"jugar":["jugo","jugues","juga","juguem","jugueu","juguen"],"estimar":["estimo","estimes","estima","estimem","estimeu","estimen"],"esperar":["espero","esperes","espera","esperem","espereu","esperen"],"saludar":["saludo","saludes","saluda","saludem","saludeu","saluden"],"llevar":["llevo","lleves","lleva","llevem","lleveu","lleven"],"vestir":["vesteixo","vesteixes","vesteix","vestim","vestiu","vesteixen"],"esmorzar":["esmorzo","esmorzes","esmorza","esmorzem","esmorzeu","esmorzen"],"tornar":["torno","tornes","torna","tornem","torneu","tornen"],"dinar":["dino","dines","dina","dinem","dineu","dinen"],"descansar":["descanso","descanses","descansa","descansem","descanseu","descansen"],"sopar":["sopo","sopes","sopa","sopem","sopeu","sopen"],"comprar":["compro","compres","compra","comprem","compreu","compren"],"cuinar":["cuino","cuines","cuina","cuinem","cuineu","cuinen"],"tallar":["tallo","talles","talla","tallem","talleu","tallen"],"voler":["vull","vols","vol","volem","voleu","volen"],"caminar":["camino","camines","camina","caminem","camineu","caminen"],"girar":["giro","gires","gira","girem","gireu","giren"],"pujar":["pujo","puges","puja","pugem","pugeu","pugen"],"baixar":["baixo","baixes","baixa","baixem","baixeu","baixen"],"portar":["porto","portes","porta","portem","porteu","porten"],"necessitar":["necessito","necessites","necessita","necessitem","necessiteu","necessiten"],"poder":["puc","pots","pot","podem","podeu","poden"],"dir":["dic","dius","diu","diem","dieu","diuen"],"riure":["ric","rius","riu","riem","rieu","riuen"],"plorar":["ploro","plores","plora","plorem","ploreu","ploren"],"repetir":["repeteixo","repeteixes","repeteix","repetim","repetiu","repeteixen"],"pagar":["pago","pagues","paga","paguem","pagueu","paguen"],"triar":["trio","tries","tria","triem","trieu","trien"]};
 const FUTURE_STEMS = {"acceptar":"acceptar","aconseguir":"aconseguir","actuar":"actuar","adaptar":"adaptar","afrontar":"afrontar","ajudar":"ajudar","anar":"anir","aprendre":"aprendr","aprofitar":"aprofitar","arribar":"arribar","assolir":"assolir","assumir":"assumir","augmentar":"augmentar","buscar":"buscar","canviar":"canviar","causar":"causar","cometre":"cometr","compartir":"compartir","complir":"complir","comptar":"comptar","confirmar":"confirmar","corregir":"corregir","crear":"crear","defensar":"defensar","demanar":"demanar","dependre":"dependr","donar":"donar","dur":"dur","entendre":"entendr","escoltar":"escoltar","escriure":"escriur","estalviar":"estalviar","estar":"estar","evitar":"evitar","explicar":"explicar","expressar":"expressar","fer":"far","fomentar":"fomentar","incomplir":"incomplir","limitar":"limitar","llegir":"llegir","mantenir":"mantindr","millorar":"millorar","obtenir":"obtindr","parar":"parar","participar":"participar","perdre":"perdr","posar":"posar","prendre":"prendr","preparar":"preparar","promoure":"promour","protegir":"protegir","qüestionar":"qüestionar","rebutjar":"rebutjar","recollir":"recollir","reduir":"reduir","resoldre":"resoldr","respectar":"respectar","respondre":"respondr","satisfer":"satisfar","sentir":"sentir","superar":"superar","tenir":"tindr","tractar":"tractar","treballar":"treballar","trencar":"trencar","treure":"traur","trobar":"trobar","valorar":"valorar","menjar":"menjar","beure":"beur","mirar":"mirar","parlar":"parlar","obrir":"obrir","tancar":"tancar","dormir":"dormir","viure":"viur","entrar":"entrar","sortir":"sortir","netejar":"netejar","rentar":"rentar","seure":"seur","estudiar":"estudiar","preguntar":"preguntar","dibuixar":"dibuixar","recordar":"recordar","veure":"veur","visitar":"visitar","jugar":"jugar","estimar":"estimar","esperar":"esperar","saludar":"saludar","llevar":"llevar","vestir":"vestir","esmorzar":"esmorzar","tornar":"tornar","dinar":"dinar","descansar":"descansar","sopar":"sopar","comprar":"comprar","cuinar":"cuinar","tallar":"tallar","voler":"voldr","caminar":"caminar","girar":"girar","pujar":"pujar","baixar":"baixar","portar":"portar","necessitar":"necessitar","poder":"podr","dir":"dir","riure":"riur","plorar":"plorar","repetir":"repetir","pagar":"pagar","triar":"triar"};
 const FUTURE_ENDINGS = ["é","às","à","em","eu","an"];
@@ -2727,12 +2730,12 @@ function storageSet(key,value){
   catch(e){MEMORY_STORAGE[key]=value}
 }
 
-let selectedBlockId="beginner1";
-let currentMode="study";
+let selectedBlockId="grammar_core";
+let currentMode="practice";
 let studyIndex=0;
 let selectedPersonId="random";
-let currentLesson="phrase";
-let actualLesson="phrase";
+let currentLesson="present_fill";
+let actualLesson="present_fill";
 let currentPhrase=null;
 let generated=null;
 let currentPerson=null;
@@ -2811,7 +2814,7 @@ function compareAnswer(user,expected){
 }
 function capitalize(text){return text?text.charAt(0).toUpperCase()+text.slice(1):text}
 function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
-function currentBlock(){return BLOCKS.find(b=>b.id===selectedBlockId)||BLOCKS[0]}
+function currentBlock(){return GRAMMAR_CORE_BLOCK}
 function currentBlockTitle(){return currentBlock().title}
 function getPhrases(){return currentBlock().phrases}
 
@@ -3116,12 +3119,12 @@ function selectedPersonLabel(){
 }
 
 function selectedLevelLabel(){
-  return levelSelect.options[levelSelect.selectedIndex]?.text||"";
+  return "Основи";
 }
 
 function currentFilterDescription(maximum){
   const lessonLabel=LESSONS[currentLesson]?.label||"";
-  return `${selectedLevelLabel()} · ${currentBlockTitle()} · ${selectedPersonLabel()} · ${lessonLabel}: максимум ${maximum} завдань = 100%.`;
+  return `Основи · ${selectedPersonLabel()} · ${lessonLabel}: максимум ${maximum} завдань = 100%.`;
 }
 
 function pickPhrase(){
@@ -3318,7 +3321,7 @@ function startQuestion(){
 }
 
 function phraseKey(blockId,phrase){return `${blockId}::${phrase.ca}`}
-function beginnerBlocks(){return BLOCKS.filter(b=>b.level==="level1")}
+function beginnerBlocks(){return [GRAMMAR_CORE_BLOCK]}
 function beginnerWordKeys(){return beginnerBlocks().flatMap(b=>b.phrases.map(p=>phraseKey(b.id,p)))}
 function beginnerCompletion(){
   const keys=beginnerWordKeys();
@@ -3333,8 +3336,8 @@ function beginnerCompletion(){
 function renderBeginnerProgress(){
   const p=beginnerCompletion();
   let status=`Вивчено <b>${p.learned} / ${p.total}</b> слів. Граматична практика: <b>${p.attempts}</b> спроб, точність <b>${p.attempts?p.accuracy+"%":"—"}</b>.`;
-  if(p.complete) status+=`<br><b>Level 1 завершено. Можна переходити до Level 2 — повсякденна лексика A1–A2.</b>`;
-  else status+=`<br><span class="muted">Для завершення: вивчити всі 100 слів, виконати щонайменше 10 вправ у кожному блоці Level 1 та отримати загальну точність не нижче 80%.</span>`;
+  if(p.complete) status+=`<br><b>Базовий набір опрацьовано.</b>`;
+  else status+=`<br><span class="muted">Цей блок використовується лише як допоміжний матеріал для граматики.</span>`;
   document.getElementById("beginnerProgress").innerHTML=status;
 }
 function renderStudyTable(){
@@ -3803,7 +3806,7 @@ function renderAggregateTable(selector,items,getRecords,getLabel){
     tbody.innerHTML+=`<tr><td>${getLabel(item)}</td><td>${good}</td><td>${total}</td><td>${total?pct+"%":"—"}</td><td>${total?qualityText(pct).text:"Немає даних"}</td></tr>`;
   });
 }
-function renderBlockTable(){renderAggregateTable("#blockTable",BLOCKS,b=>records.filter(r=>r.blockId===b.id),b=>b.title)}
+function renderBlockTable(){renderAggregateTable("#blockTable",[GRAMMAR_CORE_BLOCK],b=>records.filter(r=>r.blockId===b.id),b=>b.title)}
 function renderLessonTable(){
   const keys=Object.keys(LESSONS).filter(k=>k!=="mixed");
   renderAggregateTable("#lessonTable",keys,k=>records.filter(r=>(r.actualLesson||r.lesson)===k),k=>LESSONS[k].label);
@@ -3856,39 +3859,18 @@ function exportCsv(){
 }
 
 function selectedLevel(){
-  return levelSelect.value||"level1";
+  return "core";
 }
 
-function initBlockSelect(preferredBlockId=selectedBlockId){
-  const levelBlocks=BLOCKS.filter(b=>b.level===selectedLevel());
-  blockSelect.innerHTML=levelBlocks
-    .map(b=>`<option value="${b.id}">${b.title} (${b.phrases.length})</option>`)
-    .join("");
-
-  const preferredExists=levelBlocks.some(b=>b.id===preferredBlockId);
-  selectedBlockId=preferredExists?preferredBlockId:levelBlocks[0].id;
-  blockSelect.value=selectedBlockId;
-  blockDescription.textContent=currentBlock().description;
+function initBlockSelect(){
+  selectedBlockId="grammar_core";
+  levelSelect.value="core";
+  blockSelect.value="grammar_core";
+  blockDescription.textContent=GRAMMAR_CORE_BLOCK.description;
 }
 
-levelSelect.addEventListener("change",()=>{
-  initBlockSelect();
-  trackActivity(true);
-  updateMiniScore();
-  studyIndex=0;
-  if(currentMode==="study")renderStudy();
-  else{pickPhrase();render()}
-});
-
-blockSelect.addEventListener("change",()=>{
-  selectedBlockId=blockSelect.value;
-  blockDescription.textContent=currentBlock().description;
-  trackActivity(true);
-  updateMiniScore();
-  studyIndex=0;
-  if(currentMode==="study")renderStudy();
-  else{pickPhrase();render()}
-});
+levelSelect.addEventListener("change",()=>{initBlockSelect()});
+blockSelect.addEventListener("change",()=>{initBlockSelect()});
 personSelect.addEventListener("change",()=>{selectedPersonId=personSelect.value;trackActivity(true);updateMiniScore();pickPhrase();render()});
 document.querySelectorAll(".lesson").forEach(btn=>btn.addEventListener("click",()=>{
   document.querySelectorAll(".lesson").forEach(b=>b.classList.remove("active"));
@@ -3897,7 +3879,7 @@ document.querySelectorAll(".lesson").forEach(btn=>btn.addEventListener("click",(
 nextButton.addEventListener("click",()=>{if(!checkedThisQuestion)return;pickPhrase();render()});
 checkButton.addEventListener("click",check);
 document.getElementById("reset").addEventListener("click",()=>{
-  if(!confirm("Очистити результати вправ і позначки вивчених слів на цьому пристрої?"))return;
+  if(!confirm("Очистити результати граматичних вправ на цьому пристрої?"))return;
   records=[];learnedWords=new Set();activityLog=[];saveActivityLog();saveLearnedWords();saveRecords();showReport();
 });
 document.getElementById("showReport").addEventListener("click",showReport);
@@ -3926,12 +3908,11 @@ markLearned.addEventListener("click",()=>{
 });
 document.getElementById("exportCsv").addEventListener("click",exportCsv);
 
-levelSelect.value=currentBlock().level||"level1";
 initBlockSelect();
 updateMiniScore();
 pickPhrase();
 render();
-switchMode("study");
+switchMode("practice");
 </script>
 </body>
 </html>
