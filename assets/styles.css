@@ -217,3 +217,33 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
 @media(max-width:760px){
   .study-word-header-inner{overflow-x:auto}
 }
+
+
+/* Consistent top-level section navigation */
+.header-inner{position:relative}
+.topnav.section-home-nav{
+  position:absolute;
+  right:20px;
+  top:22px;
+  margin-top:0;
+}
+.topnav.section-home-nav a{
+  min-height:46px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:9px 13px;
+  border-radius:10px;
+  border:1px solid #ffffff30;
+  color:#eef2ff;
+  background:transparent;
+  text-decoration:none;
+}
+.topnav.section-home-nav a:hover,
+.topnav.section-home-nav a.active{
+  background:#fff;
+  color:#38366d;
+}
+@media(max-width:760px){
+  .topnav.section-home-nav{right:12px;top:18px}
+}
