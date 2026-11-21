@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Каталонська — слова, дієслова й граматика</title>
+  <title>Catalan · Граматика</title>
+  <link rel="stylesheet" href="assets/styles.css?v=20261122-grammar1">
   <style>
     :root {
       --bg:#f5f5f0; --card:#fff; --ink:#1f1f1f; --muted:#666; --line:#d8d8d0;
@@ -16,13 +17,6 @@
     header{background:var(--accent);color:#fff;padding:22px 18px}
     header h1{margin:0 0 6px;font-size:25px}
     header p{margin:0;color:#ddd}
-    .legacy-nav{max-width:1180px;margin:0 auto 12px;display:flex;align-items:center;gap:8px;padding:0 18px}
-    .legacy-nav a{min-height:46px;display:flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:10px;border:1px solid #ffffff30;color:#eef2ff;background:transparent;text-decoration:none;font-weight:700;white-space:nowrap}
-    .legacy-nav a:hover{background:#ffffff18;color:#fff}
-    header{position:relative}
-    .global-home{position:static;margin-left:auto;min-height:46px;padding:9px 13px;border-radius:10px;border:1px solid #ffffff30;background:transparent;color:#eef2ff;text-decoration:none;font:inherit;font-weight:400;line-height:1;white-space:nowrap;display:flex;align-items:center;justify-content:center}
-    .global-home:hover{background:#ffffff18;color:#fff}
-    @media(max-width:760px){.legacy-nav a,.global-home{min-height:40px;padding:7px 9px;font-size:.9rem}.global-home{margin-left:auto}}
     main{max-width:1240px;margin:0 auto;padding:18px;display:grid;grid-template-columns:1fr;gap:16px}
     @media(min-width:980px){main{grid-template-columns:340px 1fr}}
     .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
@@ -134,18 +128,318 @@ main,main>.card{min-width:0}button{white-space:normal}table{overflow-wrap:anywhe
 }
 
 
+
+/* Grammar UI — shared Study visual language */
+:root{
+  --bg:#f6f7fb;
+  --card:#fff;
+  --ink:#172033;
+  --muted:#66758f;
+  --line:#dce2ec;
+  --accent:#6757e8;
+  --ok:#0e8a62;
+  --bad:#c84848;
+  --warn:#a56c14;
+  --soft:#f0edff;
+  --soft2:#eef8f4;
+}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.study-word-header{
+  background:linear-gradient(120deg,#5446ca,#3378d6)!important;
+  color:#fff!important;
+  padding:0!important;
+  position:sticky!important;
+  top:0!important;
+  z-index:50!important;
+}
+.study-word-header .study-word-header-inner{
+  max-width:1180px!important;
+  margin:0 auto!important;
+  padding:12px 18px!important;
+  min-height:64px!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  flex-wrap:nowrap!important;
+}
+.study-word-header .brand{
+  color:#fff!important;
+  flex:0 0 auto!important;
+}
+.study-word-header .study-word-back,
+.study-word-header .grammar-tab{
+  min-height:46px!important;
+  padding:9px 13px!important;
+  border-radius:10px!important;
+  border:1px solid #ffffff30!important;
+  background:transparent!important;
+  color:#eef2ff!important;
+  text-decoration:none!important;
+  font-weight:750!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  white-space:nowrap!important;
+}
+.study-word-header .grammar-tab{
+  background:#fff!important;
+  color:#38366d!important;
+}
+.study-word-header .global-home{
+  position:static!important;
+  width:auto!important;
+  max-width:max-content!important;
+  margin-left:auto!important;
+  flex:0 0 auto!important;
+  min-height:46px!important;
+  padding:9px 13px!important;
+  border-radius:10px!important;
+  border:1px solid #ffffff30!important;
+  background:transparent!important;
+  color:#eef2ff!important;
+  text-decoration:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  font-weight:400!important;
+}
+
+main.grammar-page{
+  max-width:1180px!important;
+  margin:0 auto!important;
+  padding:24px 18px 44px!important;
+  display:block!important;
+}
+.grammar-page-title{
+  margin:0 0 16px;
+}
+.grammar-page-title h1{
+  margin:0;
+  font-size:clamp(2.2rem,5vw,3.45rem);
+  line-height:1.05;
+  letter-spacing:-.03em;
+}
+.grammar-layout{
+  display:grid;
+  grid-template-columns:300px minmax(0,1fr);
+  gap:16px;
+  align-items:start;
+}
+.grammar-layout>.card{
+  background:#fff!important;
+  border:1px solid var(--line)!important;
+  border-radius:20px!important;
+  padding:20px!important;
+  box-shadow:0 10px 30px rgba(34,46,80,.08)!important;
+}
+.grammar-layout>aside.card{
+  position:sticky;
+  top:88px;
+  max-height:calc(100vh - 108px);
+  overflow:auto;
+}
+.grammar-layout h2{
+  font-size:1.45rem;
+  margin:0 0 14px;
+}
+.grammar-layout h3{
+  font-size:1rem;
+  margin:20px 0 8px;
+}
+.grammar-layout label{
+  font-size:.88rem;
+  font-weight:750;
+  color:var(--ink);
+}
+.grammar-layout select,
+.grammar-layout input{
+  width:100%;
+  min-height:46px;
+  margin:6px 0 10px;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  color:var(--ink);
+}
+.mode-switch{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:7px!important;
+  padding:4px!important;
+  margin:14px 0!important;
+  border-radius:14px!important;
+  background:#eceff5!important;
+}
+button.mode{
+  min-height:44px!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:10px!important;
+  background:transparent!important;
+  color:#59677d!important;
+  font-weight:800!important;
+}
+button.mode.active{
+  background:#fff!important;
+  color:#38366d!important;
+  box-shadow:0 3px 10px rgba(34,46,80,.10)!important;
+}
+.lesson-group{
+  border:0!important;
+  border-radius:0!important;
+  padding:0!important;
+  margin:0 0 14px!important;
+  background:transparent!important;
+}
+.lesson-group-title{
+  margin:0 0 7px!important;
+  color:var(--muted)!important;
+  font-size:.76rem!important;
+  letter-spacing:.06em!important;
+}
+button.lesson{
+  width:100%!important;
+  min-height:42px!important;
+  margin:5px 0!important;
+  padding:9px 11px!important;
+  border:1px solid var(--line)!important;
+  border-radius:11px!important;
+  background:#fff!important;
+  color:var(--ink)!important;
+  font-weight:700!important;
+}
+button.lesson:hover{
+  border-color:#a99df5!important;
+  background:#f8f7ff!important;
+}
+button.lesson.active{
+  border-color:#6757e8!important;
+  background:#f0edff!important;
+  color:#4035a8!important;
+}
+.progress{
+  height:9px!important;
+  background:#e9edf4!important;
+}
+.bar{
+  background:linear-gradient(90deg,#6757e8,#3b82d8)!important;
+}
+.score{
+  font-size:1.4rem!important;
+  margin:8px 0!important;
+}
+button{
+  border-radius:12px!important;
+}
+button:not(.mode):not(.lesson){
+  min-height:44px;
+  padding:10px 14px;
+  background:#6757e8;
+  color:#fff;
+  border:1px solid #6757e8;
+  font-weight:750;
+}
+button.secondary{
+  background:#fff!important;
+  color:var(--ink)!important;
+  border:1px solid var(--line)!important;
+}
+button.danger{
+  background:#fff5f5!important;
+  color:#b23a3a!important;
+  border:1px solid #efcaca!important;
+}
+.study-card{
+  border:1px solid var(--line)!important;
+  border-radius:20px!important;
+  padding:24px!important;
+  background:linear-gradient(180deg,#fff,#fbfbff)!important;
+  box-shadow:none!important;
+}
+.study-progress,
+.metric,
+.level,
+.hint-panel,
+.task,
+.target,
+.mistakes{
+  border-color:var(--line)!important;
+  background:#fafbfe!important;
+}
+.study-uk{
+  color:#0e8a62!important;
+}
+.phrase-box{
+  background:#f5f3ff!important;
+  border:1px solid #e1ddfb!important;
+}
+.grammar-note{
+  background:#eef8f4!important;
+  border-color:#cde8dd!important;
+}
+.feedback.ok{background:#eaf8f2!important;color:#0e7654!important;border-color:#bde5d6!important}
+.feedback.bad{background:#fff1f1!important;color:#a43636!important;border-color:#f0c7c7!important}
+.feedback.assisted{background:#fff8e9!important;color:#946515!important;border-color:#ead8ad!important}
+table{
+  border-collapse:collapse!important;
+}
+th,td{
+  border-color:var(--line)!important;
+}
+details{
+  border-top:1px solid var(--line);
+  padding-top:10px;
+}
+summary{
+  color:#4035a8;
+}
+
+@media(max-width:980px){
+  .grammar-layout{
+    grid-template-columns:1fr;
+  }
+  .grammar-layout>aside.card{
+    position:static;
+    max-height:none;
+  }
+}
+@media(max-width:760px){
+  .study-word-header .study-word-header-inner{
+    padding:8px 12px!important;
+    gap:6px!important;
+    overflow-x:auto!important;
+  }
+  .study-word-header .brand span:last-child{display:none}
+  .study-word-header .study-word-back,
+  .study-word-header .grammar-tab,
+  .study-word-header .global-home{
+    min-height:40px!important;
+    padding:7px 9px!important;
+    font-size:.88rem!important;
+  }
+  main.grammar-page{padding:18px 12px 36px!important}
+}
+
 </style>
 </head>
 <body>
-<header>
-  <nav class="legacy-nav" aria-label="Навігація">
-    <a href="study.html">← Back</a>
+<header class="study-word-header">
+  <div class="study-word-header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
+    <a class="study-word-back" href="study.html">← Back</a>
+    <a class="grammar-tab" href="grammar.html" aria-current="page">Граматика</a>
     <a class="global-home" href="index.html">Home</a>
-  </nav>
-  <h1>Каталонська — слова й граматика</h1>
+  </div>
 </header>
 
-<main>
+<main class="grammar-page">
+  <div class="grammar-page-title"><h1>Граматика</h1></div>
+  <div class="grammar-layout">
   <aside class="card">
     <h2>Налаштування</h2>
 
@@ -319,6 +613,7 @@ main,main>.card{min-width:0}button{white-space:normal}table{overflow-wrap:anywhe
       <button class="secondary" id="backToPractice">Повернутися до вправ</button>
     </div>
   </section>
+  </div>
 </main>
 
 <script>
