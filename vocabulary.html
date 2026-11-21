@@ -220,7 +220,7 @@ let learnSession=null,matchState=null,testState=null,dictPage=0,dictSearch="";
 const PHRASE_BLOCKS=window.CATALAN_BLOCKS||[];
 const PHRASE_RECORD_KEY="catVocabularyPracticeV1";
 let phraseRecords=JSON.parse(localStorage.getItem(PHRASE_RECORD_KEY)||"[]");
-let phraseLevel="level1",phraseBlock=null,phraseMode="choice",phraseActualMode="choice",phrase=null,phraseExpected="",phraseSelected="",phraseBuilt=[],phraseChecked=false;
+let phraseMode="choice",phraseActualMode="choice",phrase=null,phraseExpected="",phraseSelected="",phraseBuilt=[],phraseChecked=false;
 let phraseCorrect=0,phraseTotal=0;
 
 const levelSelect=document.getElementById("levelSelect");
@@ -308,10 +308,6 @@ function modeRender(){
 function selectMode(m){
  mode=m;dictPage=0;
  document.querySelectorAll(".mode-card").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));
- const phraseModeOn=m==="phrases";
- document.querySelector(".filter-bar").style.display=phraseModeOn?"none":"";
- document.querySelector(".stats-row").style.display=phraseModeOn?"none":"";
- document.getElementById("weakBtn").style.display=phraseModeOn?"none":"";
  modeRender();
 }
 document.querySelectorAll(".mode-card").forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
@@ -506,36 +502,62 @@ function gradeTest(){
 }
 
 
-function phraseLevelBlocks(){return PHRASE_BLOCKS.filter(b=>b.level===phraseLevel)}
-function initPhraseBlock(){
- const items=phraseLevelBlocks();
- phraseBlock=items[0]||null;
- renderPhrasePractice();
+const ALL_PHRASES=PHRASE_BLOCKS.flatMap(b=>b.phrases.map(p=>({
+ ca:p.ca,uk:p.uk,level:b.level,blockId:b.id,blockTitle:b.title
+})));
+
+function phraseNorm(s){
+ return String(s||"").toLocaleLowerCase("ca").normalize("NFD")
+   .replace(/[\u0300-\u036f]/g,"")
+   .replace(/[’']/g," ")
+   .replace(/[-·]/g," ")
+   .replace(/[^a-z0-9ç]+/g," ")
+   .replace(/\s+/g," ").trim();
+}
+function wordMatchVariants(w){
+ const base=phraseNorm(w.word),out=new Set([base]);
+ if(!base.includes(" ")){
+   out.add(base+"s");
+   if(base.endsWith("a"))out.add(base.slice(0,-1)+"es");
+   if(w.pos==="adjective"&&!/[aeiou]$/.test(base)){
+     out.add(base+"a");out.add(base+"s");out.add(base+"es");
+   }
+ }
+ return [...out];
+}
+function phraseContainsWord(p,w){
+ const text=" "+phraseNorm(p.ca)+" ";
+ return wordMatchVariants(w).some(v=>text.includes(" "+v+" "));
+}
+function matchedPhrasesForScope(){
+ const words=scopeWords();
+ const allowedLevel=selectedLevel==="all"?null:selectedLevel;
+ return ALL_PHRASES
+   .filter(p=>!allowedLevel||p.level===allowedLevel)
+   .map(p=>({...p,matchedWords:words.filter(w=>phraseContainsWord(p,w))}))
+   .filter(p=>p.matchedWords.length>0);
 }
 function choosePhrase(){
- if(!phraseBlock||!phraseBlock.phrases.length)return null;
- return phraseBlock.phrases[Math.floor(Math.random()*phraseBlock.phrases.length)];
+ const pool=matchedPhrasesForScope();
+ return pool.length?pool[Math.floor(Math.random()*pool.length)]:null;
 }
 function renderPhrasePractice(){
- const levels=["level1","level2","level3","level4"];
- if(!phraseBlock||phraseBlock.level!==phraseLevel) phraseBlock=phraseLevelBlocks()[0]||null;
- if(!phraseBlock){panel().innerHTML='<div class="notice-v2">Немає фраз для цього рівня.</div>';return}
+ const pool=matchedPhrasesForScope(),words=scopeWords();
+ const levelName=selectedLevel==="all"?"Усі рівні":selectedLevel.replace("level","Level ");
+ const topicName=selectedTopic==="all"?"Усі теми":selectedTopic;
+ document.getElementById("scopeNote").textContent=(weakOnly?"Слова для повторення · ":"")+words.length+" слів · "+pool.length+" пов’язаних фраз";
  panel().innerHTML=
- '<div class="panel-head"><div><h2>Практика фраз</h2><span class="muted">350 готових фраз · окремо від словника</span></div><div class="muted"><b id="phraseScore">'+phraseCorrect+'</b> / <span id="phraseTotal">'+phraseTotal+'</span> правильно</div></div>'+
- '<div class="toolbar" style="margin-bottom:14px">'+
- '<label>Рівень<select id="phraseLevel">'+levels.map(l=>'<option value="'+l+'" '+(l===phraseLevel?'selected':'')+'>'+l.replace("level","Level ")+'</option>').join("")+'</select></label>'+
- '<label>Блок<select id="phraseBlock">'+phraseLevelBlocks().map(b=>'<option value="'+esc(b.id)+'" '+(b.id===phraseBlock.id?'selected':'')+'>'+esc(b.title)+'</option>').join("")+'</select></label>'+
- '</div>'+
+ '<div class="panel-head"><div><h2>Практика фраз</h2><span class="muted">'+esc(levelName)+' · '+esc(topicName)+' · '+pool.length+' пов’язаних фраз</span></div><div class="muted"><b id="phraseScore">'+phraseCorrect+'</b> / <span id="phraseTotal">'+phraseTotal+'</span> правильно</div></div>'+
+ '<div class="notice-v2">Фрази автоматично підбираються за словами з поточної групи Level / Topic.</div>'+
  '<div class="mode-grid" style="margin-bottom:16px">'+
- '<button class="mode-btn '+(phraseMode==="choice"?'active':'')+'" data-pmode="choice"><strong>Обери фразу</strong><span class="muted">Українська → 4 варіанти</span></button>'+
- '<button class="mode-btn '+(phraseMode==="write"?'active':'')+'" data-pmode="write"><strong>Напиши фразу</strong><span class="muted">Українська → Català</span></button>'+
- '<button class="mode-btn '+(phraseMode==="build"?'active':'')+'" data-pmode="build"><strong>Склади фразу</strong><span class="muted">Слова у правильному порядку</span></button>'+
- '<button class="mode-btn '+(phraseMode==="mixed"?'active':'')+'" data-pmode="mixed"><strong>Змішана практика</strong><span class="muted">Випадковий тип</span></button>'+
- '</div><div class="practice-card" id="phraseExercise"></div>';
- document.getElementById("phraseLevel").onchange=e=>{phraseLevel=e.target.value;phraseBlock=phraseLevelBlocks()[0]||null;renderPhrasePractice()};
- document.getElementById("phraseBlock").onchange=e=>{phraseBlock=PHRASE_BLOCKS.find(b=>b.id===e.target.value)||phraseBlock;renderPhrasePractice()};
+ '<button class="mode-btn '+(phraseMode==="choice"?"active":"")+'" data-pmode="choice"><strong>Обери фразу</strong><span class="muted">Українська → 4 варіанти</span></button>'+
+ '<button class="mode-btn '+(phraseMode==="write"?"active":"")+'" data-pmode="write"><strong>Напиши фразу</strong><span class="muted">Українська → Català</span></button>'+
+ '<button class="mode-btn '+(phraseMode==="build"?"active":"")+'" data-pmode="build"><strong>Склади фразу</strong><span class="muted">Слова у правильному порядку</span></button>'+
+ '<button class="mode-btn '+(phraseMode==="mixed"?"active":"")+'" data-pmode="mixed"><strong>Змішана практика</strong><span class="muted">Випадковий тип</span></button>'+
+ '</div>'+
+ (pool.length?'<div class="practice-card" id="phraseExercise"></div>':'<div class="notice-v2">Для цієї групи поки немає пов’язаних фраз. Обери ширшу тему або інший рівень.</div>');
  document.querySelectorAll("[data-pmode]").forEach(b=>b.onclick=()=>{phraseMode=b.dataset.pmode;renderPhrasePractice()});
- nextPhraseQuestion();
+ if(pool.length)nextPhraseQuestion();
 }
 function nextPhraseQuestion(){
  phraseChecked=false;phraseSelected="";phraseBuilt=[];
@@ -543,10 +565,13 @@ function nextPhraseQuestion(){
  phrase=choosePhrase();if(!phrase)return;
  phraseExpected=phrase.ca;
  const names={choice:"Обери фразу",write:"Напиши фразу",build:"Склади фразу"};
+ const trained=phrase.matchedWords.slice(0,5).map(w=>'<span class="chip">'+esc(w.display)+'</span>').join("");
  const host=document.getElementById("phraseExercise");
- host.innerHTML='<div class="section-title"><div><span class="chip">'+(phraseMode==="mixed"?"Змішана · ":"")+names[phraseActualMode]+'</span></div></div>'+
- '<div class="prompt-label">Переклади / впізнай</div><div class="prompt">'+esc(phrase.uk)+'</div><div id="phraseBody"></div>'+
- '<div id="phraseFeedback" class="feedback"></div><div class="flash-actions" style="justify-content:flex-start"><button class="btn green" id="phraseCheck">Перевірити</button><button class="btn secondary" id="phraseNext" disabled>Наступне завдання</button></div>';
+ host.innerHTML='<div class="section-title"><div><span class="chip">'+(phraseMode==="mixed"?"Змішана · ":"")+names[phraseActualMode]+'</span></div><div class="muted">'+esc(phrase.blockTitle)+'</div></div>'+
+ '<div class="prompt-label">Переклади / впізнай</div><div class="prompt">'+esc(phrase.uk)+'</div>'+
+ '<div class="word-meta" style="justify-content:flex-start;margin:8px 0 16px"><span class="muted">Тренує:</span>'+trained+'</div>'+
+ '<div id="phraseBody"></div><div id="phraseFeedback" class="feedback"></div>'+
+ '<div class="flash-actions" style="justify-content:flex-start"><button class="btn green" id="phraseCheck">Перевірити</button><button class="btn secondary" id="phraseNext" disabled>Наступне завдання</button></div>';
  if(phraseActualMode==="choice")renderPhraseChoice();
  else if(phraseActualMode==="write")document.getElementById("phraseBody").innerHTML='<input id="phraseAnswer" type="text" autocomplete="off" placeholder="Напиши каталонською">';
  else renderPhraseBuild();
@@ -554,8 +579,10 @@ function nextPhraseQuestion(){
  document.getElementById("phraseNext").onclick=nextPhraseQuestion;
 }
 function renderPhraseChoice(){
- const pool=shuffle(PHRASE_BLOCKS.filter(b=>b.level===phraseLevel).flatMap(b=>b.phrases).filter(p=>p.ca!==phrase.ca)).slice(0,3).map(p=>p.ca);
- const opts=shuffle([phrase.ca,...pool]);
+ const linked=matchedPhrasesForScope().filter(p=>p.ca!==phrase.ca);
+ const fallback=ALL_PHRASES.filter(p=>(selectedLevel==="all"||p.level===selectedLevel)&&p.ca!==phrase.ca);
+ const candidates=[...linked,...fallback.filter(p=>!linked.some(x=>x.ca===p.ca))];
+ const pool=sample(candidates,3).map(p=>p.ca),opts=shuffle([phrase.ca,...pool]);
  document.getElementById("phraseBody").innerHTML='<div class="options">'+opts.map(o=>'<button class="option" data-value="'+esc(o)+'">'+esc(o)+'</button>').join("")+'</div>';
  document.querySelectorAll("#phraseBody .option").forEach(b=>b.onclick=()=>{if(phraseChecked)return;phraseSelected=b.dataset.value;document.querySelectorAll("#phraseBody .option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")});
 }
@@ -576,7 +603,20 @@ function checkPhrase(){
  if(phraseChecked)return;phraseChecked=true;
  const user=phraseAnswer(),ok=loose(user)===loose(phraseExpected);
  phraseTotal++;if(ok)phraseCorrect++;
- phraseRecords.push({timestamp:Date.now(),level:phraseLevel,blockId:phraseBlock.id,blockTitle:phraseBlock.title,mode:phraseActualMode,phraseCa:phrase.ca,phraseUk:phrase.uk,answer:user,correct:ok});
+ phraseRecords.push({
+   timestamp:Date.now(),
+   level:phrase.level,
+   scopeLevel:selectedLevel,
+   scopeTopic:selectedTopic,
+   blockId:phrase.blockId,
+   blockTitle:phrase.blockTitle,
+   matchedWords:phrase.matchedWords.map(w=>w.id),
+   mode:phraseActualMode,
+   phraseCa:phrase.ca,
+   phraseUk:phrase.uk,
+   answer:user,
+   correct:ok
+ });
  localStorage.setItem(PHRASE_RECORD_KEY,JSON.stringify(phraseRecords.slice(-3000)));
  const fb=document.getElementById("phraseFeedback");
  fb.className="feedback show "+(ok?"ok":"bad");
