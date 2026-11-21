@@ -116,7 +116,7 @@ const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>({
  display:row[0],uk:row[1],pos:row[2],topic:row[3],level:level.id,levelLabel:level.label
 })));
 const STORE="catVocabularyAdaptiveV3";
-const SKILLS=["meaning","recall","form"];
+const SKILLS=["meaning","recall"];
 const data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:{}};
 
 let selectedLevel="level1";
@@ -130,7 +130,7 @@ const topicSelect=document.getElementById("topicSelect");
 const searchInput=document.getElementById("searchInput");
 
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
-function state(id){return data.words[id]||{meaning:0,recall:0,form:0,seen:0,errors:0}}
+function state(id){return data.words[id]||{meaning:0,recall:0,seen:0,errors:0}}
 function avg(id){const s=state(id);return SKILLS.reduce((a,k)=>a+(s[k]||0),0)/SKILLS.length}
 function status(id){
  const s=state(id),a=avg(id);
