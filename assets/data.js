@@ -246,8 +246,8 @@ window.CATALAN_BLOCKS = [
         "uk": "снідати вдома"
       },
       {
-        "ca": "anar a l’escola",
-        "uk": "йти до школи"
+        "ca": "agafar la motxilla",
+        "uk": "брати рюкзак"
       }
     ]
   },
@@ -522,8 +522,8 @@ window.CATALAN_BLOCKS = [
         "uk": "просити вибачення"
       },
       {
-        "ca": "donar les gràcies",
-        "uk": "дякувати"
+        "ca": "preguntar com estàs",
+        "uk": "запитувати «як ти?»"
       },
       {
         "ca": "preguntar el nom",
@@ -694,8 +694,8 @@ window.CATALAN_BLOCKS = [
         "uk": "виносити сміття"
       },
       {
-        "ca": "posar la taula",
-        "uk": "накривати на стіл"
+        "ca": "netejar el bany",
+        "uk": "прибирати ванну кімнату"
       }
     ]
   },
@@ -794,8 +794,8 @@ window.CATALAN_BLOCKS = [
         "uk": "йти до бібліотеки"
       },
       {
-        "ca": "esperar l’autobús",
-        "uk": "чекати на автобус"
+        "ca": "agafar l’autobús",
+        "uk": "сідати на автобус"
       },
       {
         "ca": "pujar a l’autobús",
@@ -994,8 +994,8 @@ window.CATALAN_BLOCKS = [
         "uk": "поважати думку"
       },
       {
-        "ca": "visitar els avis",
-        "uk": "відвідувати бабусю й дідуся"
+        "ca": "ajudar els avis",
+        "uk": "допомагати бабусі й дідусеві"
       },
       {
         "ca": "jugar amb els cosins",
@@ -1026,8 +1026,8 @@ window.CATALAN_BLOCKS = [
         "uk": "знімати куртку"
       },
       {
-        "ca": "obrir el paraigua",
-        "uk": "розкривати парасолю"
+        "ca": "posar-se els guants",
+        "uk": "одягати рукавички"
       },
       {
         "ca": "mirar la previsió del temps",
@@ -1617,8 +1617,8 @@ window.CATALAN_BLOCKS = [
         "uk": "подолати труднощі"
       },
       {
-        "ca": "arribar a temps",
-        "uk": "прибути вчасно"
+        "ca": "complir un deure",
+        "uk": "виконувати обов’язок"
       }
     ],
     "level": "level4"
