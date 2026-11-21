@@ -16,21 +16,22 @@
 .app-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .app-head h1{margin:0;font-size:clamp(2rem,5vw,3.2rem)}
 .topic-line{color:var(--muted);margin-top:4px}
-.study-word-header-actions{display:flex;gap:6px;margin-left:auto;align-items:center}
+.study-word-header-actions{display:flex;gap:4px;margin-left:auto;align-items:center}
 .study-word-header-action{
   border:1px solid #ffffff2b;background:#ffffff12;color:#fff;
-  padding:8px 11px;border-radius:10px;font:inherit;font-weight:750;white-space:nowrap;
+  padding:6px 8px;border-radius:8px;font:inherit;font-size:.9rem;font-weight:750;white-space:nowrap;
 }
 .study-word-header-action:hover{background:#ffffff20}
-.study-word-header-action.icon{width:40px;padding:8px 0;text-align:center}
+.study-word-header-action.icon{width:34px;padding:6px 0;text-align:center}
 .study-word-review{
   border:0;background:#ffffff16;color:#fff;
-  padding:8px 12px;border-radius:9px;font:inherit;font-weight:800;white-space:nowrap;
+  padding:6px 9px;border-radius:7px;font:inherit;font-size:.9rem;font-weight:800;white-space:nowrap;
 }
 .study-word-review:hover{background:#ffffff24}
 @media(max-width:900px){
   .study-word-header-actions{margin-left:0}
-  .study-word-header-action{padding:8px 9px}
+  .study-word-header-action{padding:6px 7px}
+  .study-word-review{padding:6px 8px}
 }
 .filter-bar{display:grid;grid-template-columns:180px 1fr auto;gap:10px;align-items:end;margin-bottom:14px}
 .filter-bar label{margin:0}
