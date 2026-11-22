@@ -72,7 +72,7 @@
 .g-level>span{grid-row:1/3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eef1f6;font-weight:900}
 .g-level strong{font-size:.92rem;line-height:1.15}
 .g-level small{color:var(--muted);font-size:.72rem;line-height:1.15;padding-right:34px}
-.g-level .g-level-progress{position:absolute;right:9px;top:9px;font-size:.68rem;color:var(--muted);font-weight:800}
+.g-level .g-level-progress{position:absolute;right:9px;top:9px;font-size:.68rem;color:var(--muted);font-weight:800;white-space:nowrap}
 .g-level.active{border-color:var(--gv);background:var(--gvs);box-shadow:0 0 0 2px rgba(103,87,232,.08)}
 .g-level.active>span{background:var(--gv);color:#fff}
 .g-level.done{border-color:#bfe4d5;background:#f7fcfa}
@@ -228,7 +228,7 @@ const G_VERBS={
  comprar:{uk:"купувати",present:["compro","compres","compra","comprem","compreu","compren"],future:["compraré","compraràs","comprarà","comprarem","comprareu","compraran"]}
 };
 let gWordLevel=localStorage.getItem("catGrammarWordLevel")||"level1";
-let gWordTopic=localStorage.getItem("catGrammarWordTopic")||"";
+let gWordTopic="";
 function gScopedVocab(){
  return G_VOCAB.filter(w=>(gWordLevel==="all"||w.level===gWordLevel)&&(!gWordTopic||w.topic===gWordTopic));
 }
@@ -352,18 +352,55 @@ function gRefreshTenseTasks(){
  pa.tasks=gTenseTasksFromSelection("pa","past");
  f.tasks=gTenseTasksFromSelection("fu","future");
 }
+function gVerbsForScope(levelId,topicId){
+ const words=G_VOCAB.filter(w=>(levelId==="all"||w.level===levelId)&&(!topicId||w.topic===topicId));
+ const allowed=new Set(words.filter(w=>w.pos==="verb").map(w=>w.word.toLocaleLowerCase("ca")));
+ return Object.keys(G_VERBS).filter(v=>allowed.has(v));
+}
+function gTaskIdsForVerb(verb){
+ const ids=[];
+ for(const prefix of ["pr","pa","fu"]){
+   for(const kind of ["b","c","f","w"]){
+     for(const p of PERSONS)ids.push(prefix+"-"+kind+"-"+verb+"-"+p.id);
+   }
+ }
+ return ids;
+}
+function gWordTopicProgress(topicId){
+ const verbs=gVerbsForScope(gWordLevel,topicId);
+ if(!verbs.length)return 0;
+ const ids=verbs.flatMap(gTaskIdsForVerb);
+ const done=ids.filter(id=>gs&&gs.mastered&&gs.mastered[id]).length;
+ return Math.round(done/ids.length*100);
+}
+function gStageProgress(topic,stage){
+ const tasks=topic.tasks.filter(x=>x.stage===stage);
+ const done=tasks.filter(x=>gs.mastered[x.id]).length;
+ return {done,total:tasks.length,pct:tasks.length?Math.round(done/tasks.length*100):0};
+}
 function gInitWordFilter(){
  const level=ge("gWordLevel"),topic=ge("gWordTopic"),scope=ge("gWordScope");
  if(!level||!topic)return;
  level.value=gWordLevel;
  const topics=[...new Set(G_VOCAB.filter(w=>gWordLevel==="all"||w.level===gWordLevel).map(w=>w.topic).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ca"));
- topic.innerHTML='<option value="">Усі теми</option>'+topics.map(x=>'<option value="'+x.replace(/"/g,"&quot;")+'">'+x+'</option>').join("");
- if(!topics.includes(gWordTopic))gWordTopic="";
+ if(gWordTopic&&!topics.includes(gWordTopic))gWordTopic="";
+ topic.innerHTML='<option value="">Усі теми · '+gWordTopicProgress("")+'%</option>'+
+   topics.map(x=>'<option value="'+x.replace(/"/g,"&quot;")+'">'+x+' · '+gWordTopicProgress(x)+'%</option>').join("");
  topic.value=gWordTopic;
  const words=gScopedVocab(),verbs=gScopedVerbs();
- scope.textContent=words.length+" слів · "+verbs.length+" дієслів у граматичних вправах";
- level.onchange=()=>{gWordLevel=level.value;gWordTopic="";localStorage.setItem("catGrammarWordLevel",gWordLevel);localStorage.removeItem("catGrammarWordTopic");gInitWordFilter();gRefreshTenseTasks();gs.indexes.present=0;gs.indexes.past=0;gs.indexes.future=0;gTaskId="";gRender()};
- topic.onchange=()=>{gWordTopic=topic.value;localStorage.setItem("catGrammarWordTopic",gWordTopic);gRefreshTenseTasks();gs.indexes.present=0;gs.indexes.past=0;gs.indexes.future=0;gTaskId="";gRender()};
+ scope.textContent=words.length+" слів · "+verbs.length+" дієслів · прогрес "+gWordTopicProgress(gWordTopic)+"%";
+ level.onchange=()=>{
+   gWordLevel=level.value;gWordTopic="";
+   localStorage.setItem("catGrammarWordLevel",gWordLevel);
+   localStorage.removeItem("catGrammarWordTopic");
+   gRefreshTenseTasks();gs.indexes.present=0;gs.indexes.past=0;gs.indexes.future=0;gTaskId="";
+   gRender();gInitWordFilter();
+ };
+ topic.onchange=()=>{
+   gWordTopic=topic.value;
+   gRefreshTenseTasks();gs.indexes.present=0;gs.indexes.past=0;gs.indexes.future=0;gTaskId="";
+   gRender();gInitWordFilter();
+ };
 }
 gRefreshTenseTasks();
 const G_REVIEW={id:"review",title:"Повторення",short:"слабкі та незавершені",subtitle:"Спочатку повертаємо вправи, де були помилки."};
@@ -397,12 +434,11 @@ function gRenderLevels(){
  const t=gTopic(),cur=gTask();
  box.querySelectorAll(".g-level").forEach(btn=>{
    const stage=Number(btn.dataset.stage);
-   const tasks=t.tasks.filter(x=>x.stage===stage);
-   const done=tasks.filter(x=>gs.mastered[x.id]).length;
+   const sp=gStageProgress(t,stage),tasks=t.tasks.filter(x=>x.stage===stage);
    btn.classList.toggle("active",!!cur&&cur.stage===stage);
-   btn.classList.toggle("done",tasks.length>0&&done===tasks.length);
+   btn.classList.toggle("done",sp.total>0&&sp.done===sp.total);
    const p=btn.querySelector(".g-level-progress");
-   p.textContent=done+" / "+tasks.length;
+   p.textContent=sp.pct+"% · "+sp.done+"/"+sp.total;
    btn.disabled=!tasks.length;
    btn.onclick=()=>{
      const first=t.tasks.findIndex(x=>x.stage===stage);
@@ -419,7 +455,7 @@ else if(t.type==="build"){const bank=document.createElement("div");bank.classNam
 function gUser(t){if(t.type==="choice")return gChoice;if(t.type==="build")return gBuild.map(x=>x.w).join(" ");const i=ge("gInput");return i?i.value:""}
 function gFeed(kind,text){const f=ge("gFeedback");f.className="grammar-v2-feedback show "+kind;f.textContent=text}
 function gShowHint(){const t=gTask();if(!t||gResolved)return;gHintUsed=true;ge("gHelp").hidden=false;ge("gHint").disabled=true;ge("gHint").textContent="Підказку відкрито";gFeed("info","Підказку використано — ця спроба не зарахується до прогресу.")}
-function gCheck(){const t=gTask();if(!t||gResolved)return;const u=gUser(t);if(!String(u).trim()){gFeed("info","Спочатку введи або обери відповідь.");return}const s=gStat(t.id);if(gNorm(u)===gNorm(t.a)){const eligible=gWrong===0&&!gHintUsed;if(eligible){s.correct++;gs.mastered[t.id]=true;gFeed("ok","Правильно: "+t.a)}else{gFeed("info","Правильно: "+t.a+" Але результат не зараховано, бо була помилка або використана підказка.")}gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;ge("gHint").disabled=true}else{s.wrong++;gWrong++;delete gs.mastered[t.id];if(gWrong>=2){gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;ge("gHint").disabled=true;gFeed("bad","Правильна відповідь: "+t.a+" Результат не зараховано.")}else gFeed("bad","Не зовсім. Спробуй ще раз. Навіть після виправлення ця вправа вже не зарахується.")}gSave();gSummary();gRenderTopics()}
+function gCheck(){const t=gTask();if(!t||gResolved)return;const u=gUser(t);if(!String(u).trim()){gFeed("info","Спочатку введи або обери відповідь.");return}const s=gStat(t.id);if(gNorm(u)===gNorm(t.a)){const eligible=gWrong===0&&!gHintUsed;if(eligible){s.correct++;gs.mastered[t.id]=true;gFeed("ok","Правильно: "+t.a)}else{gFeed("info","Правильно: "+t.a+" Але результат не зараховано, бо була помилка або використана підказка.")}gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;ge("gHint").disabled=true}else{s.wrong++;gWrong++;delete gs.mastered[t.id];if(gWrong>=2){gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;ge("gHint").disabled=true;gFeed("bad","Правильна відповідь: "+t.a+" Результат не зараховано.")}else gFeed("bad","Не зовсім. Спробуй ще раз. Навіть після виправлення ця вправа вже не зарахується.")}gSave();gSummary();gRenderTopics();gRenderLevels();gInitWordFilter()}
 function gNext(){const a=gTasks();if(!a.length)return;gs.indexes[gs.topic]=(gIndex()+1)%a.length;gSave();gTaskId="";gRender()}
 function gRender(){gRenderTopics();gTheory();gRenderLevels();if(gs.topic==="review"){const w=gAll().filter(gWeak).length;ge("gTopicSubtitle").textContent=w?"Слабких вправ: "+w+". Далі — незавершені.":"Слабких вправ немає. Повторюємо незавершені та засвоєні."}gRenderTask();gSummary()}
 function gStart(){gTaskId="";gRender()}
