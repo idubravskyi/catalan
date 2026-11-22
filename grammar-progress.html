@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Catalan · Граматика · Прогрес</title>
-<link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-progress1">
+<link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-progress2">
 <style>
 .grammar-progress-hero{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .grammar-progress-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
@@ -62,8 +62,8 @@
   </div>
 
   <section class="grammar-progress-hero">
-    <div class="grammar-progress-card"><div class="big" id="masteredTasks">0 / 45</div><div class="label">засвоєно вправ</div></div>
-    <div class="grammar-progress-card"><div class="big" id="completedTopics">0 / 9</div><div class="label">завершено тем</div></div>
+    <div class="grammar-progress-card"><div class="big" id="masteredTasks">0 / 104</div><div class="label">засвоєно вправ</div></div>
+    <div class="grammar-progress-card"><div class="big" id="completedTopics">0 / 11</div><div class="label">завершено тем</div></div>
     <div class="grammar-progress-card"><div class="big" id="weakTasks">0</div><div class="label">вправ для повторення</div></div>
     <div class="grammar-progress-card"><div class="big" id="accuracy">—</div><div class="label">загальна точність</div></div>
   </section>
@@ -82,76 +82,45 @@
 </main>
 
 <script>
-const STORE="catGrammarBasicsV1";
+const STORE="catGrammarBasicsV2";
+function six(prefix,kind){return ["jo","tu","ell","nosaltres","vosaltres","ells"].map(p=>prefix+"-"+kind+"-"+p)}
+function tenseIds(prefix){return ["b","c","f","w"].flatMap(k=>six(prefix,k))}
 const TOPICS=[
-  {id:"articles",name:"Артиклі",taskIds:["a1","a2","a3","a4","a5"]},
-  {id:"gender",name:"Рід і число",taskIds:["g1","g2","g3","g4","g5"]},
-  {id:"serestar",name:"Ser · estar · haver-hi",taskIds:["s1","s2","s3","s4","s5"]},
-  {id:"present",name:"Теперішній час",taskIds:["p1","p2","p3","p4","p5"]},
-  {id:"negative",name:"Заперечення",taskIds:["n1","n2","n3","n4","n5"]},
-  {id:"questions",name:"Питання",taskIds:["q1","q2","q3","q4","q5"]},
-  {id:"prepositions",name:"Прийменники",taskIds:["r1","r2","r3","r4","r5"]},
-  {id:"modals",name:"Vull · Puc · He de",taskIds:["m1","m2","m3","m4","m5"]},
-  {id:"reflexive",name:"Займенникові дієслова",taskIds:["x1","x2","x3","x4","x5"]}
+ {id:"articles",name:"Артиклі",taskIds:["a-b","a-c","a-f","a-w"]},
+ {id:"gender",name:"Рід і число",taskIds:["g-b","g-c","g-f","g-w"]},
+ {id:"serestar",name:"Ser · estar · haver-hi",taskIds:["s-b","s-c","s-f","s-w"]},
+ {id:"present",name:"Теперішній час",taskIds:tenseIds("pr")},
+ {id:"negative",name:"Заперечення",taskIds:["n-b","n-c","n-f","n-w"]},
+ {id:"questions",name:"Питання",taskIds:["q-b","q-c","q-f","q-w"]},
+ {id:"past",name:"Минулий час",taskIds:tenseIds("pa")},
+ {id:"future",name:"Майбутній час",taskIds:tenseIds("fu")},
+ {id:"prepositions",name:"Прийменники",taskIds:["r-b","r-c","r-f","r-w"]},
+ {id:"modals",name:"Vull · Puc · He de",taskIds:["m-b","m-c","m-f","m-w"]},
+ {id:"reflexive",name:"Займенникові дієслова",taskIds:["x-b","x-c","x-f","x-w"]}
 ];
-
 let state={mastered:{},stats:{}};
-try{
-  const saved=JSON.parse(localStorage.getItem(STORE)||"null");
-  if(saved&&typeof saved==="object") state=Object.assign(state,saved);
-}catch(e){}
-
-function stat(id){return (state.stats&&state.stats[id])||{correct:0,wrong:0}}
-function mastered(id){return !!(state.mastered&&state.mastered[id])}
-function weak(id){
-  const s=stat(id);
-  return (s.wrong||0)>0&&(s.correct||0)<=(s.wrong||0);
-}
+try{const saved=JSON.parse(localStorage.getItem(STORE)||"null");if(saved&&typeof saved==="object")state=Object.assign(state,saved)}catch(e){}
+function stat(id){return(state.stats&&state.stats[id])||{correct:0,wrong:0}}
+function mastered(id){return!!(state.mastered&&state.mastered[id])}
+function weak(id){const s=stat(id);return(s.wrong||0)>0&&!mastered(id)}
 function topicData(topic){
-  const total=topic.taskIds.length;
-  const done=topic.taskIds.filter(mastered).length;
-  const weakCount=topic.taskIds.filter(weak).length;
-  const attempts=topic.taskIds.reduce((sum,id)=>{const s=stat(id);return sum+(s.correct||0)+(s.wrong||0)},0);
-  const correct=topic.taskIds.reduce((sum,id)=>sum+(stat(id).correct||0),0);
-  const accuracy=attempts?Math.round(correct/attempts*100):null;
-  return {total,done,weakCount,attempts,correct,accuracy,pct:Math.round(done/total*100)};
+ const total=topic.taskIds.length,done=topic.taskIds.filter(mastered).length,weakCount=topic.taskIds.filter(weak).length;
+ const attempts=topic.taskIds.reduce((sum,id)=>{const s=stat(id);return sum+(s.correct||0)+(s.wrong||0)},0);
+ const correct=topic.taskIds.reduce((sum,id)=>sum+(stat(id).correct||0),0);
+ const accuracy=attempts?Math.round(correct/attempts*100):null;
+ return{total,done,weakCount,attempts,correct,accuracy,pct:Math.round(done/total*100)};
 }
-
-const allIds=TOPICS.flatMap(t=>t.taskIds);
-const masteredCount=allIds.filter(mastered).length;
-const weakCount=allIds.filter(weak).length;
+const allIds=TOPICS.flatMap(t=>t.taskIds),masteredCount=allIds.filter(mastered).length,weakCount=allIds.filter(weak).length;
 const completed=TOPICS.filter(t=>topicData(t).done===t.taskIds.length).length;
 const attempts=allIds.reduce((sum,id)=>{const s=stat(id);return sum+(s.correct||0)+(s.wrong||0)},0);
 const correct=allIds.reduce((sum,id)=>sum+(stat(id).correct||0),0);
-
 document.getElementById("masteredTasks").textContent=masteredCount+" / "+allIds.length;
 document.getElementById("completedTopics").textContent=completed+" / "+TOPICS.length;
 document.getElementById("weakTasks").textContent=weakCount;
 document.getElementById("accuracy").textContent=attempts?Math.round(correct/attempts*100)+"%":"—";
-
-document.getElementById("topicProgress").innerHTML=TOPICS.map(topic=>{
-  const d=topicData(topic);
-  return '<div class="grammar-topic-row">'+
-    '<div class="grammar-topic-name"><strong>'+topic.name+'</strong><span>'+d.done+' / '+d.total+' вправ</span></div>'+
-    '<div class="grammar-bar"><span style="width:'+d.pct+'%"></span></div>'+
-    '<div class="grammar-topic-metric">'+d.pct+'%<small>прогрес</small></div>'+
-    '<div class="grammar-topic-metric">'+(d.accuracy===null?'—':d.accuracy+'%')+'<small>точність</small></div>'+
-  '</div>';
-}).join("");
-
-const reviewTopics=TOPICS
-  .map(topic=>({topic,...topicData(topic)}))
-  .filter(x=>x.weakCount>0||x.done<x.total)
-  .sort((a,b)=>b.weakCount-a.weakCount||a.pct-b.pct);
-
-document.getElementById("reviewList").innerHTML=reviewTopics.length
-  ?reviewTopics.map(x=>{
-      const label=x.weakCount
-        ?'<span class="badge review">'+x.weakCount+' слабк.</span>'
-        :'<span class="badge ok">'+x.done+' / '+x.total+'</span>';
-      return '<div class="grammar-review-item"><div><strong>'+x.topic.name+'</strong><div style="margin-top:5px">'+label+'</div></div><a href="grammar.html?topic='+x.topic.id+'">Відкрити</a></div>';
-    }).join("")
-  :'<p class="muted">Немає тем для повторення.</p>';
+document.getElementById("topicProgress").innerHTML=TOPICS.map(topic=>{const d=topicData(topic);return '<div class="grammar-topic-row"><div class="grammar-topic-name"><strong>'+topic.name+'</strong><span>'+d.done+' / '+d.total+' вправ</span></div><div class="grammar-bar"><span style="width:'+d.pct+'%"></span></div><div class="grammar-topic-metric">'+d.pct+'%<small>прогрес</small></div><div class="grammar-topic-metric">'+(d.accuracy===null?'—':d.accuracy+'%')+'<small>точність</small></div></div>'}).join("");
+const reviewTopics=TOPICS.map(topic=>({topic,...topicData(topic)})).filter(x=>x.weakCount>0||x.done<x.total).sort((a,b)=>b.weakCount-a.weakCount||a.pct-b.pct);
+document.getElementById("reviewList").innerHTML=reviewTopics.length?reviewTopics.map(x=>{const label=x.weakCount?'<span class="badge review">'+x.weakCount+' слабк.</span>':'<span class="badge ok">'+x.done+' / '+x.total+'</span>';return '<div class="grammar-review-item"><div><strong>'+x.topic.name+'</strong><div style="margin-top:5px">'+label+'</div></div><a href="grammar.html?topic='+x.topic.id+'">Відкрити</a></div>'}).join(""):'<p class="muted">Немає тем для повторення.</p>';
 </script>
 </body>
 </html>
