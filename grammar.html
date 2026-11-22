@@ -109,8 +109,11 @@
 @media(max-width:980px){.grammar-v2-topics{grid-template-columns:repeat(3,minmax(0,1fr))}.grammar-v2-examples{grid-template-columns:1fr}.g-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.g-word-filter{display:flex!important;flex-direction:column!important;align-items:stretch!important}.g-word-filter>label,.g-word-filter>label+label{flex:1 1 auto!important}.g-word-scope{text-align:left}.grammar-v2-page{padding:18px 12px 38px}.grammar-v2-title{align-items:flex-start;flex-direction:column}.grammar-v2-summary{justify-content:flex-start}.grammar-v2-topics{grid-template-columns:repeat(2,minmax(0,1fr))}.grammar-v2-lesson{padding:17px}.g-options{grid-template-columns:1fr}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/auth-config.js"></script>
+<script defer src="assets/auth.js"></script>
 </head>
-<body>
+<body data-auth-required="true">
 <header class="study-word-header">
   <div class="study-word-header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
