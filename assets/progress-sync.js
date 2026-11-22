@@ -10,12 +10,54 @@
   let applyingRemote=false;
   let timers={};
 
+  const endpoint="/api/progress";
+  let unlockButton;
+
+  function showUnlock(){
+    if(unlockButton) return;
+    const parent=document.querySelector(".profile-switch") || document.querySelector("header") || document.body;
+    unlockButton=document.createElement("button");
+    unlockButton.type="button";
+    unlockButton.textContent="Увімкнути синхронізацію";
+    unlockButton.addEventListener("click",async()=>{
+      const code=window.prompt("Введіть код синхронізації");
+      if(!code?.trim()) return;
+      unlockButton.disabled=true;
+      try{
+        const response=await fetch(endpoint,{
+          method:"POST",
+          headers:{"content-type":"application/json"},
+          body:JSON.stringify({code:code.trim()})
+        });
+        if(response.status===401){
+          window.alert("Неправильний код синхронізації.");
+          return;
+        }
+        if(!response.ok) throw new Error("Sync unavailable");
+        unlockButton.remove();
+        unlockButton=null;
+        await initialSync();
+      }catch{
+        window.alert("Не вдалося увімкнути синхронізацію. Спробуйте ще раз.");
+      }finally{
+        if(unlockButton) unlockButton.disabled=false;
+      }
+    });
+    parent.append(unlockButton);
+  }
+
+  async function progressFetch(url,options){
+    const response=await fetch(url,options);
+    if(response.status===401) showUnlock();
+    return response;
+  }
+
   function apiUrl(key){
-    return "api/progress?profile="+encodeURIComponent(PROFILE)+"&store_key="+encodeURIComponent(key);
+    return endpoint+"?profile="+encodeURIComponent(PROFILE)+"&store_key="+encodeURIComponent(key);
   }
   async function push(key,value){
     try{
-      await fetch("api/progress",{
+      await progressFetch(endpoint,{
         method:"PUT",
         headers:{"content-type":"application/json"},
         body:JSON.stringify({profile:PROFILE,store_key:key,value:String(value)})
@@ -23,7 +65,7 @@
     }catch(e){}
   }
   async function removeRemote(key){
-    try{await fetch(apiUrl(key),{method:"DELETE"})}catch(e){}
+    try{await progressFetch(apiUrl(key),{method:"DELETE"})}catch(e){}
   }
   function schedulePush(key,value){
     clearTimeout(timers[key]);
@@ -36,7 +78,10 @@
   };
   Storage.prototype.removeItem=function(key){
     nativeRemove.call(this,key);
-    if(this===localStorage&&!applyingRemote&&KEYS.includes(String(key))) removeRemote(String(key));
+    if(this===localStorage&&!applyingRemote&&KEYS.includes(String(key))){
+      clearTimeout(timers[key]);
+      removeRemote(String(key));
+    }
   };
 
   async function initialSync(){
@@ -44,8 +89,9 @@
     for(const key of KEYS){
       try{
         const local=localStorage.getItem(key);
-        const res=await fetch(apiUrl(key),{headers:{"accept":"application/json"}});
-        if(!res.ok) continue;
+        const res=await progressFetch(apiUrl(key),{headers:{"accept":"application/json"}});
+        if(res.status===401) return;
+        if(!res.ok || localStorage.getItem(key)!==local) continue;
         const remote=await res.json();
         if(remote.found){
           if(local!==remote.value){
