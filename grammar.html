@@ -5,7 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catalan · Граматика</title>
-  <link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-v3">
+  <link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-v4">
+  <script src="assets/vocab-level1.js"></script>
+  <script src="assets/vocab-level2.js"></script>
+  <script src="assets/vocab-level3.js"></script>
+  <script src="assets/vocab-level4.js"></script>
   
 
 <style id="grammar-v2-style">
@@ -59,6 +63,10 @@
 .g-example{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px}
 .g-example b{display:block;margin-bottom:3px}
 .g-example span{display:block;color:var(--muted);font-size:.84rem}
+.g-word-filter{display:grid;grid-template-columns:180px minmax(220px,1fr) auto;gap:10px;align-items:end;margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.g-word-filter label{display:grid;gap:6px;font-size:.82rem;color:var(--muted);font-weight:700}
+.g-word-filter select{min-height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:8px 10px}
+.g-word-scope{align-self:center;color:var(--muted);font-size:.82rem;text-align:right}
 .g-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 20px}
 .g-level{position:relative;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;text-align:left;min-height:78px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
 .g-level>span{grid-row:1/3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eef1f6;font-weight:900}
@@ -99,7 +107,7 @@
 .grammar-v2-feedback.bad{background:var(--grs);color:#993939;border-color:#efc9c9}
 .grammar-v2-feedback.info{background:var(--gas);color:#825811;border-color:#ead7ae}
 @media(max-width:980px){.grammar-v2-topics{grid-template-columns:repeat(3,minmax(0,1fr))}.grammar-v2-examples{grid-template-columns:1fr}.g-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.grammar-v2-page{padding:18px 12px 38px}.grammar-v2-title{align-items:flex-start;flex-direction:column}.grammar-v2-summary{justify-content:flex-start}.grammar-v2-topics{grid-template-columns:repeat(2,minmax(0,1fr))}.grammar-v2-lesson{padding:17px}.g-options{grid-template-columns:1fr}}
+@media(max-width:760px){.g-word-filter{grid-template-columns:1fr}.g-word-scope{text-align:left}.grammar-v2-page{padding:18px 12px 38px}.grammar-v2-title{align-items:flex-start;flex-direction:column}.grammar-v2-summary{justify-content:flex-start}.grammar-v2-topics{grid-template-columns:repeat(2,minmax(0,1fr))}.grammar-v2-lesson{padding:17px}.g-options{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -144,6 +152,22 @@
       <div class="grammar-v2-examples" id="gExamples"></div>
     </div>
 
+    <section class="g-word-filter">
+      <label>Група слів
+        <select id="gWordLevel">
+          <option value="level1">Level 1</option>
+          <option value="level2">Level 2</option>
+          <option value="level3">Level 3</option>
+          <option value="level4">Level 4</option>
+          <option value="all">Усі рівні</option>
+        </select>
+      </label>
+      <label>Тема слів
+        <select id="gWordTopic"></select>
+      </label>
+      <div class="g-word-scope" id="gWordScope"></div>
+    </section>
+
     <div class="g-levels" id="gLevels">
       <button type="button" class="g-level" data-stage="1"><span>1</span><strong>Склади</strong><small>з готових елементів</small><b class="g-level-progress"></b></button>
       <button type="button" class="g-level" data-stage="2"><span>2</span><strong>Обери</strong><small>правильну форму</small><b class="g-level-progress"></b></button>
@@ -179,6 +203,58 @@ const PERSONS=[
 {id:"jo",p:"Jo"},{id:"tu",p:"Tu"},{id:"ell",p:"Ell / Ella"},
 {id:"nosaltres",p:"Nosaltres"},{id:"vosaltres",p:"Vosaltres"},{id:"ells",p:"Ells / Elles"}
 ];
+const G_RAW_LEVELS=[
+ {id:"level1",items:window.CATALAN_VOCAB_LEVEL1||[]},
+ {id:"level2",items:window.CATALAN_VOCAB_LEVEL2||[]},
+ {id:"level3",items:window.CATALAN_VOCAB_LEVEL3||[]},
+ {id:"level4",items:window.CATALAN_VOCAB_LEVEL4||[]}
+];
+const G_VOCAB=G_RAW_LEVELS.flatMap(level=>level.items.map(row=>({
+ display:row[0],word:String(row[0]).replace(/^(el|la|els|les)\s+/i,"").replace(/^l[’']/i,"").trim(),
+ uk:row[1],pos:row[2],topic:row[3],level:level.id
+})));
+const G_VERBS={
+ parlar:{uk:"говорити",present:["parlo","parles","parla","parlem","parleu","parlen"],future:["parlaré","parlaràs","parlarà","parlarem","parlareu","parlaran"]},
+ menjar:{uk:"їсти",present:["menjo","menges","menja","mengem","mengeu","mengen"],future:["menjaré","menjaràs","menjarà","menjarem","menjareu","menjaran"]},
+ viure:{uk:"жити",present:["visc","vius","viu","vivim","viviu","viuen"],future:["viuré","viuràs","viurà","viurem","viureu","viuran"]},
+ fer:{uk:"робити",present:["faig","fas","fa","fem","feu","fan"],future:["faré","faràs","farà","farem","fareu","faran"]},
+ anar:{uk:"йти",present:["vaig","vas","va","anem","aneu","van"],future:["aniré","aniràs","anirà","anirem","anireu","aniran"]},
+ tenir:{uk:"мати",present:["tinc","tens","té","tenim","teniu","tenen"],future:["tindré","tindràs","tindrà","tindrem","tindreu","tindran"]},
+ estudiar:{uk:"вчитися",present:["estudio","estudies","estudia","estudiem","estudieu","estudien"],future:["estudiaré","estudiaràs","estudiarà","estudiarem","estudiareu","estudiaran"]},
+ jugar:{uk:"грати",present:["jugo","jugues","juga","juguem","jugueu","juguen"],future:["jugaré","jugaràs","jugarà","jugarem","jugareu","jugaran"]},
+ llegir:{uk:"читати",present:["llegeixo","llegeixes","llegeix","llegim","llegiu","llegeixen"],future:["llegiré","llegiràs","llegirà","llegirem","llegireu","llegiran"]},
+ escriure:{uk:"писати",present:["escric","escrius","escriu","escrivim","escriviu","escriuen"],future:["escriuré","escriuràs","escriurà","escriurem","escriureu","escriuran"]},
+ veure:{uk:"бачити",present:["veig","veus","veu","veiem","veieu","veuen"],future:["veuré","veuràs","veurà","veurem","veureu","veuran"]},
+ comprar:{uk:"купувати",present:["compro","compres","compra","comprem","compreu","compren"],future:["compraré","compraràs","comprarà","comprarem","comprareu","compraran"]}
+};
+let gWordLevel=localStorage.getItem("catGrammarWordLevel")||"level1";
+let gWordTopic=localStorage.getItem("catGrammarWordTopic")||"";
+function gScopedVocab(){
+ return G_VOCAB.filter(w=>(gWordLevel==="all"||w.level===gWordLevel)&&(!gWordTopic||w.topic===gWordTopic));
+}
+function gScopedVerbs(){
+ const allowed=new Set(gScopedVocab().filter(w=>w.pos==="verb").map(w=>w.word.toLocaleLowerCase("ca")));
+ const found=Object.keys(G_VERBS).filter(v=>allowed.has(v));
+ return found.length?found:Object.keys(G_VERBS);
+}
+function gTenseTasksFromSelection(prefix,tense){
+ const verbs=gScopedVerbs(),out=[];
+ verbs.forEach((verb,vi)=>{
+   const v=G_VERBS[verb];
+   PERSONS.forEach((p,i)=>{
+     const form=tense==="past"?["vaig","vas","va","vam","vau","van"][i]:v[tense][i];
+     const answer=tense==="past"?PERSONS[i].p.split(" / ")[0]+" "+form+" "+verb+".":PERSONS[i].p.split(" / ")[0]+" "+form+".";
+     const words=answer.split(" ");
+     out.push({id:prefix+"-b-"+verb+"-"+p.id,type:"build",stage:1,q:"Склади речення: "+p.p+" — "+v.uk+".",help:"Використай правильну форму дієслова "+verb+".",words,a:answer,person:p.id});
+     const opts=tense==="past"?["vaig","vas","va","vam","vau","van"]:(v[tense]||[]);
+     out.push({id:prefix+"-c-"+verb+"-"+p.id,type:"choice",stage:2,q:p.p+" ___ . ("+verb+")",help:"Обери форму для "+p.p+".",opts:[...new Set(opts)],a:form,person:p.id});
+     out.push({id:prefix+"-f-"+verb+"-"+p.id,type:"fill",stage:3,q:p.p+" ___ . ("+verb+")",help:"Введи правильну форму.",a:form,person:p.id});
+     out.push({id:prefix+"-w-"+verb+"-"+p.id,type:"write",stage:4,q:"Напиши каталонською: «"+p.p+" — "+v.uk+"».",help:"Напиши повне речення без варіантів.",a:answer,person:p.id});
+   });
+ });
+ return out;
+}
+
 function tenseTasks(prefix,forms){
  const out=[];
  PERSONS.forEach((x,i)=>{const s=forms.build[i];out.push({id:prefix+"-b-"+x.id,type:"build",stage:1,q:"Склади речення для "+x.p+".",help:"Усі потрібні слова вже є. Зверни увагу на форму дієслова.",words:s.words,a:s.a,person:x.id})});
@@ -240,7 +316,7 @@ const G_TOPICS=[
 {id:"s-c",type:"choice",stage:2,q:"La casa ___ gran.",help:"Постійна характеристика.",opts:["és","està","hi ha"],a:"és"},
 {id:"s-f",type:"fill",stage:3,q:"A la classe ___ vint alumnes.",help:"Потрібна конструкція «є / існує».",a:"hi ha"},
 {id:"s-w",type:"write",stage:4,q:"Напиши каталонською: «Сьогодні вони втомлені.»",help:"Тимчасовий стан, 3-тя особа множини.",a:"Avui ells estan cansats."}]},
-{id:"present",title:"Теперішній час",short:"6 осіб · 24 вправи",subtitle:"jo · tu · ell/ella · nosaltres · vosaltres · ells/elles",rules:["Усі 6 осіб тренуються окремо.","Складність: Склади → Обери → Доповни → Напиши сам.","Форма дієслова залежить від особи."],examples:[["Jo parlo.","Я говорю."],["Nosaltres parlem.","Ми говоримо."],["Ells parlen.","Вони говорять."]],tasks:tenseTasks("pr",PRESENT_FORMS)},
+{id:"present",title:"Теперішній час",short:"6 осіб · 24 вправи",subtitle:"jo · tu · ell/ella · nosaltres · vosaltres · ells/elles",rules:["Усі 6 осіб тренуються окремо.","Складність: Склади → Обери → Доповни → Напиши сам.","Форма дієслова залежить від особи."],examples:[["Jo parlo.","Я говорю."],["Nosaltres parlem.","Ми говоримо."],["Ells parlen.","Вони говорять."]],tasks:[]},
 {id:"negative",title:"Заперечення",short:"no + verb",subtitle:"Склади → Обери → Доповни → Напиши сам",rules:["Основна модель: no + дієслово.","Із займенниковими дієсловами: no + займенник + дієслово.","Інші частини речення зазвичай не змінюємо."],examples:[["No tinc gana.","Я не голодна."],["No volem anar-hi.","Ми не хочемо туди йти."],["No em llevo tard.","Я не встаю пізно."]],tasks:[
 {id:"n-b",type:"build",stage:1,q:"Склади: Ми не говоримо англійською.",help:"No ставимо перед дієсловом.",words:["Nosaltres","no","parlem","anglès."],a:"Nosaltres no parlem anglès."},
 {id:"n-c",type:"choice",stage:2,q:"Обери правильне речення.",help:"Заперечення стоїть перед дієсловом.",opts:["Ella està no cansada.","Ella no està cansada.","No ella està cansada."],a:"Ella no està cansada."},
@@ -251,8 +327,8 @@ const G_TOPICS=[
 {id:"q-c",type:"choice",stage:2,q:"___ anys tens?",help:"Потрібна форма «скільки» перед anys.",opts:["Quan","Quants","Quin","Què"],a:"Quants"},
 {id:"q-f",type:"fill",stage:3,q:"___ viuen ells?",help:"Питаємо про місце.",a:"On"},
 {id:"q-w",type:"write",stage:4,q:"Напиши каталонською: «Що вони роблять?»",help:"Почни з Què.",a:"Què fan ells?"}]},
-{id:"past",title:"Минулий час",short:"6 осіб · 24 вправи",subtitle:"vaig · vas · va · vam · vau · van",rules:["Використовуємо базовий passat perifràstic.","Допоміжна форма змінюється за всіма 6 особами.","Після vaig/vas/va/vam/vau/van ставимо інфінітив."],examples:[["Jo vaig parlar.","Я говорила."],["Nosaltres vam parlar.","Ми говорили."],["Ells van parlar.","Вони говорили."]],tasks:tenseTasks("pa",PAST_FORMS)},
-{id:"future",title:"Майбутній час",short:"6 осіб · 24 вправи",subtitle:"-é · -às · -à · -em · -eu · -an",rules:["У futur simple закінчення залежать від особи.","Тренуємо окремо всі 6 осіб.","Складність: Склади → Обери → Доповни → Напиши сам."],examples:[["Jo parlaré.","Я говоритиму."],["Nosaltres parlarem.","Ми говоритимемо."],["Ells parlaran.","Вони говоритимуть."]],tasks:tenseTasks("fu",FUTURE_FORMS)},
+{id:"past",title:"Минулий час",short:"6 осіб · 24 вправи",subtitle:"vaig · vas · va · vam · vau · van",rules:["Використовуємо базовий passat perifràstic.","Допоміжна форма змінюється за всіма 6 особами.","Після vaig/vas/va/vam/vau/van ставимо інфінітив."],examples:[["Jo vaig parlar.","Я говорила."],["Nosaltres vam parlar.","Ми говорили."],["Ells van parlar.","Вони говорили."]],tasks:[]},
+{id:"future",title:"Майбутній час",short:"6 осіб · 24 вправи",subtitle:"-é · -às · -à · -em · -eu · -an",rules:["У futur simple закінчення залежать від особи.","Тренуємо окремо всі 6 осіб.","Складність: Склади → Обери → Доповни → Напиши сам."],examples:[["Jo parlaré.","Я говоритиму."],["Nosaltres parlarem.","Ми говоритимемо."],["Ells parlaran.","Вони говоритимуть."]],tasks:[]},
 {id:"prepositions",title:"Прийменники",short:"a · de · amb · al · del",subtitle:"Склади → Обери → Доповни → Напиши сам",rules:["a — напрямок; de — звідки; amb — з ким/чим.","a + el = al; de + el = del.","Перед l’ скорочення не робимо: a l’escola."],examples:[["Vaig al parc.","Я йду до парку."],["Vinc del parc.","Я йду з парку."],["Parlo amb la mare.","Я говорю з мамою."]],tasks:[
 {id:"r-b",type:"build",stage:1,q:"Склади: Ми йдемо до парку.",help:"a + el = al.",words:["Nosaltres","anem","al","parc."],a:"Nosaltres anem al parc."},
 {id:"r-c",type:"choice",stage:2,q:"Vinc ___ parc.",help:"de + el parc.",opts:["de la","del","al","amb"],a:"del"},
@@ -270,6 +346,26 @@ const G_TOPICS=[
 {id:"x-w",type:"write",stage:4,q:"Напиши каталонською: «Вони встають о сьомій.»",help:"3-тя особа множини: es + verb.",a:"Ells es lleven a les set."}]}
 ];
 
+function gRefreshTenseTasks(){
+ const p=G_TOPICS.find(t=>t.id==="present"),pa=G_TOPICS.find(t=>t.id==="past"),f=G_TOPICS.find(t=>t.id==="future");
+ p.tasks=gTenseTasksFromSelection("pr","present");
+ pa.tasks=gTenseTasksFromSelection("pa","past");
+ f.tasks=gTenseTasksFromSelection("fu","future");
+}
+function gInitWordFilter(){
+ const level=ge("gWordLevel"),topic=ge("gWordTopic"),scope=ge("gWordScope");
+ if(!level||!topic)return;
+ level.value=gWordLevel;
+ const topics=[...new Set(G_VOCAB.filter(w=>gWordLevel==="all"||w.level===gWordLevel).map(w=>w.topic).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ca"));
+ topic.innerHTML='<option value="">Усі теми</option>'+topics.map(x=>'<option value="'+x.replace(/"/g,"&quot;")+'">'+x+'</option>').join("");
+ if(!topics.includes(gWordTopic))gWordTopic="";
+ topic.value=gWordTopic;
+ const words=gScopedVocab(),verbs=gScopedVerbs();
+ scope.textContent=words.length+" слів · "+verbs.length+" дієслів у граматичних вправах";
+ level.onchange=()=>{gWordLevel=level.value;gWordTopic="";localStorage.setItem("catGrammarWordLevel",gWordLevel);localStorage.removeItem("catGrammarWordTopic");gInitWordFilter();gRefreshTenseTasks();gs.indexes.present=0;gs.indexes.past=0;gs.indexes.future=0;gTaskId="";gRender()};
+ topic.onchange=()=>{gWordTopic=topic.value;localStorage.setItem("catGrammarWordTopic",gWordTopic);gRefreshTenseTasks();gs.indexes.present=0;gs.indexes.past=0;gs.indexes.future=0;gTaskId="";gRender()};
+}
+gRefreshTenseTasks();
 const G_REVIEW={id:"review",title:"Повторення",short:"слабкі та незавершені",subtitle:"Спочатку повертаємо вправи, де були помилки."};
 let gs={mastered:{},stats:{},topic:"articles",indexes:{}};
 try{const x=JSON.parse(localStorage.getItem(G_STORE)||"null");if(x&&typeof x==="object")gs=Object.assign(gs,x)}catch(e){}
@@ -327,7 +423,7 @@ function gCheck(){const t=gTask();if(!t||gResolved)return;const u=gUser(t);if(!S
 function gNext(){const a=gTasks();if(!a.length)return;gs.indexes[gs.topic]=(gIndex()+1)%a.length;gSave();gTaskId="";gRender()}
 function gRender(){gRenderTopics();gTheory();gRenderLevels();if(gs.topic==="review"){const w=gAll().filter(gWeak).length;ge("gTopicSubtitle").textContent=w?"Слабких вправ: "+w+". Далі — незавершені.":"Слабких вправ немає. Повторюємо незавершені та засвоєні."}gRenderTask();gSummary()}
 function gStart(){gTaskId="";gRender()}
-ge("gHint").onclick=gShowHint;ge("gCheck").onclick=gCheck;ge("gNext").onclick=gNext;ge("gReset").onclick=()=>{if(confirm("Скинути весь прогрес граматики на цьому пристрої?")){gs={mastered:{},stats:{},topic:"articles",indexes:{}};gSave();gTaskId="";gRender()}};gRender();
+gInitWordFilter();ge("gHint").onclick=gShowHint;ge("gCheck").onclick=gCheck;ge("gNext").onclick=gNext;ge("gReset").onclick=()=>{if(confirm("Скинути весь прогрес граматики на цьому пристрої?")){gs={mastered:{},stats:{},topic:"articles",indexes:{}};gSave();gTaskId="";gRender()}};gRender();
 </script>
 </body>
 </html>
