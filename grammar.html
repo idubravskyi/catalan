@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catalan · Граматика</title>
-  <link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-clean1">
+  <link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-header2">
   
 
 <style id="grammar-v2-style">
@@ -70,7 +70,9 @@
   <div class="study-word-header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
     <a class="study-word-back" href="study.html">← Back</a>
-    <a class="grammar-tab" href="grammar.html" aria-current="page">Граматика</a>
+    <nav class="study-word-tabs" aria-label="Grammar">
+      <a class="active" href="grammar.html" aria-current="page">Граматика</a>
+    </nav>
     <a class="global-home" href="index.html">Home</a>
   </div>
 </header>
@@ -124,6 +126,8 @@
 
 
 <script id="grammar-v2-script">
+if("scrollRestoration" in history) history.scrollRestoration="manual";
+window.addEventListener("load",()=>window.scrollTo(0,0));
 const G_STORE="catGrammarBasicsV1";
 const G_TOPICS=[
 {id:"articles",title:"Артиклі",short:"el · la · l’ · els · les",subtitle:"Означені й неозначені артиклі",rules:["Означені: el, la, l’, els, les — коли говоримо про конкретну річ.","Неозначені: un, una, uns, unes — коли називаємо щось уперше.","Перед голосною часто вживаємо l’: l’amic, l’escola."],examples:[["el llibre","книжка"],["la casa","будинок"],["una poma","яблуко"]],tasks:[
