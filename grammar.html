@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catalan · Граматика</title>
-  <link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-v6">
+  <link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-v7">
   <script src="assets/vocab-level1.js"></script>
   <script src="assets/vocab-level2.js"></script>
   <script src="assets/vocab-level3.js"></script>
@@ -135,8 +135,8 @@
     </div>
   </div>
 
-  <section class="g-word-filter g-word-filter-top">
-    <label>Група слів
+  <section class="g-word-filter g-word-filter-top" style="display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto!important;gap:12px!important;align-items:end!important">
+    <label style="min-width:0!important;margin:0!important">Група слів
       <select id="gWordLevel">
         <option value="level1">Level 1</option>
         <option value="level2">Level 2</option>
@@ -145,7 +145,7 @@
         <option value="all">Усі рівні</option>
       </select>
     </label>
-    <label>Тема слів
+    <label style="min-width:0!important;margin:0!important">Тема слів
       <select id="gWordTopic"></select>
     </label>
     <div class="g-word-scope" id="gWordScope"></div>
