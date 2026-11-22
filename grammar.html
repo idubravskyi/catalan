@@ -109,11 +109,9 @@
 @media(max-width:980px){.grammar-v2-topics{grid-template-columns:repeat(3,minmax(0,1fr))}.grammar-v2-examples{grid-template-columns:1fr}.g-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.g-word-filter{display:flex!important;flex-direction:column!important;align-items:stretch!important}.g-word-filter>label,.g-word-filter>label+label{flex:1 1 auto!important}.g-word-scope{text-align:left}.grammar-v2-page{padding:18px 12px 38px}.grammar-v2-title{align-items:flex-start;flex-direction:column}.grammar-v2-summary{justify-content:flex-start}.grammar-v2-topics{grid-template-columns:repeat(2,minmax(0,1fr))}.grammar-v2-lesson{padding:17px}.g-options{grid-template-columns:1fr}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/auth-config.js"></script>
-<script defer src="assets/auth.js"></script>
+<script src="assets/profile.js"></script>
 </head>
-<body data-auth-required="true">
+<body>
 <header class="study-word-header">
   <div class="study-word-header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
@@ -122,6 +120,13 @@
       <a class="active" href="grammar.html" aria-current="page">Граматика</a>
       <a href="grammar-progress.html">Прогрес</a>
     </nav>
+    <div class="profile-switch" style="margin-left:auto;display:flex;align-items:center;gap:8px">
+      <span style="font-size:.78rem;color:var(--muted)">Профіль</span>
+      <select data-profile-select style="min-height:36px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:5px 9px">
+        <option value="student">Student</option>
+        <option value="guest">Guest</option>
+      </select>
+    </div>
     <a class="global-home" href="index.html">Home</a>
   </div>
 </header>
@@ -201,7 +206,7 @@
 <script id="grammar-v2-script">
 if("scrollRestoration" in history) history.scrollRestoration="manual";
 window.addEventListener("load",()=>window.scrollTo(0,0));
-const G_STORE="catGrammarBasicsV2";
+const G_STORE="catGrammarBasicsV2:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 const PERSONS=[
 {id:"jo",p:"Jo"},{id:"tu",p:"Tu"},{id:"ell",p:"Ell / Ella"},
 {id:"nosaltres",p:"Nosaltres"},{id:"vosaltres",p:"Vosaltres"},{id:"ells",p:"Ells / Elles"}
