@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Catalan · Граматика · Прогрес</title>
+<link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-progress1">
+<style>
+.grammar-progress-hero{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grammar-progress-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.grammar-progress-card .big{font-size:2rem;font-weight:900;line-height:1}
+.grammar-progress-card .label{color:var(--muted);margin-top:7px;font-size:.88rem}
+.grammar-progress-two{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-top:16px}
+.grammar-topic-row{display:grid;grid-template-columns:210px 1fr 70px 70px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.grammar-topic-row:last-child{border-bottom:0}
+.grammar-topic-name strong{display:block}
+.grammar-topic-name span{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+.grammar-bar{height:9px;border-radius:99px;background:#eceef5;overflow:hidden}
+.grammar-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--green))}
+.grammar-topic-metric{text-align:right;font-weight:800}
+.grammar-topic-metric small{display:block;color:var(--muted);font-weight:500;font-size:.7rem}
+.grammar-review-list{display:grid;gap:8px}
+.grammar-review-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.grammar-review-item:last-child{border-bottom:0}
+.grammar-review-item a{padding:7px 10px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-weight:750;background:#fff;white-space:nowrap}
+.grammar-review-item a:hover{border-color:var(--violet);background:var(--violet-soft)}
+.badge{display:inline-block;border-radius:999px;padding:4px 8px;font-size:.76rem;font-weight:800}
+.badge.review{background:var(--orange-soft);color:#925316}
+.badge.ok{background:var(--green-soft);color:#166646}
+@media(max-width:900px){
+  .grammar-progress-hero{grid-template-columns:repeat(2,1fr)}
+  .grammar-progress-two{grid-template-columns:1fr}
+  .grammar-topic-row{grid-template-columns:180px 1fr 60px 60px}
+}
+@media(max-width:600px){
+  .grammar-progress-hero{grid-template-columns:1fr 1fr}
+  .grammar-topic-row{grid-template-columns:1fr}
+  .grammar-topic-metric{text-align:left}
+}
+</style>
+</head>
+<body>
+<header class="study-word-header">
+  <div class="study-word-header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
+    <a class="study-word-back" href="study.html">← Back</a>
+    <nav class="study-word-tabs" aria-label="Grammar">
+      <a href="grammar.html">Граматика</a>
+      <a class="active" aria-current="page" href="grammar-progress.html">Прогрес</a>
+    </nav>
+    <a class="global-home" href="index.html">Home</a>
+  </div>
+</header>
+
+<main class="page study-subpage">
+  <div class="section-title">
+    <div>
+      <h1>Прогрес граматики</h1>
+      <p class="muted">Результат за темами та вправи, які потрібно повторити.</p>
+    </div>
+  </div>
+
+  <section class="grammar-progress-hero">
+    <div class="grammar-progress-card"><div class="big" id="masteredTasks">0 / 45</div><div class="label">засвоєно вправ</div></div>
+    <div class="grammar-progress-card"><div class="big" id="completedTopics">0 / 9</div><div class="label">завершено тем</div></div>
+    <div class="grammar-progress-card"><div class="big" id="weakTasks">0</div><div class="label">вправ для повторення</div></div>
+    <div class="grammar-progress-card"><div class="big" id="accuracy">—</div><div class="label">загальна точність</div></div>
+  </section>
+
+  <section class="grammar-progress-two">
+    <div class="card">
+      <div class="section-title"><div><h2>Прогрес за темами</h2></div></div>
+      <div id="topicProgress"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><div><h2>До повторення</h2></div></div>
+      <div class="grammar-review-list" id="reviewList"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const STORE="catGrammarBasicsV1";
+const TOPICS=[
+  {id:"articles",name:"Артиклі",taskIds:["a1","a2","a3","a4","a5"]},
+  {id:"gender",name:"Рід і число",taskIds:["g1","g2","g3","g4","g5"]},
+  {id:"serestar",name:"Ser · estar · haver-hi",taskIds:["s1","s2","s3","s4","s5"]},
+  {id:"present",name:"Теперішній час",taskIds:["p1","p2","p3","p4","p5"]},
+  {id:"negative",name:"Заперечення",taskIds:["n1","n2","n3","n4","n5"]},
+  {id:"questions",name:"Питання",taskIds:["q1","q2","q3","q4","q5"]},
+  {id:"prepositions",name:"Прийменники",taskIds:["r1","r2","r3","r4","r5"]},
+  {id:"modals",name:"Vull · Puc · He de",taskIds:["m1","m2","m3","m4","m5"]},
+  {id:"reflexive",name:"Займенникові дієслова",taskIds:["x1","x2","x3","x4","x5"]}
+];
+
+let state={mastered:{},stats:{}};
+try{
+  const saved=JSON.parse(localStorage.getItem(STORE)||"null");
+  if(saved&&typeof saved==="object") state=Object.assign(state,saved);
+}catch(e){}
+
+function stat(id){return (state.stats&&state.stats[id])||{correct:0,wrong:0}}
+function mastered(id){return !!(state.mastered&&state.mastered[id])}
+function weak(id){
+  const s=stat(id);
+  return (s.wrong||0)>0&&(s.correct||0)<=(s.wrong||0);
+}
+function topicData(topic){
+  const total=topic.taskIds.length;
+  const done=topic.taskIds.filter(mastered).length;
+  const weakCount=topic.taskIds.filter(weak).length;
+  const attempts=topic.taskIds.reduce((sum,id)=>{const s=stat(id);return sum+(s.correct||0)+(s.wrong||0)},0);
+  const correct=topic.taskIds.reduce((sum,id)=>sum+(stat(id).correct||0),0);
+  const accuracy=attempts?Math.round(correct/attempts*100):null;
+  return {total,done,weakCount,attempts,correct,accuracy,pct:Math.round(done/total*100)};
+}
+
+const allIds=TOPICS.flatMap(t=>t.taskIds);
+const masteredCount=allIds.filter(mastered).length;
+const weakCount=allIds.filter(weak).length;
+const completed=TOPICS.filter(t=>topicData(t).done===t.taskIds.length).length;
+const attempts=allIds.reduce((sum,id)=>{const s=stat(id);return sum+(s.correct||0)+(s.wrong||0)},0);
+const correct=allIds.reduce((sum,id)=>sum+(stat(id).correct||0),0);
+
+document.getElementById("masteredTasks").textContent=masteredCount+" / "+allIds.length;
+document.getElementById("completedTopics").textContent=completed+" / "+TOPICS.length;
+document.getElementById("weakTasks").textContent=weakCount;
+document.getElementById("accuracy").textContent=attempts?Math.round(correct/attempts*100)+"%":"—";
+
+document.getElementById("topicProgress").innerHTML=TOPICS.map(topic=>{
+  const d=topicData(topic);
+  return '<div class="grammar-topic-row">'+
+    '<div class="grammar-topic-name"><strong>'+topic.name+'</strong><span>'+d.done+' / '+d.total+' вправ</span></div>'+
+    '<div class="grammar-bar"><span style="width:'+d.pct+'%"></span></div>'+
+    '<div class="grammar-topic-metric">'+d.pct+'%<small>прогрес</small></div>'+
+    '<div class="grammar-topic-metric">'+(d.accuracy===null?'—':d.accuracy+'%')+'<small>точність</small></div>'+
+  '</div>';
+}).join("");
+
+const reviewTopics=TOPICS
+  .map(topic=>({topic,...topicData(topic)}))
+  .filter(x=>x.weakCount>0||x.done<x.total)
+  .sort((a,b)=>b.weakCount-a.weakCount||a.pct-b.pct);
+
+document.getElementById("reviewList").innerHTML=reviewTopics.length
+  ?reviewTopics.map(x=>{
+      const label=x.weakCount
+        ?'<span class="badge review">'+x.weakCount+' слабк.</span>'
+        :'<span class="badge ok">'+x.done+' / '+x.total+'</span>';
+      return '<div class="grammar-review-item"><div><strong>'+x.topic.name+'</strong><div style="margin-top:5px">'+label+'</div></div><a href="grammar.html?topic='+x.topic.id+'">Відкрити</a></div>';
+    }).join("")
+  :'<p class="muted">Немає тем для повторення.</p>';
+</script>
+</body>
+</html>
