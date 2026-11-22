@@ -34,11 +34,9 @@
 @media(max-width:900px){.progress-hero{grid-template-columns:repeat(2,1fr)}.progress-two{grid-template-columns:1fr}.skill-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.progress-hero{grid-template-columns:1fr 1fr}.skill-grid{grid-template-columns:1fr 1fr}.level-row{grid-template-columns:1fr}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/auth-config.js"></script>
-<script defer src="assets/auth.js"></script>
+<script src="assets/profile.js"></script>
 </head>
-<body data-auth-required="true">
+<body>
 <header class="study-word-header">
   <div class="study-word-header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
@@ -50,7 +48,14 @@
       <a class="active" aria-current="page" href="progress.html">Прогрес</a>
       <button class="study-word-header-action icon" id="resetAll" title="Скинути прогрес">↺</button>
     </nav>
-      <a class="global-home" href="index.html">Home</a>
+      <div class="profile-switch" style="margin-left:auto;display:flex;align-items:center;gap:8px">
+      <span style="font-size:.78rem;color:var(--muted)">Профіль</span>
+      <select data-profile-select style="min-height:36px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:5px 9px">
+        <option value="student">Student</option>
+        <option value="guest">Guest</option>
+      </select>
+    </div>
+    <a class="global-home" href="index.html">Home</a>
 </div>
 </header>
 
@@ -98,8 +103,8 @@ const RAW_LEVELS=[
 ];
 let n=0;
 const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>({id:"v"+String(++n).padStart(4,"0"),display:row[0],uk:row[1],topic:row[3],level:level.id,levelLabel:level.label})));
-const WORD_STORE="catVocabularyAdaptiveV3";
-const PHRASE_STORE="catVocabularyPracticeV1";
+const WORD_STORE="catVocabularyAdaptiveV3:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
+const PHRASE_STORE="catVocabularyPracticeV1:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 const wordData=JSON.parse(localStorage.getItem(WORD_STORE)||"null")||{words:{}};
 const phraseRecords=JSON.parse(localStorage.getItem(PHRASE_STORE)||"[]");
 const SKILLS=["meaning","recall"];
