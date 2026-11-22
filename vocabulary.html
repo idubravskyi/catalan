@@ -298,7 +298,7 @@ function topicProgress(topic){
  const wordModes=["cards","meaning","recall","match"];
  for(const modeId of wordModes){
    const done=new Set(data.modeCoverage[modeId]||[]);
-   completed+=words.filter(w=>done.has(w.id)).length;
+   completed+=words.filter(w=>status(w.id)!=="weak"&&done.has(w.id)).length;
    total+=words.length;
  }
 
@@ -331,7 +331,7 @@ function exerciseProgress(modeId){
  if(!words.length)return 0;
  if(["cards","meaning","recall","match"].includes(modeId)){
    const completed=new Set(data.modeCoverage[modeId]||[]);
-   return Math.round(words.filter(w=>completed.has(w.id)).length/words.length*100);
+   return Math.round(words.filter(w=>status(w.id)!=="weak"&&completed.has(w.id)).length/words.length*100);
  }
  if(["phrase-choice","phrase-write","phrase-build"].includes(modeId)){
    const type=modeId.replace("phrase-","");
@@ -366,7 +366,7 @@ function updateTopics(){
 function refreshStats(){
  const base=baseScope(),scope=scopeWords();
  let known=0,learning=0,weak=0,dueN=0;
- base.forEach(w=>{const st=status(w.id);if(st==="known")known++;else learning++;if(st==="weak")weak++;if(due(w.id))dueN++});
+ base.forEach(w=>{const st=status(w.id);if(st==="known")known++;else if(st==="weak")weak++;else learning++;if(due(w.id))dueN++});
  document.getElementById("totalStat").textContent=scope.length;
  document.getElementById("knownStat").textContent=known;
  document.getElementById("learningStat").textContent=learning;

@@ -150,11 +150,11 @@ function status(id){
  if(a>=4)return"known";
  return"learning";
 }
-function wordProgress(id){return Math.round(avg(id)/5*100)}
+function wordProgress(id){return status(id)==="review"?0:Math.round(avg(id)/5*100)}
 function topicProgress(topic){
  const items=WORDS.filter(w=>(selectedLevel==="all"||w.level===selectedLevel)&&(topic==="all"||w.topic===topic));
  if(!items.length)return 0;
- const passed=items.filter(w=>(state(w.id).seen||0)>0).length;
+ const passed=items.filter(w=>status(w.id)!=="review"&&(state(w.id).seen||0)>0).length;
  return Math.round(passed/items.length*100);
 }
 function updateTopics(){
