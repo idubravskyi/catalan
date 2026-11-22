@@ -39,11 +39,9 @@
   .grammar-topic-metric{text-align:left}
 }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/auth-config.js"></script>
-<script defer src="assets/auth.js"></script>
+<script src="assets/profile.js"></script>
 </head>
-<body data-auth-required="true">
+<body>
 <header class="study-word-header">
   <div class="study-word-header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
@@ -52,6 +50,13 @@
       <a href="grammar.html">Граматика</a>
       <a class="active" aria-current="page" href="grammar-progress.html">Прогрес</a>
     </nav>
+    <div class="profile-switch" style="margin-left:auto;display:flex;align-items:center;gap:8px">
+      <span style="font-size:.78rem;color:var(--muted)">Профіль</span>
+      <select data-profile-select style="min-height:36px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:5px 9px">
+        <option value="student">Student</option>
+        <option value="guest">Guest</option>
+      </select>
+    </div>
     <a class="global-home" href="index.html">Home</a>
   </div>
 </header>
@@ -85,7 +90,7 @@
 </main>
 
 <script>
-const STORE="catGrammarBasicsV2";
+const STORE="catGrammarBasicsV2:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 function six(prefix,kind){return ["jo","tu","ell","nosaltres","vosaltres","ells"].map(p=>prefix+"-"+kind+"-"+p)}
 function tenseIds(prefix){return ["b","c","f","w"].flatMap(k=>six(prefix,k))}
 const TOPICS=[
