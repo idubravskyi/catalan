@@ -267,12 +267,19 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
   align-items:center!important;
   flex-wrap:nowrap!important;
 }
+.profile-switch{
+  margin-left:auto!important;
+  flex:0 0 auto!important;
+}
+.profile-switch span{
+  color:#e8ebff!important;
+}
 .header-inner>.global-home,
 .study-word-header-inner>.global-home{
   display:inline-flex!important;
   width:auto!important;
   max-width:max-content!important;
   flex:0 0 auto!important;
-  margin-left:auto!important;
+  margin-left:0!important;
   align-self:center!important;
 }
