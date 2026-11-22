@@ -7,6 +7,18 @@
 <title>Catalan · Граматика · Прогрес</title>
 <link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-progress2">
 <style>
+.study-word-review{position:relative}
+.study-word-review.has-review-words::after{
+  content:"";
+  position:absolute;
+  top:3px;
+  right:3px;
+  width:12px;
+  height:12px;
+  border-radius:8px 8px 2px 8px;
+  background:#ff3030;
+  pointer-events:none;
+}
 .grammar-progress-hero{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .grammar-progress-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
 .grammar-progress-card .big{font-size:2rem;font-weight:900;line-height:1}
@@ -49,7 +61,7 @@
     <a class="study-word-back" href="study.html">← Back</a>
     <nav class="study-word-tabs" aria-label="Граматика">
       <a href="grammar.html">Граматика</a>
-      <a href="grammar.html?topic=review">Вправи для повторення</a>
+      <a class="study-word-review" id="gReviewLink" href="grammar.html?topic=review">Вправи для повторення</a>
       <a class="active" aria-current="page" href="grammar-progress.html">Прогрес</a>
     </nav>
     <div class="header-right-tools"><div class="profile-switch" style="margin-left:auto;display:flex;align-items:center;gap:8px">
@@ -127,6 +139,11 @@ const correct=allIds.reduce((sum,id)=>sum+(stat(id).correct||0),0);
 document.getElementById("masteredTasks").textContent=masteredCount+" / "+allIds.length;
 document.getElementById("completedTopics").textContent=completed+" / "+TOPICS.length;
 document.getElementById("weakTasks").textContent=weakCount;
+const hasReview=Object.keys(state.stats||{}).some(weak);
+const reviewLink=document.getElementById("gReviewLink");
+ reviewLink.classList.toggle("has-review-words",hasReview);
+ if(hasReview)reviewLink.setAttribute("aria-description","Є вправи для повторення");
+ else reviewLink.removeAttribute("aria-description");
 document.getElementById("accuracy").textContent=attempts?Math.round(correct/attempts*100)+"%":"—";
 document.getElementById("topicProgress").innerHTML=TOPICS.map(topic=>{const d=topicData(topic);return '<div class="grammar-topic-row"><div class="grammar-topic-name"><strong>'+topic.name+'</strong><span>'+d.done+' / '+d.total+' вправ</span></div><div class="grammar-bar"><span style="width:'+d.pct+'%"></span></div><div class="grammar-topic-metric">'+d.pct+'%<small>прогрес</small></div><div class="grammar-topic-metric">'+(d.accuracy===null?'—':d.accuracy+'%')+'<small>точність</small></div></div>'}).join("");
 const reviewTopics=TOPICS.map(topic=>({topic,...topicData(topic)})).filter(x=>x.weakCount>0||x.done<x.total).sort((a,b)=>b.weakCount-a.weakCount||a.pct-b.pct);
