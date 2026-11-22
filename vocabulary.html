@@ -23,6 +23,18 @@
   .app-head{align-items:flex-start;flex-wrap:wrap}
   .app-head .stats-row{width:100%;max-width:none}
 }
+.study-word-review{position:relative}
+.study-word-review.has-review-words::after{
+  content:"";
+  position:absolute;
+  top:3px;
+  right:3px;
+  width:12px;
+  height:12px;
+  border-radius:8px 8px 2px 8px;
+  background:#ff3030;
+  pointer-events:none;
+}
 .topic-line{color:var(--muted);margin-top:4px}
   .study-word-header-action{padding:6px 7px}
   .study-word-review{padding:6px 8px}
@@ -359,6 +371,10 @@ function refreshStats(){
  document.getElementById("knownStat").textContent=known;
  document.getElementById("learningStat").textContent=learning;
  document.getElementById("weakStat").textContent=weak;
+ const reviewButton=document.getElementById("weakBtn");
+ reviewButton.classList.toggle("has-review-words",weak>0);
+ if(weak)reviewButton.setAttribute("aria-description","Є слова для повторення");
+ else reviewButton.removeAttribute("aria-description");
  document.getElementById("dueStat").textContent=dueN;
  document.getElementById("scopeNote").textContent=(weakOnly?"Режим повторення · ":"")+scope.length+" слів у поточній вибірці";
 }
