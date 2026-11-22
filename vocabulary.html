@@ -129,11 +129,9 @@
 @media(max-width:620px){.stats-row{grid-template-columns:repeat(2,1fr)}.filter-bar{display:flex!important;flex-direction:column!important;align-items:stretch!important}.filter-bar>label,.filter-bar>label+label{flex:1 1 auto!important}.panel{padding:17px}.answer-input-row{flex-direction:column}.skill-bars{grid-template-columns:1fr}.match-board{grid-template-columns:repeat(2,1fr)}.dictionary-tools{grid-template-columns:1fr}}
 @media(min-width:900px) and (orientation:landscape){.panel{min-height:560px}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/auth-config.js"></script>
-<script defer src="assets/auth.js"></script>
+<script src="assets/profile.js"></script>
 </head>
-<body data-auth-required="true">
+<body>
 <header class="study-word-header">
   <div class="study-word-header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
@@ -145,7 +143,14 @@
       <a href="progress.html">Прогрес</a>
       <button class="study-word-header-action icon" id="resetAll" title="Скинути прогрес">↺</button>
     </nav>
-      <a class="global-home" href="index.html">Home</a>
+      <div class="profile-switch" style="margin-left:auto;display:flex;align-items:center;gap:8px">
+      <span style="font-size:.78rem;color:var(--muted)">Профіль</span>
+      <select data-profile-select style="min-height:36px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:5px 9px">
+        <option value="student">Student</option>
+        <option value="guest">Guest</option>
+      </select>
+    </div>
+    <a class="global-home" href="index.html">Home</a>
 </div>
 </header>
 
@@ -233,7 +238,7 @@ const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>{
  return {id:"v"+String(counter).padStart(4,"0"),display,word,uk:row[1],pos:row[2],topic:row[3],level:level.id,levelLabel:level.label,article:getArticle(display),rich};
 }));
 
-const STORE="catVocabularyAdaptiveV3";
+const STORE="catVocabularyAdaptiveV3:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 const SKILLS=["meaning","recall"];
 const SKILL_LABEL={meaning:"Meaning",recall:"Recall"};
 const POS_UK={noun:"іменник",verb:"дієслово",adjective:"прикметник",adverb:"прислівник",pronoun:"займенник",interjection:"вигук",number:"числівник",conjunction:"сполучник",preposition:"прийменник"};
@@ -249,7 +254,7 @@ for(const w of WORDS) if(!data.words[w.id]) data.words[w.id]=blankWord();
 let mode="cards",selectedLevel="level1",selectedTopic="",weakOnly=false,cardIndex=0;
 let learnSession=null,matchState=null,dictPage=0,dictSearch="";
 const PHRASE_BLOCKS=window.CATALAN_BLOCKS||[];
-const PHRASE_RECORD_KEY="catVocabularyPracticeV1";
+const PHRASE_RECORD_KEY="catVocabularyPracticeV1:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 let phraseRecords=JSON.parse(localStorage.getItem(PHRASE_RECORD_KEY)||"[]");
 let phrase=null,phraseExpected="",phraseSelected="",phraseBuilt=[],phraseChecked=false;
 let phraseCorrect=0,phraseTotal=0;
