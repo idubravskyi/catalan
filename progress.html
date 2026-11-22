@@ -34,8 +34,11 @@
 @media(max-width:900px){.progress-hero{grid-template-columns:repeat(2,1fr)}.progress-two{grid-template-columns:1fr}.skill-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.progress-hero{grid-template-columns:1fr 1fr}.skill-grid{grid-template-columns:1fr 1fr}.level-row{grid-template-columns:1fr}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/auth-config.js"></script>
+<script defer src="assets/auth.js"></script>
 </head>
-<body>
+<body data-auth-required="true">
 <header class="study-word-header">
   <div class="study-word-header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
