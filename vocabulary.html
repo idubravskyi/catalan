@@ -129,8 +129,11 @@
 @media(max-width:620px){.stats-row{grid-template-columns:repeat(2,1fr)}.filter-bar{display:flex!important;flex-direction:column!important;align-items:stretch!important}.filter-bar>label,.filter-bar>label+label{flex:1 1 auto!important}.panel{padding:17px}.answer-input-row{flex-direction:column}.skill-bars{grid-template-columns:1fr}.match-board{grid-template-columns:repeat(2,1fr)}.dictionary-tools{grid-template-columns:1fr}}
 @media(min-width:900px) and (orientation:landscape){.panel{min-height:560px}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/auth-config.js"></script>
+<script defer src="assets/auth.js"></script>
 </head>
-<body>
+<body data-auth-required="true">
 <header class="study-word-header">
   <div class="study-word-header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
