@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catalan · Граматика</title>
-  <link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-v4">
+  <link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-v5">
   <script src="assets/vocab-level1.js"></script>
   <script src="assets/vocab-level2.js"></script>
   <script src="assets/vocab-level3.js"></script>
@@ -63,9 +63,9 @@
 .g-example{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px}
 .g-example b{display:block;margin-bottom:3px}
 .g-example span{display:block;color:var(--muted);font-size:.84rem}
-.g-word-filter{display:grid;grid-template-columns:180px minmax(220px,1fr) auto;gap:10px;align-items:end;margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
-.g-word-filter label{display:grid;gap:6px;font-size:.82rem;color:var(--muted);font-weight:700}
-.g-word-filter select{min-height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:8px 10px}
+.g-word-filter{display:grid;grid-template-columns:minmax(220px,1fr) minmax(320px,2fr) auto;gap:12px;align-items:end;margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}.g-word-filter-top{box-shadow:var(--shadow)}
+.g-word-filter label{display:grid;grid-template-rows:auto 52px;gap:6px;font-size:.82rem;color:var(--muted);font-weight:700;min-width:0}
+.g-word-filter select{width:100%;height:52px;min-width:0;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:8px 10px;margin:0}
 .g-word-scope{align-self:center;color:var(--muted);font-size:.82rem;text-align:right}
 .g-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 20px}
 .g-level{position:relative;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;text-align:left;min-height:78px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
@@ -107,7 +107,7 @@
 .grammar-v2-feedback.bad{background:var(--grs);color:#993939;border-color:#efc9c9}
 .grammar-v2-feedback.info{background:var(--gas);color:#825811;border-color:#ead7ae}
 @media(max-width:980px){.grammar-v2-topics{grid-template-columns:repeat(3,minmax(0,1fr))}.grammar-v2-examples{grid-template-columns:1fr}.g-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.g-word-filter{grid-template-columns:1fr}.g-word-scope{text-align:left}.grammar-v2-page{padding:18px 12px 38px}.grammar-v2-title{align-items:flex-start;flex-direction:column}.grammar-v2-summary{justify-content:flex-start}.grammar-v2-topics{grid-template-columns:repeat(2,minmax(0,1fr))}.grammar-v2-lesson{padding:17px}.g-options{grid-template-columns:1fr}}
+@media(max-width:620px){.g-word-filter{grid-template-columns:1fr}.g-word-scope{text-align:left}.grammar-v2-page{padding:18px 12px 38px}.grammar-v2-title{align-items:flex-start;flex-direction:column}.grammar-v2-summary{justify-content:flex-start}.grammar-v2-topics{grid-template-columns:repeat(2,minmax(0,1fr))}.grammar-v2-lesson{padding:17px}.g-options{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -135,6 +135,22 @@
     </div>
   </div>
 
+  <section class="g-word-filter g-word-filter-top">
+    <label>Група слів
+      <select id="gWordLevel">
+        <option value="level1">Level 1</option>
+        <option value="level2">Level 2</option>
+        <option value="level3">Level 3</option>
+        <option value="level4">Level 4</option>
+        <option value="all">Усі рівні</option>
+      </select>
+    </label>
+    <label>Тема слів
+      <select id="gWordTopic"></select>
+    </label>
+    <div class="g-word-scope" id="gWordScope"></div>
+  </section>
+
   <section class="grammar-v2-topics" id="gTopicGrid"></section>
 
   <section class="grammar-v2-lesson">
@@ -151,22 +167,6 @@
       <ul id="gRules"></ul>
       <div class="grammar-v2-examples" id="gExamples"></div>
     </div>
-
-    <section class="g-word-filter">
-      <label>Група слів
-        <select id="gWordLevel">
-          <option value="level1">Level 1</option>
-          <option value="level2">Level 2</option>
-          <option value="level3">Level 3</option>
-          <option value="level4">Level 4</option>
-          <option value="all">Усі рівні</option>
-        </select>
-      </label>
-      <label>Тема слів
-        <select id="gWordTopic"></select>
-      </label>
-      <div class="g-word-scope" id="gWordScope"></div>
-    </section>
 
     <div class="g-levels" id="gLevels">
       <button type="button" class="g-level" data-stage="1"><span>1</span><strong>Склади</strong><small>з готових елементів</small><b class="g-level-progress"></b></button>
