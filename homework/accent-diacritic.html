@@ -9,7 +9,7 @@ header{position:relative}
 @media(max-width:760px){.legacy-nav a,.global-home{min-height:40px;padding:7px 9px;font-size:.9rem}.global-home{margin-left:auto}}button,select,textarea,input{font:inherit;border:1px solid #bacdd0;border-radius:9px;padding:10px;min-height:44px}button{background:var(--teal);color:white;border-color:var(--teal);cursor:pointer}button.secondary{background:white;color:var(--teal)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e5b643}input[type=text]{width:100%}textarea{width:100%;min-height:100px}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px;vertical-align:top}.quiz-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(180px,2fr) minmax(120px,1fr);align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.good{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.hidden{display:none}.pill{background:#e2f1ee;color:#165c51;padding:4px 10px;border-radius:999px;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}details{padding:10px 0}summary{cursor:pointer;font-weight:700}.passage{white-space:pre-wrap;background:#f7faf9;border-left:4px solid var(--teal);padding:16px;border-radius:8px}.line{margin:12px 0}.line label{display:block;font-weight:650;margin:0 0 5px}.score{font-size:20px;font-weight:700}.instruction{border-left:3px solid #bfd7d8;padding:9px 13px;margin:7px 0}.hint{margin:10px 0;background:#f1f7f7;border:1px solid #cbdfe0;border-radius:10px;padding:9px 12px}.hint summary{font-weight:600;color:#125f63;min-height:30px}.hint p{margin:7px 0 2px}.quiz-row .hint{margin:7px 0 0;font-size:14px}.quiz-row .hint summary{font-size:14px}
 @media(min-width:960px) and (orientation:landscape){main{max-width:1280px}.card{padding:25px}.quiz-row{grid-template-columns:1fr 1.5fr 1fr}button,select,input{min-height:48px}}@media(max-width:650px){.quiz-row{grid-template-columns:1fr 1fr}.quiz-row .answer{grid-column:1/-1}th,td{font-size:14px}} 
 </style></head><body>
-<header><nav class="legacy-nav" aria-label="Навігація"><a href="./">← Back</a><a class="global-home" href="../index.html">Home</a></nav><small>CATALAN · ДОМАШНІ ЗАВДАННЯ · С. 24–25</small><h1 lang="ca">L’accent diacrític</h1><p>Діакритичний наголос · Правила, 15 пар, речення та диктант</p></header>
+<header><nav class="legacy-nav" aria-label="Навігація"><a href="./">← Back</a><a class="global-home" href="../index.html">Home</a></nav><small>CATALAN · ДОМАШНІ ЗАВДАННЯ · С. 24–25</small><h1 lang="ca">L’accent diacrític</h1><p>Діакритичний наголос · Правила, 15 пар, практичні вправи, пробний тест і диктант</p></header>
 <main>
 <section class="card"><h2>Інструкції з підручника</h2>
 <div class="instruction"><b lang="ca">a) Agafa un full de ratlles.</b><div>Візьми аркуш у лінійку.</div></div>
@@ -20,6 +20,12 @@ header{position:relative}
 <details class="hint"><summary>Підказка та відповідь до завдання №1</summary><p>Візьми по одному слову з кожної з 15 пар. Склади 15 коротких речень. Переконайся, що в кожному реченні є слово з діакритичним наголосом і що жодне з цих 15 слів не повторюється.</p><p><b>Готові відповіді з перекладом:</b> відкрий нижче «Показати 15 прикладів»: усі 15 речень наведено каталонською та українською.</p></details><p class="muted small">Ця сторінка допомагає потренуватися. Саме письмове домашнє завдання виконай за інструкціями вчителя.</p></section>
 <section class="card"><h2>15 пар слів</h2><p>Діакритичний наголос розрізняє значення слів, які інакше пишуться однаково. У цій темі 15 пар.</p><div id="pairCards" class="cols"></div></section>
 <section class="card"><h2>Вправа 1 · Обери правильну форму</h2><p>Прочитай українське значення і вибери каталонське слово. Наголос тут важливий.</p><details class="hint"><summary>Підказка до вправи «Обери правильну форму»</summary><p>Порівняй два схожі слова: наголос змінює їхнє значення. Знайди в таблиці 15 пар відповідне українське значення. Для кожного пункту нижче є окрема підказка з правильною відповіддю та українським перекладом.</p></details><div id="quiz"></div><div class="actions"><button id="checkQuiz">Перевірити всі</button><button class="secondary" id="resetQuiz" title="Очистити відповіді">↺ Скинути</button></div><div class="score" id="quizScore" aria-live="polite"></div></section>
+<section class="card"><h2>Pràctica · 30 речень</h2>
+<p>Обери слово, яке підходить за змістом. У кожній із 15 пар потренуєш обидві форми.</p>
+<div id="contextPractice"></div></section>
+<section class="card"><h2>Пробний тест · 15 речень</h2>
+<p>Впиши пропущене слово каталонською. Подекуди потрібен наголос, подекуди — звичайна форма. Перевір відповіді після завершення.</p>
+<div id="contextTest"></div></section>
 <section class="card"><h2>15 речень · Зразки для завдання №1</h2><p class="muted">Кожне речення містить інше слово з діакритичним наголосом. Спробуй скласти власні речення, а ці використовуй для перевірки.</p><details><summary>Показати 15 прикладів</summary><ol id="sentences"></ol></details>
 <details class="hint"><summary>Підказка та відповіді до написання 15 речень</summary><p>Можна почати з коротких конструкцій: «Avui…», «Jo…», «Ella…», «A casa…». Спершу вибери різні 15 слів із наголосом, потім придумай речення. Над полем для відповіді відкрий «Показати 15 прикладів» — там є 15 повних каталонських речень і їхній український переклад.</p></details><label for="ownSentences"><b>Мої 15 речень каталонською</b></label><textarea id="ownSentences" rows="10" placeholder="1. ...&#10;2. ..."></textarea><p class="muted small">Чернетка зберігається в цьому браузері.</p></section>
 <section class="card"><h2>Вправа 2 · Диктант</h2><p lang="ca">2. Escriu el dictat amb bona lletra.</p><p>Запиши диктант гарним почерком. Спочатку спробуй без підказки, після цього звір із текстом.</p><details class="hint"><summary>Підказка та відповідь до диктанту (№2)</summary><p>Під час запису перевіряй закінчення слів, апострофи та діакритичні наголоси. У тексті є шість різних слів із діакритичним наголосом. Спочатку напиши текст самостійно, а оригінал відкрий лише для звірки.</p><p><b>Відповідь:</b> повний каталонський диктант і його український переклад можна відкрити в блоці безпосередньо нижче. Діакритичні слова: <b>més</b> — більше; <b>bé</b> — добре; <b>és</b> — є; <b>sí</b> — так; <b>ús</b> — використання; <b>són</b> — є (множина).</p></details><details><summary>Відкрити каталонський оригінал та український переклад</summary><div class="cols"><div><h3>Каталонською</h3><div class="passage" lang="ca" id="dictText"></div></div><div><h3>Українською</h3><div class="passage" id="dictTranslation"></div></div></div></details><label for="dictAnswer"><b>Мій диктант</b></label><textarea id="dictAnswer" rows="8" placeholder="Напиши текст каталонською…"></textarea><div class="actions"><button id="checkDict">Перевірити діакритичні слова</button><button class="secondary" id="clearDict">Очистити диктант</button></div><p id="dictResult" aria-live="polite"></p></section>
@@ -47,4 +53,88 @@ const fields=['ownSentences','dictAnswer','hardWords','accentWords','recipe'];fi
 document.getElementById('clearDict').onclick=()=>{let el=document.getElementById('dictAnswer');el.value='';el.dispatchEvent(new Event('input'));document.getElementById('dictResult').textContent=''};
 document.getElementById('checkDict').onclick=()=>{const t=document.getElementById('dictAnswer').value.toLocaleLowerCase('ca');const target=['més','bé','és','sí','ús','són'];const found=target.filter(w=>new RegExp('(^|[^\\p{L}])'+w+'(?=$|[^\\p{L}])','u').test(t));document.getElementById('dictResult').textContent='Знайдено '+found.length+' із 6 діакритичних слів: '+(found.join(', ')||'—')+'. Порівняй решту тексту з оригіналом. Це не повна перевірка диктанту.'};
 document.getElementById('checkAccent').onclick=()=>{const answer=document.getElementById('accentWords').value.toLowerCase().split(/[,;\s]+/).filter(Boolean);const expected=['més','bé','és','sí','ús','són'];const found=expected.filter(w=>answer.includes(w));const extra=answer.filter(w=>!expected.includes(w));document.getElementById('accentFeedback').textContent='Правильно знайдено: '+found.length+'/6. '+(found.length===6&&!extra.length?'Усі шість слів правильні.':'Правильна відповідь: '+expected.join(', ')+'.'+(extra.length?' Зайві слова: '+extra.join(', '):''))};
+
+const CONTEXT_PRACTICE=[["Has fet la feina molt ___!","El ___ blanc segueix l’ovella."],["Posidó era el ___ del mar.","A la capsa hi ha ___ llapis."],["La meva escola ___ a prop.","La Marta ___ renta els cabells."],["Escriu el teu nom amb la ___ dreta.","___ mare treballa a l’hospital."],["Necessitem ___ temps per acabar.","El gener és el primer ___ de l’any."],["Hi ha moltes llengües al ___.","___ pare ha fet el dinar."],["He trobat un ___ de gat al sofà.","Hem passejat ___ parc."],["___ has comprat al mercat?","La Júlia diu ___ vindrà demà."],["No ___ on són les claus.","En Pau no ___ sent gaire bé."],["___, vull jugar amb vosaltres.","___ plou, ens quedarem a casa."],["Aquest ___ és bo per plantar-hi patates.","Avui fa molt de ___."],["Les claus ___ damunt la taula.","Badallo perquè tinc molta ___."],["El meu germà ___ una bicicleta.","Al matí bec ___ amb llimona."],["L’___ del mòbil està prohibit a classe.","Demà ___ portaré els llibres."],["___ sou la persona que ens pot ajudar.","Vaig dir-___ la veritat."]];
+const CONTEXT_TEST=[["El nen ajuda a cuidar un ___ acabat de néixer.",1],["En aquell temple adoraven un ___ antic.",0],["Aquesta motxilla ___ massa pesada.",0],["He deixat el got a la ___ esquerra del plat.",0],["Aquest ___ tenim vacances.",1],["Volem visitar molts països del ___.",0],["La pilota ha entrat ___ forat de la tanca.",1],["Em pots dir ___ significa aquesta paraula?",0],["No ___ si el museu obre els dilluns.",0],["Porta un paraigua ___ el cel es torna fosc.",1],["El ___ del bosc està cobert de fulles.",0],["Els meus amics ___ al pati.",0],["Vols una tassa de ___ calent?",1],["___ he deixat els quaderns a l’entrada.",1],["Quan necessito consell, sempre penso en ___.",0]];
+
+function shuffleItems(items){
+  const shuffled=[...items];
+  for(let i=shuffled.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+  }
+  return shuffled;
+}
+
+function mountContextExercise(id,items,hasChoices){
+  const root=document.getElementById(id);
+  const form=document.createElement("form");
+  const result=document.createElement("p");
+  result.className="score";
+  result.setAttribute("aria-live","polite");
+
+  function render(){
+    result.textContent="";
+    const list=document.createElement("ol");
+    const rows=shuffleItems(items).map(({sentence,pair,side},index)=>{
+      const row=document.createElement("li");
+      row.className="line";
+      const label=document.createElement("label");
+      label.lang="ca";
+      label.textContent=sentence;
+      const input=document.createElement(hasChoices?"select":"input");
+      input.id=id+"-"+index;
+      label.htmlFor=input.id;
+      if(hasChoices){
+        input.add(new Option("— Обери —",""));
+        for(const word of shuffleItems(pair.slice(0,2)))input.add(new Option(word,word));
+      }else{
+        input.type="text";
+        input.lang="ca";
+        input.autocomplete="off";
+        input.autocapitalize="off";
+        input.spellcheck=false;
+      }
+      const feedback=document.createElement("div");
+      input.setAttribute("aria-describedby",input.id+"-feedback");
+      feedback.id=input.id+"-feedback";
+      row.append(label,input,feedback);
+      list.append(row);
+      return {input,feedback,pair,side};
+    });
+
+    const actions=document.createElement("div");
+    actions.className="actions";
+    const check=document.createElement("button");
+    check.type="submit";
+    check.textContent="Перевірити відповіді";
+    const reset=document.createElement("button");
+    reset.type="button";
+    reset.className="secondary";
+    reset.textContent="Почати заново";
+    reset.onclick=render;
+    actions.append(check,reset);
+    form.replaceChildren(list,actions,result);
+    form.onsubmit=event=>{
+      event.preventDefault();
+      let correct=0;
+      for(const {input,feedback,pair,side} of rows){
+        const value=input.value.trim().normalize("NFC").toLocaleLowerCase("ca");
+        const ok=value===pair[side];
+        if(ok)correct++;
+        feedback.className=ok?"good":"bad";
+        feedback.textContent=ok?"✓ Правильно":(value?"✗ ":"Пропущено. ")+pair[side]+" — "+pair[side+2];
+      }
+      result.textContent="Результат: "+correct+" / "+rows.length;
+    };
+  }
+
+  root.append(form);
+  render();
+}
+
+mountContextExercise("contextPractice",CONTEXT_PRACTICE.flatMap((sentences,index)=>
+  sentences.map((sentence,side)=>({sentence,pair:PAIRS[index],side}))
+),true);
+mountContextExercise("contextTest",CONTEXT_TEST.map(([sentence,side],index)=>({sentence,pair:PAIRS[index],side})),false);
 </script></body></html>
