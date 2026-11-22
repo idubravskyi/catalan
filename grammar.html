@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catalan · Граматика</title>
-  <link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-clean2">
+  <link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-choicefix1">
   
 
 <style id="grammar-v2-style">
@@ -66,8 +66,13 @@
 .grammar-v2-help{color:var(--muted);margin:-8px 0 16px}
 .g-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .g-option{min-height:52px!important;border:1px solid var(--line)!important;border-radius:13px!important;background:#fff!important;color:var(--ink)!important;padding:11px 13px!important;text-align:left!important;font-weight:700!important}
-.g-option:hover{border-color:#a99df5;background:#fbfaff}
-.g-option.selected{border-color:var(--gv);background:var(--gvs);color:#4036a7}
+.g-option:hover{border-color:#a99df5!important;background:#fbfaff!important}
+.g-option.selected{
+  border-color:var(--gv)!important;
+  background:var(--gvs)!important;
+  color:#4036a7!important;
+  box-shadow:0 0 0 2px rgba(103,87,232,.10)!important;
+}
 .g-answer-row input{width:100%;min-height:50px;border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:#fff;color:var(--ink)}
 .g-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .g-chip{min-height:44px!important;border:1px solid var(--line)!important;border-radius:11px!important;background:#fff!important;color:var(--ink)!important;padding:8px 11px!important}
@@ -235,7 +240,10 @@ function gRenderTopics(){const box=ge("gTopicGrid");box.innerHTML="";G_TOPICS.fo
 function gTheory(){const t=gTopic();ge("gTopicTitle").textContent=t.title;ge("gTopicSubtitle").textContent=t.subtitle;if(gs.topic==="review"){ge("gTheory").style.display="none";return}ge("gTheory").style.display="";ge("gRules").innerHTML=t.rules.map(x=>"<li>"+x+"</li>").join("");ge("gExamples").innerHTML=t.examples.map(x=>"<div class='g-example'><b>"+x[0]+"</b><span>"+x[1]+"</span></div>").join("")}
 function gResetRound(t){gChoice="";gBuild=[];gBuildBank=t&&t.type==="build"?gShuffle(t.words.map((w,i)=>({w,i}))):[];gWrong=0;gResolved=false;gTaskId=t?t.id:"";ge("gFeedback").className="grammar-v2-feedback";ge("gFeedback").textContent="";ge("gCheck").disabled=false;ge("gNext").disabled=true}
 function gRenderTask(){const tasks=gTasks(),t=gTask();ge("gLessonCount").textContent=tasks.length?(gIndex()+1)+" / "+tasks.length:"";ge("gProgress").textContent=ge("gLessonCount").textContent;if(!t)return;if(gTaskId!==t.id)gResetRound(t);ge("gType").textContent=gType(t.type);ge("gQuestion").textContent=t.q;ge("gHelp").textContent=t.help||"";const a=ge("gAnswer");a.innerHTML="";
-if(t.type==="choice"){const box=document.createElement("div");box.className="g-options";t.opts.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="g-option"+(gChoice===o?" selected":"");b.textContent=o;b.onclick=()=>{if(!gResolved){gChoice=o;gRenderTask()}};box.appendChild(b)});a.appendChild(box)}
+if(t.type==="choice"){const box=document.createElement("div");box.className="g-options";t.opts.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="g-option"+(gChoice===o?" selected":"");b.textContent=o;b.onclick=()=>{if(!gResolved){
+  gChoice=o;
+  document.querySelectorAll(".g-option").forEach(btn=>btn.classList.toggle("selected",btn.textContent===o));
+}};box.appendChild(b)});a.appendChild(box)}
 else if(t.type==="fill"||t.type==="write"){const row=document.createElement("div"),inp=document.createElement("input");row.className="g-answer-row";inp.id="gInput";inp.autocomplete="off";inp.placeholder="Введи відповідь";inp.onkeydown=e=>{if(e.key==="Enter"&&!ge("gCheck").disabled)gCheck()};row.appendChild(inp);a.appendChild(row);setTimeout(()=>inp.focus(),0)}
 else if(t.type==="build"){const bank=document.createElement("div");bank.className="g-bank";gBuildBank.forEach((it,idx)=>{const b=document.createElement("button");b.type="button";b.className="g-chip";b.textContent=it.w;b.disabled=gBuild.some(x=>x.idx===idx);b.onclick=()=>{if(!gResolved){gBuild.push({idx,w:it.w});gRenderTask()}};bank.appendChild(b)});const target=document.createElement("div");target.className="g-target";(gBuild.length?gBuild:[{w:"Натискай слова у правильному порядку",placeholder:true}]).forEach(it=>{const s=document.createElement("span");s.textContent=it.w;if(it.placeholder)s.style.color="var(--muted)";target.appendChild(s)});a.append(bank,target);const reset=document.createElement("button");reset.type="button";reset.className="g-secondary";reset.style.marginTop="9px";reset.textContent="Очистити";reset.onclick=()=>{if(!gResolved){gBuild=[];gRenderTask()}};a.appendChild(reset)}}
 function gUser(t){if(t.type==="choice")return gChoice;if(t.type==="build")return gBuild.map(x=>x.w).join(" ");const i=ge("gInput");return i?i.value:""}
