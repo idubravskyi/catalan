@@ -211,7 +211,10 @@ const G_TOPICS=[
 const G_REVIEW={id:"review",title:"Повторення",short:"слабкі та незавершені",subtitle:"Спочатку повертаємо вправи, де були помилки."};
 let gs={mastered:{},stats:{},topic:"articles",indexes:{}};
 try{const x=JSON.parse(localStorage.getItem(G_STORE)||"null");if(x&&typeof x==="object")gs=Object.assign(gs,x)}catch(e){}
-if(!G_TOPICS.some(t=>t.id===gs.topic))gs.topic="articles";
+const gParams=new URLSearchParams(location.search);
+const gRequestedTopic=gParams.get("topic");
+if(gRequestedTopic&&(G_TOPICS.some(t=>t.id===gRequestedTopic)||gRequestedTopic==="review")) gs.topic=gRequestedTopic;
+if(!G_TOPICS.some(t=>t.id===gs.topic)&&gs.topic!=="review")gs.topic="articles";
 let gChoice="",gBuild=[],gBuildBank=[],gTaskId="",gWrong=0,gResolved=false;
 const ge=id=>document.getElementById(id);
 function gSave(){localStorage.setItem(G_STORE,JSON.stringify(gs))}
