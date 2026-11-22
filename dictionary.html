@@ -38,8 +38,11 @@
  .dictionary-table th:nth-child(4),.dictionary-table td:nth-child(4){display:none}
 }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/auth-config.js"></script>
+<script defer src="assets/auth.js"></script>
 </head>
-<body>
+<body data-auth-required="true">
 <header class="study-word-header">
   <div class="study-word-header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
