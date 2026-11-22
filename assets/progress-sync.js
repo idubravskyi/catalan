@@ -11,23 +11,6 @@
   let timers={};
 
   const endpoint="/api/progress";
-  const setupPrefix="#sync=";
-
-  async function enableSync(){
-    if(!location.hash.startsWith(setupPrefix)) return true;
-    const code=location.hash.slice(setupPrefix.length);
-    history.replaceState(history.state,"",location.pathname+location.search);
-    try{
-      const response=await fetch(endpoint,{
-        method:"POST",
-        headers:{"content-type":"application/json"},
-        body:JSON.stringify({code})
-      });
-      if(response.ok) return true;
-    }catch{}
-    window.alert("Не вдалося увімкнути синхронізацію. Відкрийте приватне посилання ще раз.");
-    return false;
-  }
 
   function apiUrl(key){
     return endpoint+"?profile="+encodeURIComponent(PROFILE)+"&store_key="+encodeURIComponent(key);
@@ -67,7 +50,6 @@
       try{
         const local=localStorage.getItem(key);
         const res=await fetch(apiUrl(key),{headers:{"accept":"application/json"}});
-        if(res.status===401) return;
         if(!res.ok || localStorage.getItem(key)!==local) continue;
         const remote=await res.json();
         if(remote.found){
@@ -91,9 +73,6 @@
   }
 
   window.CATALAN_PROGRESS_SYNC={profile:PROFILE,keys:KEYS,sync:initialSync};
-  async function start(){
-    if(await enableSync()) await initialSync();
-  }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start,{once:true});
-  else start();
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",initialSync,{once:true});
+  else initialSync();
 })();
