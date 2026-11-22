@@ -113,7 +113,7 @@ const LABELS={meaning:"Meaning",recall:"Recall"};
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
 function state(id){return wordData.words[id]||{meaning:0,recall:0,seen:0,errors:0,last:0}}
 function avg(id){const s=state(id);return SKILLS.reduce((a,k)=>a+(s[k]||0),0)/SKILLS.length}
-function status(id){const s=state(id),a=avg(id);if((s.errors||0)>=2&&a<3.5)return"review";if(a>=4)return"known";return"learning"}
+function status(id){const s=state(id),a=avg(id);if((s.errors||0)>0&&(s.streak===0||a<3.5))return"review";if(a>=4)return"known";return"learning"}
 
 const known=WORDS.filter(w=>status(w.id)==="known").length;
 const review=WORDS.filter(w=>status(w.id)==="review").length;

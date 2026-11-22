@@ -269,7 +269,7 @@ function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").
 function loose(s){return stripArticle(String(s)).toLocaleLowerCase("ca").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").replace(/[.,!?;:]/g,"").trim().replace(/\s+/g," ")}
 function strict(s){return stripArticle(String(s)).toLocaleLowerCase("ca").replace(/[’]/g,"'").replace(/[.,!?;:]/g,"").trim().replace(/\s+/g," ")}
 function average(id){const s=data.words[id];return SKILLS.reduce((a,k)=>a+(s[k]||0),0)/SKILLS.length}
-function status(id){const s=data.words[id],a=average(id);if(s.errors>=2&&a<3.5)return"weak";if(a>=4)return"known";return"learning"}
+function status(id){const s=data.words[id],a=average(id);if((s.errors||0)>0&&(s.streak===0||a<3.5))return"weak";if(a>=4)return"known";return"learning"}
 function due(id){return !data.words[id].next||data.words[id].next<=Date.now()}
 function baseScope(){
  return WORDS.filter(w=>(selectedLevel==="all"||w.level===selectedLevel)&&(selectedTopic==="all"||w.topic===selectedTopic));
