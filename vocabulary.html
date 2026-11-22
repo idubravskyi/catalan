@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Catalan · Study words</title>
-<link rel="stylesheet" href="assets/styles.css?v=20261122-filterrow3">
+<link rel="stylesheet" href="assets/styles.css?v=20261122-filterrow4">
 <script src="assets/vocab-level1.js"></script>
 <script src="assets/vocab-level2.js"></script>
 <script src="assets/vocab-level3.js"></script>
@@ -159,8 +159,8 @@
   </section>
   </div>
 
-  <section class="card filter-bar">
-    <label>Рівень
+  <section class="card filter-bar" style="display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important;gap:12px!important;align-items:end!important">
+    <label style="min-width:0!important;margin:0!important">Рівень
       <select id="levelSelect">
         <option value="level1">Level 1 · 250</option>
         <option value="level2">Level 2 · 250</option>
@@ -169,7 +169,7 @@
         <option value="all">Усі рівні · 1000</option>
       </select>
     </label>
-    <label>Тема
+    <label style="min-width:0!important;margin:0!important">Тема
       <select id="topicSelect"></select>
     </label>
     <div id="scopeNote" hidden></div>
