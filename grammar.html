@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catalan · Граматика</title>
-  <link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-choicefix1">
+  <link rel="stylesheet" href="assets/styles.css?v=20261122-grammar-v3">
   
 
 <style id="grammar-v2-style">
@@ -63,7 +63,7 @@
 .grammar-v2-exercise-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
 #gType{display:inline-flex;padding:5px 9px;border-radius:999px;background:#eaf2ff;color:#2e63ad;font-size:.76rem;font-weight:800}
 .grammar-v2-question{font-size:clamp(1.35rem,3vw,2rem);font-weight:800;line-height:1.25;margin:12px 0 18px}
-.grammar-v2-help{color:var(--muted);margin:-8px 0 16px}
+.grammar-v2-help{color:var(--muted);margin:-8px 0 16px;padding:10px 12px;border:1px dashed #d8d3f6;border-radius:11px;background:#faf9ff}.grammar-v2-help[hidden]{display:none}
 .g-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .g-option{min-height:52px!important;border:1px solid var(--line)!important;border-radius:13px!important;background:#fff!important;color:var(--ink)!important;padding:11px 13px!important;text-align:left!important;font-weight:700!important}
 .g-option:hover{border-color:#a99df5!important;background:#fbfaff!important}
@@ -140,11 +140,11 @@
         <span id="gProgress"></span>
       </div>
       <div class="grammar-v2-question" id="gQuestion"></div>
-      <div class="grammar-v2-help" id="gHelp"></div>
+      <div class="grammar-v2-help" id="gHelp" hidden></div>
       <div id="gAnswer"></div>
       <div class="grammar-v2-feedback" id="gFeedback"></div>
       <div class="grammar-v2-actions">
-        <button class="g-primary" id="gCheck">Перевірити</button>
+        <button class="g-secondary" id="gHint">Підказка</button>\n        <button class="g-primary" id="gCheck">Перевірити</button>
         <button class="g-secondary" id="gNext" disabled>Наступна →</button>
       </div>
     </div>
@@ -156,103 +156,139 @@
 <script id="grammar-v2-script">
 if("scrollRestoration" in history) history.scrollRestoration="manual";
 window.addEventListener("load",()=>window.scrollTo(0,0));
-const G_STORE="catGrammarBasicsV1";
-const G_TOPICS=[
-{id:"articles",title:"Артиклі",short:"el · la · l’ · els · les",subtitle:"Означені й неозначені артиклі",rules:["Означені: el, la, l’, els, les — коли говоримо про конкретну річ.","Неозначені: un, una, uns, unes — коли називаємо щось уперше.","Перед голосною часто вживаємо l’: l’amic, l’escola."],examples:[["el llibre","книжка"],["la casa","будинок"],["una poma","яблуко"]],tasks:[
-{id:"a1",type:"choice",q:"___ llibre és nou.",help:"Обери правильний означений артикль.",opts:["El","La","L’","Els"],a:"El"},
-{id:"a2",type:"choice",q:"___ casa és gran.",help:"Жіночий рід, однина.",opts:["El","La","Les","Un"],a:"La"},
-{id:"a3",type:"choice",q:"___ amic és aquí.",help:"Перед голосною.",opts:["El","La","L’","Els"],a:"L’"},
-{id:"a4",type:"fill",q:"el llibre → множина",help:"Зміни артикль і іменник.",a:"els llibres"},
-{id:"a5",type:"choice",q:"Veig ___ poma.",help:"Згадуємо одне яблуко вперше.",opts:["un","una","uns","unes"],a:"una"}]},
-{id:"gender",title:"Рід і число",short:"nen → nena · llibre → llibres",subtitle:"Іменники та прикметники узгоджуються",rules:["Багато слів мають форми чоловічого й жіночого роду: nen / nena.","У множині часто додаємо -s або -es: llibre / llibres, casa / cases.","Прикметник узгоджується з іменником: nen alt, nena alta, noies altes."],examples:[["un nen alt","високий хлопчик"],["una nena alta","висока дівчинка"],["dues cases blanques","два білі будинки"]],tasks:[
-{id:"g1",type:"fill",q:"nen → жіночий рід",help:"Напиши тільки слово.",a:"nena"},
-{id:"g2",type:"fill",q:"amiga → множина",help:"Напиши тільки слово.",a:"amigues"},
-{id:"g3",type:"choice",q:"La casa és ___.",help:"Узгодь «білий».",opts:["blanc","blanca","blancs","blanques"],a:"blanca"},
-{id:"g4",type:"build",q:"Склади: Книжки нові.",help:"Правильний порядок слів.",words:["Els","llibres","són","nous."],a:"Els llibres són nous."},
-{id:"g5",type:"fill",q:"el gat negre → множина",help:"Зміни всі три слова.",a:"els gats negres"}]},
-{id:"serestar",title:"Ser · estar · haver-hi",short:"soc · estic · hi ha",subtitle:"Хто це, який стан і що є",rules:["SER: представлення та постійні характеристики — Soc la Marta. La casa és gran.","ESTAR: тимчасовий стан — Estic cansada. Estan nerviosos.","HAVER-HI: щось існує або є — Hi ha un llibre."],examples:[["Soc alumna.","Я учениця."],["Estic cansada.","Я втомлена."],["Hi ha un llibre.","Є книжка."]],tasks:[
-{id:"s1",type:"fill",q:"Jo ___ la Marta.",help:"Представлення: ser.",a:"soc"},
-{id:"s2",type:"choice",q:"La casa ___ gran.",help:"Постійна характеристика.",opts:["és","està","hi ha"],a:"és"},
-{id:"s3",type:"fill",q:"Avui jo ___ cansada.",help:"Тимчасовий стан.",a:"estic"},
-{id:"s4",type:"choice",q:"A la classe ___ vint alumnes.",help:"Говоримо, що щось є.",opts:["és","estan","hi ha"],a:"hi ha"},
-{id:"s5",type:"choice",q:"Ells ___ nerviosos.",help:"Тимчасовий стан.",opts:["són","estan","hi ha"],a:"estan"}]},
-{id:"present",title:"Теперішній час",short:"parlo · vius · llegeixo",subtitle:"Основні моделі й часті дієслова",rules:["Форма дієслова залежить від особи: jo parlo, tu parles, nosaltres parlem.","Основні групи інфінітивів: -ar, -er/-re, -ir.","Часті неправильні: tenir → tinc, anar → vaig, fer → faig."],examples:[["Jo parlo català.","Я говорю каталонською."],["Tu vius aquí.","Ти живеш тут."],["Jo faig els deures.","Я роблю домашнє завдання."]],tasks:[
-{id:"p1",type:"fill",q:"jo + parlar →",help:"Форма для jo.",a:"parlo"},
-{id:"p2",type:"choice",q:"Nosaltres ___ a casa.",help:"menjar, nosaltres",opts:["menjo","menges","mengem","mengen"],a:"mengem"},
-{id:"p3",type:"fill",q:"tu + viure →",help:"Форма для tu.",a:"vius"},
-{id:"p4",type:"choice",q:"Jo ___ una germana.",help:"tenir, jo",opts:["tinc","tens","té","tenim"],a:"tinc"},
-{id:"p5",type:"build",q:"Склади: Ми говоримо каталонською.",help:"Почни з Nosaltres.",words:["Nosaltres","parlem","català."],a:"Nosaltres parlem català."}]},
-{id:"negative",title:"Заперечення",short:"no + verb",subtitle:"No ставимо перед дієсловом",rules:["Основна модель: no + дієслово — No parlo anglès.","Із займенниковими дієсловами: no + займенник + дієслово — No em llevo tard.","Інші частини речення зазвичай не змінюємо."],examples:[["No tinc gana.","Я не голодна."],["No volem anar-hi.","Ми не хочемо туди йти."],["No em llevo tard.","Я не встаю пізно."]],tasks:[
-{id:"n1",type:"build",q:"Склади: Я не говорю англійською.",help:"No перед дієсловом.",words:["No","parlo","anglès."],a:"No parlo anglès."},
-{id:"n2",type:"fill",q:"Jo ___ tinc gana.",help:"Встав заперечення.",a:"no"},
-{id:"n3",type:"choice",q:"Обери правильне речення.",help:"Заперечення перед дієсловом.",opts:["Ella està no cansada.","Ella no està cansada.","No ella està cansada."],a:"Ella no està cansada."},
-{id:"n4",type:"fill",q:"Jo ___ em llevo tard.",help:"No + em + verb.",a:"no"},
-{id:"n5",type:"write",q:"Зроби заперечення: Tinc temps.",help:"Напиши повне речення.",a:"No tinc temps."}]},
-{id:"questions",title:"Питання",short:"qui · què · on · quan · quant",subtitle:"Питальні слова",rules:["qui — хто; què — що; on — де/куди; quan — коли; com — як.","quant/quanta/quants/quantes — скільки.","quin/quina/quins/quines стоїть перед іменником: Quin color?"],examples:[["Qui és ella?","Хто вона?"],["On vius?","Де ти живеш?"],["Quants anys tens?","Скільки тобі років?"]],tasks:[
-{id:"q1",type:"choice",q:"___ és ella?",help:"Питаємо про людину.",opts:["Qui","Què","On","Quan"],a:"Qui"},
-{id:"q2",type:"choice",q:"___ fas?",help:"Питаємо «що?».",opts:["Qui","Què","On","Com"],a:"Què"},
-{id:"q3",type:"choice",q:"___ vius?",help:"Питаємо про місце.",opts:["On","Quan","Qui","Quant"],a:"On"},
-{id:"q4",type:"choice",q:"___ anys tens?",help:"«Скільки років?»",opts:["Quan","Quants","Quin","Què"],a:"Quants"},
-{id:"q5",type:"choice",q:"___ color t’agrada?",help:"Перед іменником color.",opts:["Què","Quin","Quant","Qui"],a:"Quin"}]},
-{id:"prepositions",title:"Прийменники",short:"a · de · amb · al · del",subtitle:"Напрямок, походження й скорочення",rules:["a — напрямок; de — звідки; amb — з ким/чим.","a + el = al; a + els = als; de + el = del; de + els = dels.","Перед l’ скорочення не робимо: a l’escola, de l’escola."],examples:[["Vaig al parc.","Я йду до парку."],["Vinc del parc.","Я йду з парку."],["Parlo amb la mare.","Я говорю з мамою."]],tasks:[
-{id:"r1",type:"choice",q:"Vaig ___ escola.",help:"a + l’escola",opts:["al","a la","a l’","del"],a:"a l’"},
-{id:"r2",type:"choice",q:"Vinc ___ parc.",help:"de + el parc",opts:["de la","del","al","amb"],a:"del"},
-{id:"r3",type:"fill",q:"Parlo ___ la mare.",help:"«з мамою»",a:"amb"},
-{id:"r4",type:"choice",q:"Caminem ___ carrer.",help:"per + el carrer",opts:["pel","per la","al","del"],a:"pel"},
-{id:"r5",type:"fill",q:"Anem ___ banc.",help:"a + el banc",a:"al"}]},
-{id:"modals",title:"Vull · Puc · He de",short:"+ infinitiu",subtitle:"Бажання, можливість і необхідність",rules:["vull + інфінітив — хочу щось зробити.","puc + інфінітив — можу щось зробити.","he de + інфінітив — маю / потрібно щось зробити."],examples:[["Vull menjar.","Я хочу їсти."],["Puc entrar?","Можна мені зайти?"],["He de estudiar.","Мені треба вчитися."]],tasks:[
-{id:"m1",type:"fill",q:"Vull ___ català.",help:"Після vull — інфінітив.",a:"parlar"},
-{id:"m2",type:"fill",q:"Puc ___ la porta?",help:"Після puc — інфінітив.",a:"obrir"},
-{id:"m3",type:"fill",q:"He de ___ els deures.",help:"Після he de — інфінітив.",a:"fer"},
-{id:"m4",type:"build",q:"Склади: Я хочу з’їсти яблуко.",help:"Vull + infinitiu.",words:["Vull","menjar","una","poma."],a:"Vull menjar una poma."},
-{id:"m5",type:"build",q:"Склади: Я можу піти до парку.",help:"Puc + infinitiu.",words:["Puc","anar","al","parc."],a:"Puc anar al parc."}]},
-{id:"reflexive",title:"Займенникові дієслова",short:"em · et · es · ens · us",subtitle:"Дії, спрямовані на себе",rules:["Займенник змінюється за особою: em, et, es, ens, us, es.","Займенник стоїть перед відмінюваним дієсловом: em llevo, et rentes.","В інфінітиві бачимо -se: llevar-se, rentar-se, vestir-se."],examples:[["Em llevo a les set.","Я встаю о сьомій."],["Et rentes la cara.","Ти миєш обличчя."],["Ens preparem.","Ми готуємося."]],tasks:[
-{id:"x1",type:"fill",q:"jo + llevar-se →",help:"Займенник + форма дієслова.",a:"em llevo"},
-{id:"x2",type:"fill",q:"tu + rentar-se →",help:"Займенник + форма дієслова.",a:"et rentes"},
-{id:"x3",type:"choice",q:"ella + vestir-se →",help:"Обери правильну форму.",opts:["em vesteixo","et vesteixes","es vesteix","ens vestim"],a:"es vesteix"},
-{id:"x4",type:"fill",q:"nosaltres + preparar-se →",help:"Форма для nosaltres.",a:"ens preparem"},
-{id:"x5",type:"build",q:"Склади: Я встаю о сьомій.",help:"Займенник перед дієсловом.",words:["Jo","em","llevo","a","les","set."],a:"Jo em llevo a les set."}]}
+const G_STORE="catGrammarBasicsV2";
+const PERSONS=[
+{id:"jo",p:"Jo"},{id:"tu",p:"Tu"},{id:"ell",p:"Ell / Ella"},
+{id:"nosaltres",p:"Nosaltres"},{id:"vosaltres",p:"Vosaltres"},{id:"ells",p:"Ells / Elles"}
 ];
+function tenseTasks(prefix,forms){
+ const out=[];
+ PERSONS.forEach((x,i)=>{const s=forms.build[i];out.push({id:prefix+"-b-"+x.id,type:"build",stage:1,q:"Склади речення для "+x.p+".",help:"Усі потрібні слова вже є. Зверни увагу на форму дієслова.",words:s.words,a:s.a,person:x.id})});
+ PERSONS.forEach((x,i)=>{const s=forms.choice[i];out.push({id:prefix+"-c-"+x.id,type:"choice",stage:2,q:s.q,help:"Обери форму, яка відповідає особі "+x.p+".",opts:s.opts,a:s.a,person:x.id})});
+ PERSONS.forEach((x,i)=>{const s=forms.fill[i];out.push({id:prefix+"-f-"+x.id,type:"fill",stage:3,q:s.q,help:"Введи тільки правильну форму дієслова для "+x.p+".",a:s.a,person:x.id})});
+ PERSONS.forEach((x,i)=>{const s=forms.write[i];out.push({id:prefix+"-w-"+x.id,type:"write",stage:4,q:s.q,help:"Напиши все речення каталонською самостійно.",a:s.a,person:x.id})});
+ return out;
+}
+const PRESENT_FORMS={
+build:[
+{words:["Jo","parlo","català."],a:"Jo parlo català."},{words:["Tu","parles","català."],a:"Tu parles català."},{words:["Ella","parla","català."],a:"Ella parla català."},
+{words:["Nosaltres","parlem","català."],a:"Nosaltres parlem català."},{words:["Vosaltres","parleu","català."],a:"Vosaltres parleu català."},{words:["Ells","parlen","català."],a:"Ells parlen català."}],
+choice:[
+{q:"Jo ___ a casa.",opts:["menjo","menges","menja","mengem"],a:"menjo"},{q:"Tu ___ a casa.",opts:["menjo","menges","menja","mengen"],a:"menges"},{q:"Ella ___ a casa.",opts:["menjo","menges","menja","mengeu"],a:"menja"},
+{q:"Nosaltres ___ a casa.",opts:["menja","mengem","mengeu","mengen"],a:"mengem"},{q:"Vosaltres ___ a casa.",opts:["mengem","mengeu","mengen","menges"],a:"mengeu"},{q:"Ells ___ a casa.",opts:["menja","mengem","mengeu","mengen"],a:"mengen"}],
+fill:[
+{q:"Jo ___ aquí. (viure)",a:"visc"},{q:"Tu ___ aquí. (viure)",a:"vius"},{q:"Ella ___ aquí. (viure)",a:"viu"},{q:"Nosaltres ___ aquí. (viure)",a:"vivim"},{q:"Vosaltres ___ aquí. (viure)",a:"viviu"},{q:"Ells ___ aquí. (viure)",a:"viuen"}],
+write:[
+{q:"Напиши каталонською: «Я роблю домашнє завдання.»",a:"Jo faig els deures."},{q:"Напиши каталонською: «Ти робиш домашнє завдання.»",a:"Tu fas els deures."},{q:"Напиши каталонською: «Вона робить домашнє завдання.»",a:"Ella fa els deures."},
+{q:"Напиши каталонською: «Ми робимо домашнє завдання.»",a:"Nosaltres fem els deures."},{q:"Напиши каталонською: «Ви робите домашнє завдання.»",a:"Vosaltres feu els deures."},{q:"Напиши каталонською: «Вони роблять домашнє завдання.»",a:"Ells fan els deures."}]};
+const PAST_FORMS={
+build:[
+{words:["Jo","vaig","parlar","català."],a:"Jo vaig parlar català."},{words:["Tu","vas","parlar","català."],a:"Tu vas parlar català."},{words:["Ella","va","parlar","català."],a:"Ella va parlar català."},
+{words:["Nosaltres","vam","parlar","català."],a:"Nosaltres vam parlar català."},{words:["Vosaltres","vau","parlar","català."],a:"Vosaltres vau parlar català."},{words:["Ells","van","parlar","català."],a:"Ells van parlar català."}],
+choice:[
+{q:"Jo ___ menjar una poma.",opts:["vaig","vas","va","vam"],a:"vaig"},{q:"Tu ___ menjar una poma.",opts:["vaig","vas","va","van"],a:"vas"},{q:"Ella ___ menjar una poma.",opts:["vaig","vas","va","vau"],a:"va"},
+{q:"Nosaltres ___ menjar una poma.",opts:["va","vam","vau","van"],a:"vam"},{q:"Vosaltres ___ menjar una poma.",opts:["vam","vau","van","vas"],a:"vau"},{q:"Ells ___ menjar una poma.",opts:["va","vam","vau","van"],a:"van"}],
+fill:[
+{q:"Jo ___ fer els deures. (passat)",a:"vaig"},{q:"Tu ___ fer els deures. (passat)",a:"vas"},{q:"Ella ___ fer els deures. (passat)",a:"va"},{q:"Nosaltres ___ fer els deures. (passat)",a:"vam"},{q:"Vosaltres ___ fer els deures. (passat)",a:"vau"},{q:"Ells ___ fer els deures. (passat)",a:"van"}],
+write:[
+{q:"Напиши каталонською: «Я пішла до школи.»",a:"Jo vaig anar a l’escola."},{q:"Напиши каталонською: «Ти пішов до школи.»",a:"Tu vas anar a l’escola."},{q:"Напиши каталонською: «Вона пішла до школи.»",a:"Ella va anar a l’escola."},
+{q:"Напиши каталонською: «Ми пішли до школи.»",a:"Nosaltres vam anar a l’escola."},{q:"Напиши каталонською: «Ви пішли до школи.»",a:"Vosaltres vau anar a l’escola."},{q:"Напиши каталонською: «Вони пішли до школи.»",a:"Ells van anar a l’escola."}]};
+const FUTURE_FORMS={
+build:[
+{words:["Jo","parlaré","català."],a:"Jo parlaré català."},{words:["Tu","parlaràs","català."],a:"Tu parlaràs català."},{words:["Ella","parlarà","català."],a:"Ella parlarà català."},
+{words:["Nosaltres","parlarem","català."],a:"Nosaltres parlarem català."},{words:["Vosaltres","parlareu","català."],a:"Vosaltres parlareu català."},{words:["Ells","parlaran","català."],a:"Ells parlaran català."}],
+choice:[
+{q:"Jo ___ una poma. (menjar)",opts:["menjaré","menjaràs","menjarà","menjarem"],a:"menjaré"},{q:"Tu ___ una poma. (menjar)",opts:["menjaré","menjaràs","menjarà","menjaran"],a:"menjaràs"},{q:"Ella ___ una poma. (menjar)",opts:["menjaré","menjaràs","menjarà","menjareu"],a:"menjarà"},
+{q:"Nosaltres ___ una poma. (menjar)",opts:["menjarà","menjarem","menjareu","menjaran"],a:"menjarem"},{q:"Vosaltres ___ una poma. (menjar)",opts:["menjarem","menjareu","menjaran","menjaràs"],a:"menjareu"},{q:"Ells ___ una poma. (menjar)",opts:["menjarà","menjarem","menjareu","menjaran"],a:"menjaran"}],
+fill:[
+{q:"Jo ___ aquí. (viure, futur)",a:"viuré"},{q:"Tu ___ aquí. (viure, futur)",a:"viuràs"},{q:"Ella ___ aquí. (viure, futur)",a:"viurà"},{q:"Nosaltres ___ aquí. (viure, futur)",a:"viurem"},{q:"Vosaltres ___ aquí. (viure, futur)",a:"viureu"},{q:"Ells ___ aquí. (viure, futur)",a:"viuran"}],
+write:[
+{q:"Напиши каталонською: «Я зроблю домашнє завдання.»",a:"Jo faré els deures."},{q:"Напиши каталонською: «Ти зробиш домашнє завдання.»",a:"Tu faràs els deures."},{q:"Напиши каталонською: «Вона зробить домашнє завдання.»",a:"Ella farà els deures."},
+{q:"Напиши каталонською: «Ми зробимо домашнє завдання.»",a:"Nosaltres farem els deures."},{q:"Напиши каталонською: «Ви зробите домашнє завдання.»",a:"Vosaltres fareu els deures."},{q:"Напиши каталонською: «Вони зроблять домашнє завдання.»",a:"Ells faran els deures."}]};
+
+const G_TOPICS=[
+{id:"articles",title:"Артиклі",short:"el · la · l’ · els · les",subtitle:"Склади → Обери → Доповни → Напиши сам",rules:["Означені: el, la, l’, els, les.","Неозначені: un, una, uns, unes.","Перед голосною часто вживаємо l’."],examples:[["el llibre","книжка"],["la casa","будинок"],["una poma","яблуко"]],tasks:[
+{id:"a-b",type:"build",stage:1,q:"Склади: Книжка нова.",help:"Постав означений артикль перед llibre.",words:["El","llibre","és","nou."],a:"El llibre és nou."},
+{id:"a-c",type:"choice",stage:2,q:"___ amic és aquí.",help:"Перед голосною потрібна скорочена форма.",opts:["El","La","L’","Els"],a:"L’"},
+{id:"a-f",type:"fill",stage:3,q:"Veig ___ poma.",help:"Одне яблуко, яке називаємо вперше.",a:"una"},
+{id:"a-w",type:"write",stage:4,q:"Напиши каталонською: «Школи великі.»",help:"Означений артикль жіночого роду у множині.",a:"Les escoles són grans."}]},
+{id:"gender",title:"Рід і число",short:"nen → nena · llibre → llibres",subtitle:"Склади → Обери → Доповни → Напиши сам",rules:["Багато слів мають форми чоловічого й жіночого роду.","У множині часто додаємо -s або -es.","Прикметник узгоджується з іменником."],examples:[["un nen alt","високий хлопчик"],["una nena alta","висока дівчинка"],["dues cases blanques","два білі будинки"]],tasks:[
+{id:"g-b",type:"build",stage:1,q:"Склади: Дівчинка висока.",help:"Усі слова мають бути в жіночому роді.",words:["La","nena","és","alta."],a:"La nena és alta."},
+{id:"g-c",type:"choice",stage:2,q:"La casa és ___.",help:"Узгодь blanc із casa.",opts:["blanc","blanca","blancs","blanques"],a:"blanca"},
+{id:"g-f",type:"fill",stage:3,q:"amiga → множина",help:"Зверни увагу на написання -gues.",a:"amigues"},
+{id:"g-w",type:"write",stage:4,q:"Зміни на множину: el gat negre",help:"Змінити потрібно всі три слова.",a:"els gats negres"}]},
+{id:"serestar",title:"Ser · estar · haver-hi",short:"soc · estic · hi ha",subtitle:"Склади → Обери → Доповни → Напиши сам",rules:["SER: представлення та постійні характеристики.","ESTAR: тимчасовий стан.","HAVER-HI: щось існує або є."],examples:[["Soc alumna.","Я учениця."],["Estic cansada.","Я втомлена."],["Hi ha un llibre.","Є книжка."]],tasks:[
+{id:"s-b",type:"build",stage:1,q:"Склади: Я втомлена.",help:"Для тимчасового стану використовуємо estar.",words:["Jo","estic","cansada."],a:"Jo estic cansada."},
+{id:"s-c",type:"choice",stage:2,q:"La casa ___ gran.",help:"Постійна характеристика.",opts:["és","està","hi ha"],a:"és"},
+{id:"s-f",type:"fill",stage:3,q:"A la classe ___ vint alumnes.",help:"Потрібна конструкція «є / існує».",a:"hi ha"},
+{id:"s-w",type:"write",stage:4,q:"Напиши каталонською: «Сьогодні вони втомлені.»",help:"Тимчасовий стан, 3-тя особа множини.",a:"Avui ells estan cansats."}]},
+{id:"present",title:"Теперішній час",short:"6 осіб · 24 вправи",subtitle:"jo · tu · ell/ella · nosaltres · vosaltres · ells/elles",rules:["Усі 6 осіб тренуються окремо.","Складність: Склади → Обери → Доповни → Напиши сам.","Форма дієслова залежить від особи."],examples:[["Jo parlo.","Я говорю."],["Nosaltres parlem.","Ми говоримо."],["Ells parlen.","Вони говорять."]],tasks:tenseTasks("pr",PRESENT_FORMS)},
+{id:"negative",title:"Заперечення",short:"no + verb",subtitle:"Склади → Обери → Доповни → Напиши сам",rules:["Основна модель: no + дієслово.","Із займенниковими дієсловами: no + займенник + дієслово.","Інші частини речення зазвичай не змінюємо."],examples:[["No tinc gana.","Я не голодна."],["No volem anar-hi.","Ми не хочемо туди йти."],["No em llevo tard.","Я не встаю пізно."]],tasks:[
+{id:"n-b",type:"build",stage:1,q:"Склади: Ми не говоримо англійською.",help:"No ставимо перед дієсловом.",words:["Nosaltres","no","parlem","anglès."],a:"Nosaltres no parlem anglès."},
+{id:"n-c",type:"choice",stage:2,q:"Обери правильне речення.",help:"Заперечення стоїть перед дієсловом.",opts:["Ella està no cansada.","Ella no està cansada.","No ella està cansada."],a:"Ella no està cansada."},
+{id:"n-f",type:"fill",stage:3,q:"Vosaltres ___ teniu temps.",help:"Встав тільки заперечення.",a:"no"},
+{id:"n-w",type:"write",stage:4,q:"Зроби заперечення: Ells tenen gana.",help:"Напиши повне речення.",a:"Ells no tenen gana."}]},
+{id:"questions",title:"Питання",short:"qui · què · on · quan · quant",subtitle:"Склади → Обери → Доповни → Напиши сам",rules:["qui — хто; què — що; on — де/куди; quan — коли; com — як.","quant/quanta/quants/quantes — скільки.","quin/quina/quins/quines стоїть перед іменником."],examples:[["Qui és ella?","Хто вона?"],["On vius?","Де ти живеш?"],["Quants anys tens?","Скільки тобі років?"]],tasks:[
+{id:"q-b",type:"build",stage:1,q:"Склади: Де ви живете?",help:"Почни з On.",words:["On","viviu","vosaltres?"],a:"On viviu vosaltres?"},
+{id:"q-c",type:"choice",stage:2,q:"___ anys tens?",help:"Потрібна форма «скільки» перед anys.",opts:["Quan","Quants","Quin","Què"],a:"Quants"},
+{id:"q-f",type:"fill",stage:3,q:"___ viuen ells?",help:"Питаємо про місце.",a:"On"},
+{id:"q-w",type:"write",stage:4,q:"Напиши каталонською: «Що вони роблять?»",help:"Почни з Què.",a:"Què fan ells?"}]},
+{id:"past",title:"Минулий час",short:"6 осіб · 24 вправи",subtitle:"vaig · vas · va · vam · vau · van",rules:["Використовуємо базовий passat perifràstic.","Допоміжна форма змінюється за всіма 6 особами.","Після vaig/vas/va/vam/vau/van ставимо інфінітив."],examples:[["Jo vaig parlar.","Я говорила."],["Nosaltres vam parlar.","Ми говорили."],["Ells van parlar.","Вони говорили."]],tasks:tenseTasks("pa",PAST_FORMS)},
+{id:"future",title:"Майбутній час",short:"6 осіб · 24 вправи",subtitle:"-é · -às · -à · -em · -eu · -an",rules:["У futur simple закінчення залежать від особи.","Тренуємо окремо всі 6 осіб.","Складність: Склади → Обери → Доповни → Напиши сам."],examples:[["Jo parlaré.","Я говоритиму."],["Nosaltres parlarem.","Ми говоритимемо."],["Ells parlaran.","Вони говоритимуть."]],tasks:tenseTasks("fu",FUTURE_FORMS)},
+{id:"prepositions",title:"Прийменники",short:"a · de · amb · al · del",subtitle:"Склади → Обери → Доповни → Напиши сам",rules:["a — напрямок; de — звідки; amb — з ким/чим.","a + el = al; de + el = del.","Перед l’ скорочення не робимо: a l’escola."],examples:[["Vaig al parc.","Я йду до парку."],["Vinc del parc.","Я йду з парку."],["Parlo amb la mare.","Я говорю з мамою."]],tasks:[
+{id:"r-b",type:"build",stage:1,q:"Склади: Ми йдемо до парку.",help:"a + el = al.",words:["Nosaltres","anem","al","parc."],a:"Nosaltres anem al parc."},
+{id:"r-c",type:"choice",stage:2,q:"Vinc ___ parc.",help:"de + el parc.",opts:["de la","del","al","amb"],a:"del"},
+{id:"r-f",type:"fill",stage:3,q:"Parlo ___ la mare.",help:"«з мамою».",a:"amb"},
+{id:"r-w",type:"write",stage:4,q:"Напиши каталонською: «Вони йдуть до школи.»",help:"Перед escola: a l’.",a:"Ells van a l’escola."}]},
+{id:"modals",title:"Vull · Puc · He de",short:"+ infinitiu",subtitle:"Склади → Обери → Доповни → Напиши сам",rules:["vull + інфінітив — хочу.","puc + інфінітив — можу.","he de + інфінітив — маю / потрібно."],examples:[["Vull menjar.","Я хочу їсти."],["Puc entrar?","Можна мені зайти?"],["He de estudiar.","Мені треба вчитися."]],tasks:[
+{id:"m-b",type:"build",stage:1,q:"Склади: Я хочу з’їсти яблуко.",help:"Vull + infinitiu.",words:["Jo","vull","menjar","una","poma."],a:"Jo vull menjar una poma."},
+{id:"m-c",type:"choice",stage:2,q:"Nosaltres ___ estudiar.",help:"«Ми повинні вчитися».",opts:["hem de","he de","puc","vol"],a:"hem de"},
+{id:"m-f",type:"fill",stage:3,q:"Vosaltres podeu ___ la porta.",help:"Після podeu потрібен інфінітив.",a:"obrir"},
+{id:"m-w",type:"write",stage:4,q:"Напиши каталонською: «Вони хочуть піти до парку.»",help:"3-тя особа множини від voler + infinitiu.",a:"Ells volen anar al parc."}]},
+{id:"reflexive",title:"Займенникові дієслова",short:"em · et · es · ens · us",subtitle:"Склади → Обери → Доповни → Напиши сам",rules:["Займенник змінюється за особою: em, et, es, ens, us, es.","Займенник стоїть перед відмінюваним дієсловом.","В інфінітиві бачимо -se."],examples:[["Em llevo a les set.","Я встаю о сьомій."],["Et rentes la cara.","Ти миєш обличчя."],["Ens preparem.","Ми готуємося."]],tasks:[
+{id:"x-b",type:"build",stage:1,q:"Склади: Ми готуємося.",help:"Для nosaltres потрібен займенник ens.",words:["Nosaltres","ens","preparem."],a:"Nosaltres ens preparem."},
+{id:"x-c",type:"choice",stage:2,q:"ella + vestir-se →",help:"3-тя особа однини.",opts:["em vesteixo","et vesteixes","es vesteix","ens vestim"],a:"es vesteix"},
+{id:"x-f",type:"fill",stage:3,q:"vosaltres + preparar-se →",help:"Напиши займенник і форму дієслова.",a:"us prepareu"},
+{id:"x-w",type:"write",stage:4,q:"Напиши каталонською: «Вони встають о сьомій.»",help:"3-тя особа множини: es + verb.",a:"Ells es lleven a les set."}]}
+];
+
 const G_REVIEW={id:"review",title:"Повторення",short:"слабкі та незавершені",subtitle:"Спочатку повертаємо вправи, де були помилки."};
 let gs={mastered:{},stats:{},topic:"articles",indexes:{}};
 try{const x=JSON.parse(localStorage.getItem(G_STORE)||"null");if(x&&typeof x==="object")gs=Object.assign(gs,x)}catch(e){}
-const gParams=new URLSearchParams(location.search);
-const gRequestedTopic=gParams.get("topic");
-if(gRequestedTopic&&(G_TOPICS.some(t=>t.id===gRequestedTopic)||gRequestedTopic==="review")) gs.topic=gRequestedTopic;
+const gParams=new URLSearchParams(location.search),gRequestedTopic=gParams.get("topic");
+if(gRequestedTopic&&(G_TOPICS.some(t=>t.id===gRequestedTopic)||gRequestedTopic==="review"))gs.topic=gRequestedTopic;
 if(!G_TOPICS.some(t=>t.id===gs.topic)&&gs.topic!=="review")gs.topic="articles";
-let gChoice="",gBuild=[],gBuildBank=[],gTaskId="",gWrong=0,gResolved=false;
+let gChoice="",gBuild=[],gBuildBank=[],gTaskId="",gWrong=0,gResolved=false,gHintUsed=false;
 const ge=id=>document.getElementById(id);
 function gSave(){localStorage.setItem(G_STORE,JSON.stringify(gs))}
 function gNorm(s){return String(s||"").trim().toLocaleLowerCase("ca").replace(/[’´]/g,"'").replace(/[.!?;,]/g,"").replace(/\s+/g," ")}
 function gShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
 function gAll(){return G_TOPICS.flatMap(t=>t.tasks.map(z=>Object.assign({topicId:t.id},z)))}
 function gStat(id){if(!gs.stats[id])gs.stats[id]={correct:0,wrong:0};return gs.stats[id]}
-function gWeak(t){const s=gStat(t.id);return s.wrong>0&&s.correct<=s.wrong}
+function gWeak(t){const s=gStat(t.id);return s.wrong>0&&!gs.mastered[t.id]}
 function gProg(t){const d=t.tasks.filter(x=>gs.mastered[x.id]).length;return{done:d,total:t.tasks.length,pct:Math.round(d/t.tasks.length*100)}}
-function gReview(){const all=gAll(),w=all.filter(gWeak),inc=all.filter(t=>!gs.mastered[t.id]&&!w.some(x=>x.id===t.id)),done=all.filter(t=>gs.mastered[t.id]&&!w.some(x=>x.id===t.id));return w.concat(inc,done).slice(0,12)}
+function gReview(){const all=gAll(),w=all.filter(gWeak),inc=all.filter(t=>!gs.mastered[t.id]&&!w.some(x=>x.id===t.id)),done=all.filter(t=>gs.mastered[t.id]&&!w.some(x=>x.id===t.id));return w.concat(inc,done).slice(0,24)}
 function gTopic(){return gs.topic==="review"?G_REVIEW:G_TOPICS.find(t=>t.id===gs.topic)||G_TOPICS[0]}
 function gTasks(){return gs.topic==="review"?gReview():gTopic().tasks}
 function gIndex(){const a=gTasks();return a.length?Number(gs.indexes[gs.topic]||0)%a.length:0}
 function gTask(){return gTasks()[gIndex()]||null}
-function gType(x){return({choice:"Обери",fill:"Заповни",build:"Склади",write:"Напиши"})[x]||"Вправа"}
+function gType(t){return (t.stage?t.stage+" · ":"")+({choice:"Обери",fill:"Доповни",build:"Склади",write:"Напиши сам"})[t.type]}
 function gSummary(){const topics=G_TOPICS.filter(t=>gProg(t).done===t.tasks.length).length,all=gAll(),done=all.filter(t=>gs.mastered[t.id]).length,weak=all.filter(gWeak).length;ge("gTopicsDone").textContent=topics+" / "+G_TOPICS.length;ge("gTasksDone").textContent=done+" / "+all.length;ge("gWeakCount").textContent=weak}
-function gRenderTopics(){const box=ge("gTopicGrid");box.innerHTML="";G_TOPICS.forEach(t=>{const p=gProg(t),b=document.createElement("button");b.className="g-topic"+(gs.topic===t.id?" active":"");b.type="button";b.innerHTML="<span class='g-topic-progress'>"+p.pct+"%</span><strong>"+t.title+"</strong><small>"+t.short+"</small>";b.onclick=()=>{gs.topic=t.id;gSave();gStart()};box.appendChild(b)});const weak=gAll().filter(gWeak).length,b=document.createElement("button");b.className="g-topic"+(gs.topic==="review"?" active":"");b.type="button";b.innerHTML="<span class='g-topic-progress'>"+weak+"</span><strong>Повторення</strong><small>слабкі та незавершені</small>";b.onclick=()=>{gs.topic="review";gs.indexes.review=0;gSave();gStart()};box.appendChild(b)}
+function gRenderTopics(){const box=ge("gTopicGrid");box.innerHTML="";G_TOPICS.forEach(t=>{const p=gProg(t),b=document.createElement("button");b.className="g-topic"+(gs.topic===t.id?" active":"");b.type="button";b.innerHTML="<span class='g-topic-progress'>"+p.pct+"%</span><strong>"+t.title+"</strong><small>"+t.short+"</small>";b.onclick=()=>{gs.topic=t.id;gs.indexes[t.id]=0;gSave();gStart()};box.appendChild(b)});const weak=gAll().filter(gWeak).length,b=document.createElement("button");b.className="g-topic"+(gs.topic==="review"?" active":"");b.type="button";b.innerHTML="<span class='g-topic-progress'>"+weak+"</span><strong>Повторення</strong><small>слабкі та незавершені</small>";b.onclick=()=>{gs.topic="review";gs.indexes.review=0;gSave();gStart()};box.appendChild(b)}
 function gTheory(){const t=gTopic();ge("gTopicTitle").textContent=t.title;ge("gTopicSubtitle").textContent=t.subtitle;if(gs.topic==="review"){ge("gTheory").style.display="none";return}ge("gTheory").style.display="";ge("gRules").innerHTML=t.rules.map(x=>"<li>"+x+"</li>").join("");ge("gExamples").innerHTML=t.examples.map(x=>"<div class='g-example'><b>"+x[0]+"</b><span>"+x[1]+"</span></div>").join("")}
-function gResetRound(t){gChoice="";gBuild=[];gBuildBank=t&&t.type==="build"?gShuffle(t.words.map((w,i)=>({w,i}))):[];gWrong=0;gResolved=false;gTaskId=t?t.id:"";ge("gFeedback").className="grammar-v2-feedback";ge("gFeedback").textContent="";ge("gCheck").disabled=false;ge("gNext").disabled=true}
-function gRenderTask(){const tasks=gTasks(),t=gTask();ge("gLessonCount").textContent=tasks.length?(gIndex()+1)+" / "+tasks.length:"";ge("gProgress").textContent=ge("gLessonCount").textContent;if(!t)return;if(gTaskId!==t.id)gResetRound(t);ge("gType").textContent=gType(t.type);ge("gQuestion").textContent=t.q;ge("gHelp").textContent=t.help||"";const a=ge("gAnswer");a.innerHTML="";
-if(t.type==="choice"){const box=document.createElement("div");box.className="g-options";t.opts.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="g-option"+(gChoice===o?" selected":"");b.textContent=o;b.onclick=()=>{if(!gResolved){
-  gChoice=o;
-  document.querySelectorAll(".g-option").forEach(btn=>btn.classList.toggle("selected",btn.textContent===o));
-}};box.appendChild(b)});a.appendChild(box)}
-else if(t.type==="fill"||t.type==="write"){const row=document.createElement("div"),inp=document.createElement("input");row.className="g-answer-row";inp.id="gInput";inp.autocomplete="off";inp.placeholder="Введи відповідь";inp.onkeydown=e=>{if(e.key==="Enter"&&!ge("gCheck").disabled)gCheck()};row.appendChild(inp);a.appendChild(row);setTimeout(()=>inp.focus(),0)}
-else if(t.type==="build"){const bank=document.createElement("div");bank.className="g-bank";gBuildBank.forEach((it,idx)=>{const b=document.createElement("button");b.type="button";b.className="g-chip";b.textContent=it.w;b.disabled=gBuild.some(x=>x.idx===idx);b.onclick=()=>{if(!gResolved){gBuild.push({idx,w:it.w});gRenderTask()}};bank.appendChild(b)});const target=document.createElement("div");target.className="g-target";(gBuild.length?gBuild:[{w:"Натискай слова у правильному порядку",placeholder:true}]).forEach(it=>{const s=document.createElement("span");s.textContent=it.w;if(it.placeholder)s.style.color="var(--muted)";target.appendChild(s)});a.append(bank,target);const reset=document.createElement("button");reset.type="button";reset.className="g-secondary";reset.style.marginTop="9px";reset.textContent="Очистити";reset.onclick=()=>{if(!gResolved){gBuild=[];gRenderTask()}};a.appendChild(reset)}}
+function gResetRound(t){gChoice="";gBuild=[];gBuildBank=t&&t.type==="build"?gShuffle(t.words.map((w,i)=>({w,i}))):[];gWrong=0;gResolved=false;gHintUsed=false;gTaskId=t?t.id:"";ge("gFeedback").className="grammar-v2-feedback";ge("gFeedback").textContent="";ge("gCheck").disabled=false;ge("gNext").disabled=true;ge("gHelp").hidden=true;ge("gHint").disabled=false;ge("gHint").textContent="Підказка"}
+function gRenderTask(){const tasks=gTasks(),t=gTask();ge("gLessonCount").textContent=tasks.length?(gIndex()+1)+" / "+tasks.length:"";ge("gProgress").textContent=ge("gLessonCount").textContent;if(!t)return;if(gTaskId!==t.id)gResetRound(t);ge("gType").textContent=gType(t);ge("gQuestion").textContent=t.q;ge("gHelp").textContent=t.help||"";const a=ge("gAnswer");a.innerHTML="";
+if(t.type==="choice"){const box=document.createElement("div");box.className="g-options";t.opts.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="g-option"+(gChoice===o?" selected":"");b.textContent=o;b.onclick=()=>{if(!gResolved){gChoice=o;document.querySelectorAll(".g-option").forEach(btn=>btn.classList.toggle("selected",btn.textContent===o))}};box.appendChild(b)});a.appendChild(box)}
+else if(t.type==="fill"||t.type==="write"){const row=document.createElement("div"),inp=document.createElement("input");row.className="g-answer-row";inp.id="gInput";inp.autocomplete="off";inp.placeholder=t.type==="write"?"Напиши повне речення":"Введи відповідь";inp.onkeydown=e=>{if(e.key==="Enter"&&!ge("gCheck").disabled)gCheck()};row.appendChild(inp);a.appendChild(row);setTimeout(()=>inp.focus(),0)}
+else if(t.type==="build"){const bank=document.createElement("div");bank.className="g-bank";gBuildBank.forEach((it,idx)=>{const b=document.createElement("button");b.type="button";b.className="g-chip";b.textContent=it.w;b.disabled=gBuild.some(x=>x.idx===idx);b.onclick=()=>{if(!gResolved){gBuild.push({idx,w:it.w});gRenderTask()}};bank.appendChild(b)});const target=document.createElement("div");target.className="g-target";if(!gBuild.length){const s=document.createElement("span");s.textContent="Натискай слова у правильному порядку";s.style.color="var(--muted)";target.appendChild(s)}else gBuild.forEach((it,pos)=>{const b=document.createElement("button");b.type="button";b.className="g-chip";b.textContent=it.w;b.title="Натисни, щоб прибрати";b.onclick=()=>{if(!gResolved){gBuild.splice(pos,1);gRenderTask()}};target.appendChild(b)});a.append(bank,target)}}
 function gUser(t){if(t.type==="choice")return gChoice;if(t.type==="build")return gBuild.map(x=>x.w).join(" ");const i=ge("gInput");return i?i.value:""}
 function gFeed(kind,text){const f=ge("gFeedback");f.className="grammar-v2-feedback show "+kind;f.textContent=text}
-function gCheck(){const t=gTask();if(!t||gResolved)return;const u=gUser(t);if(!String(u).trim()){gFeed("info","Спочатку введи або обери відповідь.");return}const s=gStat(t.id);if(gNorm(u)===gNorm(t.a)){s.correct++;gs.mastered[t.id]=true;gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;gFeed("ok","Правильно: "+t.a)}else{s.wrong++;gWrong++;if(gWrong>=2){gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;gFeed("bad","Правильна відповідь: "+t.a)}else gFeed("bad","Не зовсім. Спробуй ще раз.")}gSave();gSummary();gRenderTopics()}
+function gShowHint(){const t=gTask();if(!t||gResolved)return;gHintUsed=true;ge("gHelp").hidden=false;ge("gHint").disabled=true;ge("gHint").textContent="Підказку відкрито";gFeed("info","Підказку використано — ця спроба не зарахується до прогресу.")}
+function gCheck(){const t=gTask();if(!t||gResolved)return;const u=gUser(t);if(!String(u).trim()){gFeed("info","Спочатку введи або обери відповідь.");return}const s=gStat(t.id);if(gNorm(u)===gNorm(t.a)){const eligible=gWrong===0&&!gHintUsed;if(eligible){s.correct++;gs.mastered[t.id]=true;gFeed("ok","Правильно: "+t.a)}else{gFeed("info","Правильно: "+t.a+" Але результат не зараховано, бо була помилка або використана підказка.")}gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;ge("gHint").disabled=true}else{s.wrong++;gWrong++;delete gs.mastered[t.id];if(gWrong>=2){gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;ge("gHint").disabled=true;gFeed("bad","Правильна відповідь: "+t.a+" Результат не зараховано.")}else gFeed("bad","Не зовсім. Спробуй ще раз. Навіть після виправлення ця вправа вже не зарахується.")}gSave();gSummary();gRenderTopics()}
 function gNext(){const a=gTasks();if(!a.length)return;gs.indexes[gs.topic]=(gIndex()+1)%a.length;gSave();gTaskId="";gRender()}
 function gRender(){gRenderTopics();gTheory();if(gs.topic==="review"){const w=gAll().filter(gWeak).length;ge("gTopicSubtitle").textContent=w?"Слабких вправ: "+w+". Далі — незавершені.":"Слабких вправ немає. Повторюємо незавершені та засвоєні."}gRenderTask();gSummary()}
 function gStart(){gTaskId="";gRender()}
-ge("gCheck").onclick=gCheck;ge("gNext").onclick=gNext;ge("gReset").onclick=()=>{if(confirm("Скинути весь прогрес граматики на цьому пристрої?")){gs={mastered:{},stats:{},topic:"articles",indexes:{}};gSave();gTaskId="";gRender()}};gRender();
+ge("gHint").onclick=gShowHint;ge("gCheck").onclick=gCheck;ge("gNext").onclick=gNext;ge("gReset").onclick=()=>{if(confirm("Скинути весь прогрес граматики на цьому пристрої?")){gs={mastered:{},stats:{},topic:"articles",indexes:{}};gSave();gTaskId="";gRender()}};gRender();
 </script>
 </body>
 </html>
