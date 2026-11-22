@@ -13,36 +13,14 @@
   
 
 <style id="grammar-v2-style">
-.study-word-header .grammar-tab{
-  min-height:46px;
-  padding:9px 13px;
-  border-radius:10px;
-  border:1px solid #ffffff30;
-  background:#fff;
-  color:#38366d;
-  text-decoration:none;
-  font:inherit;
-  font-weight:750;
-  white-space:nowrap;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-}
-@media(max-width:1100px){
-  .study-word-header .grammar-tab{
-    min-height:40px;
-    padding:7px 9px;
-    font-size:.88rem;
-  }
-}
 :root{--gv:#6757e8;--gvs:#f0edff;--ggs:#eaf8f2;--grs:#fff0f0;--gas:#fff7e7}
 .grammar-v2-page{display:block!important;max-width:1180px;margin:0 auto;padding:24px 18px 48px}
-.grammar-v2-title{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:nowrap;margin-bottom:16px}
-.grammar-v2-title h1{margin:0;font-size:clamp(2.4rem,5vw,3.5rem);line-height:1;letter-spacing:-.035em;white-space:nowrap}
-.grammar-v2-summary{display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:10px;align-items:stretch;justify-content:end;flex:1;max-width:620px}
-.grammar-v2-summary span{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--muted);font-size:.82rem;min-height:54px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
-.grammar-v2-summary b{color:var(--ink)}
-.grammar-v2-summary button{min-height:54px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.grammar-v2-title{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:16px}
+.grammar-v2-title h1{margin:0;font-size:clamp(2rem,5vw,3.2rem)}
+.grammar-v2-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;flex:1;max-width:760px}
+.g-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.g-stat b{display:block;font-size:1.1rem}
+.g-stat span{color:var(--muted);font-size:.72rem}
 .grammar-v2-topics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
 .g-topic{position:relative!important;min-height:94px;padding:13px 13px 12px;border:1px solid var(--line);border-radius:14px!important;background:#fff!important;text-align:left!important;color:var(--ink)!important;box-shadow:var(--shadow)!important}
 .g-topic:hover{border-color:#b5acf7;background:#fbfaff}
@@ -63,10 +41,10 @@
 .g-example{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px}
 .g-example b{display:block;margin-bottom:3px}
 .g-example span{display:block;color:var(--muted);font-size:.84rem}
-.g-word-filter{display:flex!important;flex-direction:row!important;align-items:flex-end!important;gap:12px!important;margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}.g-word-filter>label{flex:1 1 0!important;min-width:0!important}.g-word-filter>label+label{flex:2 1 0!important}.g-word-filter-top{box-shadow:var(--shadow)}
-.g-word-filter label{display:grid;grid-template-rows:auto 52px;gap:6px;font-size:.82rem;color:var(--muted);font-weight:700;min-width:0}
-.g-word-filter select{width:100%;height:52px;min-width:0;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:8px 10px;margin:0}
-.g-word-scope{align-self:center;color:var(--muted);font-size:.82rem;text-align:right}
+.g-word-filter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 12px;margin-bottom:14px}
+.g-word-filter label{display:grid;grid-template-rows:auto 52px;gap:6px;min-width:0}
+.g-word-filter select{width:100%;height:52px;min-width:0;margin:0}
+.g-word-scope{grid-column:1/-1;color:var(--muted);font-size:.82rem}
 .g-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 20px}
 .g-level{position:relative;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;text-align:left;min-height:78px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
 .g-level>span{grid-row:1/3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eef1f6;font-weight:900}
@@ -107,10 +85,10 @@
 .grammar-v2-feedback.bad{background:var(--grs);color:#993939;border-color:#efc9c9}
 .grammar-v2-feedback.info{background:var(--gas);color:#825811;border-color:#ead7ae}
 @media(max-width:980px){.grammar-v2-topics{grid-template-columns:repeat(3,minmax(0,1fr))}.grammar-v2-examples{grid-template-columns:1fr}.g-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.g-word-filter{display:flex!important;flex-direction:column!important;align-items:stretch!important}.g-word-filter>label,.g-word-filter>label+label{flex:1 1 auto!important}.g-word-scope{text-align:left}.grammar-v2-page{padding:18px 12px 38px}.grammar-v2-title{align-items:flex-start;flex-direction:column}.grammar-v2-summary{justify-content:flex-start}.grammar-v2-topics{grid-template-columns:repeat(2,minmax(0,1fr))}.grammar-v2-lesson{padding:17px}.g-options{grid-template-columns:1fr}}
+@media(max-width:620px){.g-word-filter{grid-template-columns:1fr}.grammar-v2-page{padding:18px 12px 38px}.grammar-v2-topics{grid-template-columns:repeat(2,minmax(0,1fr))}.grammar-v2-lesson{padding:17px}.g-options{grid-template-columns:1fr}}
 @media(max-width:980px){
   .grammar-v2-title{align-items:flex-start;flex-wrap:wrap}
-  .grammar-v2-summary{width:100%;max-width:none;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grammar-v2-summary{flex:0 0 100%;max-width:none}
 }
 </style>
 <script src="assets/profile.js"></script>
@@ -121,9 +99,11 @@
   <div class="study-word-header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">CA</span><span>Catalan</span></a>
     <a class="study-word-back" href="study.html">← Back</a>
-    <nav class="study-word-tabs" aria-label="Grammar">
+    <nav class="study-word-tabs" aria-label="Граматика">
       <a class="active" href="grammar.html" aria-current="page">Граматика</a>
+      <a href="grammar.html?topic=review">Вправи для повторення</a>
       <a href="grammar-progress.html">Прогрес</a>
+      <button type="button" id="gReset" title="Скинути прогрес" aria-label="Скинути прогрес">↺</button>
     </nav>
     <div class="header-right-tools"><div class="profile-switch" style="margin-left:auto;display:flex;align-items:center;gap:8px">
       <span style="font-size:.78rem;color:var(--muted)">Профіль</span>
@@ -141,15 +121,14 @@
   <div class="grammar-v2-title">
     <h1>Граматика</h1>
     <div class="grammar-v2-summary">
-      <span><b id="gTopicsDone">0 / 11</b> тем</span>
-      <span><b id="gTasksDone">0 / 0</b> вправ</span>
-      <span><b id="gWeakCount">0</b> до повторення</span>
-      <button id="gReset" title="Скинути прогрес">↺</button>
+      <div class="g-stat"><b id="gTopicsDone">0 / 11</b><span>тем</span></div>
+      <div class="g-stat"><b id="gTasksDone">0 / 0</b><span>вправ</span></div>
+      <div class="g-stat"><b id="gWeakCount">0</b><span>до повторення</span></div>
     </div>
   </div>
 
-  <section class="g-word-filter g-word-filter-top" style="display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto!important;gap:12px!important;align-items:end!important">
-    <label style="min-width:0!important;margin:0!important">Група слів
+  <section class="card g-word-filter">
+    <label>Рівень
       <select id="gWordLevel">
         <option value="level1">Level 1</option>
         <option value="level2">Level 2</option>
@@ -158,7 +137,7 @@
         <option value="all">Усі рівні</option>
       </select>
     </label>
-    <label style="min-width:0!important;margin:0!important">Тема слів
+    <label>Тема слів
       <select id="gWordTopic"></select>
     </label>
     <div class="g-word-scope" id="gWordScope"></div>
