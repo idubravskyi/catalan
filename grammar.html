@@ -59,6 +59,16 @@
 .g-example{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px}
 .g-example b{display:block;margin-bottom:3px}
 .g-example span{display:block;color:var(--muted);font-size:.84rem}
+.g-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.g-level{position:relative;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;text-align:left;min-height:78px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.g-level>span{grid-row:1/3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eef1f6;font-weight:900}
+.g-level strong{font-size:.92rem;line-height:1.15}
+.g-level small{color:var(--muted);font-size:.72rem;line-height:1.15;padding-right:34px}
+.g-level .g-level-progress{position:absolute;right:9px;top:9px;font-size:.68rem;color:var(--muted);font-weight:800}
+.g-level.active{border-color:var(--gv);background:var(--gvs);box-shadow:0 0 0 2px rgba(103,87,232,.08)}
+.g-level.active>span{background:var(--gv);color:#fff}
+.g-level.done{border-color:#bfe4d5;background:#f7fcfa}
+.g-level.done>span{background:#dff4eb;color:#0d6d4e}
 .grammar-v2-exercise{border-top:1px solid var(--line);padding-top:20px}
 .grammar-v2-exercise-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
 #gType{display:inline-flex;padding:5px 9px;border-radius:999px;background:#eaf2ff;color:#2e63ad;font-size:.76rem;font-weight:800}
@@ -88,7 +98,7 @@
 .grammar-v2-feedback.ok{background:var(--ggs);color:#0d6d4e;border-color:#bfe4d5}
 .grammar-v2-feedback.bad{background:var(--grs);color:#993939;border-color:#efc9c9}
 .grammar-v2-feedback.info{background:var(--gas);color:#825811;border-color:#ead7ae}
-@media(max-width:980px){.grammar-v2-topics{grid-template-columns:repeat(3,minmax(0,1fr))}.grammar-v2-examples{grid-template-columns:1fr}}
+@media(max-width:980px){.grammar-v2-topics{grid-template-columns:repeat(3,minmax(0,1fr))}.grammar-v2-examples{grid-template-columns:1fr}.g-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.grammar-v2-page{padding:18px 12px 38px}.grammar-v2-title{align-items:flex-start;flex-direction:column}.grammar-v2-summary{justify-content:flex-start}.grammar-v2-topics{grid-template-columns:repeat(2,minmax(0,1fr))}.grammar-v2-lesson{padding:17px}.g-options{grid-template-columns:1fr}}
 </style>
 </head>
@@ -110,7 +120,7 @@
   <div class="grammar-v2-title">
     <h1>Граматика</h1>
     <div class="grammar-v2-summary">
-      <span><b id="gTopicsDone">0 / 9</b> тем</span>
+      <span><b id="gTopicsDone">0 / 11</b> тем</span>
       <span><b id="gTasksDone">0 / 0</b> вправ</span>
       <span><b id="gWeakCount">0</b> до повторення</span>
       <button id="gReset" title="Скинути прогрес">↺</button>
@@ -134,6 +144,13 @@
       <div class="grammar-v2-examples" id="gExamples"></div>
     </div>
 
+    <div class="g-levels" id="gLevels">
+      <button type="button" class="g-level" data-stage="1"><span>1</span><strong>Склади</strong><small>з готових елементів</small><b class="g-level-progress"></b></button>
+      <button type="button" class="g-level" data-stage="2"><span>2</span><strong>Обери</strong><small>правильну форму</small><b class="g-level-progress"></b></button>
+      <button type="button" class="g-level" data-stage="3"><span>3</span><strong>Доповни</strong><small>впиши форму / закінчення</small><b class="g-level-progress"></b></button>
+      <button type="button" class="g-level" data-stage="4"><span>4</span><strong>Напиши сам</strong><small>без готових варіантів</small><b class="g-level-progress"></b></button>
+    </div>
+
     <div class="grammar-v2-exercise">
       <div class="grammar-v2-exercise-head">
         <span id="gType"></span>
@@ -144,7 +161,8 @@
       <div id="gAnswer"></div>
       <div class="grammar-v2-feedback" id="gFeedback"></div>
       <div class="grammar-v2-actions">
-        <button class="g-secondary" id="gHint">Підказка</button>\n        <button class="g-primary" id="gCheck">Перевірити</button>
+        <button class="g-secondary" id="gHint">Підказка</button>
+        <button class="g-primary" id="gCheck">Перевірити</button>
         <button class="g-secondary" id="gNext" disabled>Наступна →</button>
       </div>
     </div>
@@ -275,6 +293,27 @@ function gTask(){return gTasks()[gIndex()]||null}
 function gType(t){return (t.stage?t.stage+" · ":"")+({choice:"Обери",fill:"Доповни",build:"Склади",write:"Напиши сам"})[t.type]}
 function gSummary(){const topics=G_TOPICS.filter(t=>gProg(t).done===t.tasks.length).length,all=gAll(),done=all.filter(t=>gs.mastered[t.id]).length,weak=all.filter(gWeak).length;ge("gTopicsDone").textContent=topics+" / "+G_TOPICS.length;ge("gTasksDone").textContent=done+" / "+all.length;ge("gWeakCount").textContent=weak}
 function gRenderTopics(){const box=ge("gTopicGrid");box.innerHTML="";G_TOPICS.forEach(t=>{const p=gProg(t),b=document.createElement("button");b.className="g-topic"+(gs.topic===t.id?" active":"");b.type="button";b.innerHTML="<span class='g-topic-progress'>"+p.pct+"%</span><strong>"+t.title+"</strong><small>"+t.short+"</small>";b.onclick=()=>{gs.topic=t.id;gs.indexes[t.id]=0;gSave();gStart()};box.appendChild(b)});const weak=gAll().filter(gWeak).length,b=document.createElement("button");b.className="g-topic"+(gs.topic==="review"?" active":"");b.type="button";b.innerHTML="<span class='g-topic-progress'>"+weak+"</span><strong>Повторення</strong><small>слабкі та незавершені</small>";b.onclick=()=>{gs.topic="review";gs.indexes.review=0;gSave();gStart()};box.appendChild(b)}
+function gRenderLevels(){
+ const box=ge("gLevels");
+ if(!box)return;
+ if(gs.topic==="review"){box.style.display="none";return}
+ box.style.display="grid";
+ const t=gTopic(),cur=gTask();
+ box.querySelectorAll(".g-level").forEach(btn=>{
+   const stage=Number(btn.dataset.stage);
+   const tasks=t.tasks.filter(x=>x.stage===stage);
+   const done=tasks.filter(x=>gs.mastered[x.id]).length;
+   btn.classList.toggle("active",!!cur&&cur.stage===stage);
+   btn.classList.toggle("done",tasks.length>0&&done===tasks.length);
+   const p=btn.querySelector(".g-level-progress");
+   p.textContent=done+" / "+tasks.length;
+   btn.disabled=!tasks.length;
+   btn.onclick=()=>{
+     const first=t.tasks.findIndex(x=>x.stage===stage);
+     if(first>=0){gs.indexes[gs.topic]=first;gSave();gTaskId="";gRender()}
+   };
+ });
+}
 function gTheory(){const t=gTopic();ge("gTopicTitle").textContent=t.title;ge("gTopicSubtitle").textContent=t.subtitle;if(gs.topic==="review"){ge("gTheory").style.display="none";return}ge("gTheory").style.display="";ge("gRules").innerHTML=t.rules.map(x=>"<li>"+x+"</li>").join("");ge("gExamples").innerHTML=t.examples.map(x=>"<div class='g-example'><b>"+x[0]+"</b><span>"+x[1]+"</span></div>").join("")}
 function gResetRound(t){gChoice="";gBuild=[];gBuildBank=t&&t.type==="build"?gShuffle(t.words.map((w,i)=>({w,i}))):[];gWrong=0;gResolved=false;gHintUsed=false;gTaskId=t?t.id:"";ge("gFeedback").className="grammar-v2-feedback";ge("gFeedback").textContent="";ge("gCheck").disabled=false;ge("gNext").disabled=true;ge("gHelp").hidden=true;ge("gHint").disabled=false;ge("gHint").textContent="Підказка"}
 function gRenderTask(){const tasks=gTasks(),t=gTask();ge("gLessonCount").textContent=tasks.length?(gIndex()+1)+" / "+tasks.length:"";ge("gProgress").textContent=ge("gLessonCount").textContent;if(!t)return;if(gTaskId!==t.id)gResetRound(t);ge("gType").textContent=gType(t);ge("gQuestion").textContent=t.q;ge("gHelp").textContent=t.help||"";const a=ge("gAnswer");a.innerHTML="";
@@ -286,7 +325,7 @@ function gFeed(kind,text){const f=ge("gFeedback");f.className="grammar-v2-feedba
 function gShowHint(){const t=gTask();if(!t||gResolved)return;gHintUsed=true;ge("gHelp").hidden=false;ge("gHint").disabled=true;ge("gHint").textContent="Підказку відкрито";gFeed("info","Підказку використано — ця спроба не зарахується до прогресу.")}
 function gCheck(){const t=gTask();if(!t||gResolved)return;const u=gUser(t);if(!String(u).trim()){gFeed("info","Спочатку введи або обери відповідь.");return}const s=gStat(t.id);if(gNorm(u)===gNorm(t.a)){const eligible=gWrong===0&&!gHintUsed;if(eligible){s.correct++;gs.mastered[t.id]=true;gFeed("ok","Правильно: "+t.a)}else{gFeed("info","Правильно: "+t.a+" Але результат не зараховано, бо була помилка або використана підказка.")}gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;ge("gHint").disabled=true}else{s.wrong++;gWrong++;delete gs.mastered[t.id];if(gWrong>=2){gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;ge("gHint").disabled=true;gFeed("bad","Правильна відповідь: "+t.a+" Результат не зараховано.")}else gFeed("bad","Не зовсім. Спробуй ще раз. Навіть після виправлення ця вправа вже не зарахується.")}gSave();gSummary();gRenderTopics()}
 function gNext(){const a=gTasks();if(!a.length)return;gs.indexes[gs.topic]=(gIndex()+1)%a.length;gSave();gTaskId="";gRender()}
-function gRender(){gRenderTopics();gTheory();if(gs.topic==="review"){const w=gAll().filter(gWeak).length;ge("gTopicSubtitle").textContent=w?"Слабких вправ: "+w+". Далі — незавершені.":"Слабких вправ немає. Повторюємо незавершені та засвоєні."}gRenderTask();gSummary()}
+function gRender(){gRenderTopics();gTheory();gRenderLevels();if(gs.topic==="review"){const w=gAll().filter(gWeak).length;ge("gTopicSubtitle").textContent=w?"Слабких вправ: "+w+". Далі — незавершені.":"Слабких вправ немає. Повторюємо незавершені та засвоєні."}gRenderTask();gSummary()}
 function gStart(){gTaskId="";gRender()}
 ge("gHint").onclick=gShowHint;ge("gCheck").onclick=gCheck;ge("gNext").onclick=gNext;ge("gReset").onclick=()=>{if(confirm("Скинути весь прогрес граматики на цьому пристрої?")){gs={mastered:{},stats:{},topic:"articles",indexes:{}};gSave();gTaskId="";gRender()}};gRender();
 </script>
