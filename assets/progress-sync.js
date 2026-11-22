@@ -11,61 +11,22 @@
   let timers={};
 
   const endpoint="/api/progress";
-  const unlockValue="enable-sync";
-  const unlockOptions=new Map();
+  const setupPrefix="#sync=";
 
-  async function unlock(){
-    const code=window.prompt("Введіть код синхронізації");
-    if(!code?.trim()) return;
-    for(const select of unlockOptions.keys()) select.disabled=true;
+  async function enableSync(){
+    if(!location.hash.startsWith(setupPrefix)) return true;
+    const code=location.hash.slice(setupPrefix.length);
+    history.replaceState(history.state,"",location.pathname+location.search);
     try{
       const response=await fetch(endpoint,{
         method:"POST",
         headers:{"content-type":"application/json"},
-        body:JSON.stringify({code:code.trim()})
+        body:JSON.stringify({code})
       });
-      if(response.status===401){
-        window.alert("Неправильний код синхронізації.");
-        return;
-      }
-      if(!response.ok) throw new Error("Sync unavailable");
-      for(const [select,option] of unlockOptions){
-        option.remove();
-        select.disabled=false;
-      }
-      unlockOptions.clear();
-      await initialSync();
-    }catch{
-      window.alert("Не вдалося увімкнути синхронізацію. Спробуйте ще раз.");
-    }finally{
-      for(const select of unlockOptions.keys()) select.disabled=false;
-    }
-  }
-
-  function showUnlock(){
-    for(const select of document.querySelectorAll("[data-profile-select]")){
-      if(unlockOptions.has(select)) continue;
-      const option=document.createElement("option");
-      option.value=unlockValue;
-      option.textContent="Увімкнути синхронізацію";
-      select.append(option);
-      unlockOptions.set(select,option);
-      select.addEventListener("change",onProfileChange,true);
-    }
-  }
-
-  function onProfileChange(event){
-    const select=event.currentTarget;
-    if(select.value!==unlockValue) return;
-    event.stopImmediatePropagation();
-    select.value=PROFILE;
-    unlock();
-  }
-
-  async function progressFetch(url,options){
-    const response=await fetch(url,options);
-    if(response.status===401) showUnlock();
-    return response;
+      if(response.ok) return true;
+    }catch{}
+    window.alert("Не вдалося увімкнути синхронізацію. Відкрийте приватне посилання ще раз.");
+    return false;
   }
 
   function apiUrl(key){
@@ -73,7 +34,7 @@
   }
   async function push(key,value){
     try{
-      await progressFetch(endpoint,{
+      await fetch(endpoint,{
         method:"PUT",
         headers:{"content-type":"application/json"},
         body:JSON.stringify({profile:PROFILE,store_key:key,value:String(value)})
@@ -81,7 +42,7 @@
     }catch(e){}
   }
   async function removeRemote(key){
-    try{await progressFetch(apiUrl(key),{method:"DELETE"})}catch(e){}
+    try{await fetch(apiUrl(key),{method:"DELETE"})}catch(e){}
   }
   function schedulePush(key,value){
     clearTimeout(timers[key]);
@@ -105,7 +66,7 @@
     for(const key of KEYS){
       try{
         const local=localStorage.getItem(key);
-        const res=await progressFetch(apiUrl(key),{headers:{"accept":"application/json"}});
+        const res=await fetch(apiUrl(key),{headers:{"accept":"application/json"}});
         if(res.status===401) return;
         if(!res.ok || localStorage.getItem(key)!==local) continue;
         const remote=await res.json();
@@ -130,6 +91,9 @@
   }
 
   window.CATALAN_PROGRESS_SYNC={profile:PROFILE,keys:KEYS,sync:initialSync};
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",initialSync,{once:true});
-  else initialSync();
+  async function start(){
+    if(await enableSync()) await initialSync();
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start,{once:true});
+  else start();
 })();
