@@ -143,6 +143,7 @@
 </style>
 <script src="assets/profile.js"></script>
 <script src="assets/progress-sync.js"></script>
+<script src="assets/activity-calendar.js"></script>
 </head>
 <body>
 <header class="study-word-header">
@@ -269,6 +270,7 @@ let learnSession=null,matchState=null,dictPage=0,dictSearch="";
 const PHRASE_BLOCKS=window.CATALAN_BLOCKS||[];
 const PHRASE_RECORD_KEY="catVocabularyPracticeV1:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 let phraseRecords=JSON.parse(localStorage.getItem(PHRASE_RECORD_KEY)||"[]");
+window.CATALAN_ACTIVITY.seedVocabulary(data,phraseRecords);
 let phrase=null,phraseExpected="",phraseSelected="",phraseBuilt=[],phraseChecked=false;
 let phraseCorrect=0,phraseTotal=0;
 let phraseSeen=new Set();
@@ -380,6 +382,7 @@ function refreshStats(){
 }
 function bump(id,skill,ok){
  const s=data.words[id];s.seen++;s.last=Date.now();
+ window.CATALAN_ACTIVITY.record(data,s.last);
  if(ok){s[skill]=Math.min(5,(s[skill]||0)+1);s.streak++;const a=average(id);const days=a>=4?7:a>=3?3:a>=2?1:0;s.next=Date.now()+days*86400000;}
  else{s.errors++;s.streak=0;s[skill]=Math.max(0,(s[skill]||0)-1);s.next=Date.now();}
  save();
@@ -455,8 +458,8 @@ function renderCards(){
  '<div class="center-actions"><button class="btn ghost" id="stillLearning">Ще вчу</button><button class="btn green" id="knowCard">✓ Знаю</button></div>';
  const flash=document.getElementById("flashV2"),flip=()=>flash.classList.toggle("flipped");
  flash.onclick=flip;document.getElementById("flipCard").onclick=flip;
- document.getElementById("prevCard").onclick=()=>{markModeCoverage("cards",w.id);data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);save();cardIndex=(cardIndex-1+list.length)%list.length;renderCards()};
- document.getElementById("nextCard").onclick=()=>{markModeCoverage("cards",w.id);data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);save();cardIndex=(cardIndex+1)%list.length;renderCards()};
+ document.getElementById("prevCard").onclick=()=>{markModeCoverage("cards",w.id);data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);window.CATALAN_ACTIVITY.record(data);save();cardIndex=(cardIndex-1+list.length)%list.length;renderCards()};
+ document.getElementById("nextCard").onclick=()=>{markModeCoverage("cards",w.id);data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);window.CATALAN_ACTIVITY.record(data);save();cardIndex=(cardIndex+1)%list.length;renderCards()};
  document.getElementById("randomCard").onclick=()=>{cardIndex=Math.floor(Math.random()*list.length);renderCards()};
  document.getElementById("speakCard").onclick=()=>speak(w.display);
  document.getElementById("knowCard").onclick=()=>{markModeCoverage("cards",w.id);bump(w.id,"meaning",true);cardIndex=(cardIndex+1)%list.length;renderCards()};
@@ -695,8 +698,11 @@ function checkPhrase(){
  const type=phraseModeType();
  const user=phraseAnswer(),ok=loose(user)===loose(phraseExpected);
  phraseTotal++;if(ok)phraseCorrect++;
+ const timestamp=Date.now();
+ window.CATALAN_ACTIVITY.record(data,timestamp);
+ localStorage.setItem(STORE,JSON.stringify(data));
  phraseRecords.push({
-   timestamp:Date.now(),
+   timestamp,
    level:phrase.level,
    scopeLevel:selectedLevel,
    scopeTopic:selectedTopic,

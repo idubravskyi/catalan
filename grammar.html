@@ -105,6 +105,7 @@
 </style>
 <script src="assets/profile.js"></script>
 <script src="assets/progress-sync.js"></script>
+<script src="assets/activity-calendar.js"></script>
 </head>
 <body>
 <header class="study-word-header">
@@ -464,7 +465,7 @@ else if(t.type==="build"){const bank=document.createElement("div");bank.classNam
 function gUser(t){if(t.type==="choice")return gChoice;if(t.type==="build")return gBuild.map(x=>x.w).join(" ");const i=ge("gInput");return i?i.value:""}
 function gFeed(kind,text){const f=ge("gFeedback");f.className="grammar-v2-feedback show "+kind;f.textContent=text}
 function gShowHint(){const t=gTask();if(!t||gResolved)return;gHintUsed=true;ge("gHelp").hidden=false;ge("gHint").disabled=true;ge("gHint").textContent="Підказку відкрито";gFeed("info","Підказку використано — ця спроба не зарахується до прогресу.")}
-function gCheck(){const t=gTask();if(!t||gResolved)return;const u=gUser(t);if(!String(u).trim()){gFeed("info","Спочатку введи або обери відповідь.");return}const s=gStat(t.id);if(gNorm(u)===gNorm(t.a)){const eligible=gWrong===0&&!gHintUsed;if(eligible){s.correct++;gs.mastered[t.id]=true;gFeed("ok","Правильно: "+t.a)}else{gFeed("info","Правильно: "+t.a+" Але результат не зараховано, бо була помилка або використана підказка.")}gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;ge("gHint").disabled=true}else{s.wrong++;gWrong++;delete gs.mastered[t.id];if(gWrong>=2){gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;ge("gHint").disabled=true;gFeed("bad","Правильна відповідь: "+t.a+" Результат не зараховано.")}else gFeed("bad","Не зовсім. Спробуй ще раз. Навіть після виправлення ця вправа вже не зарахується.")}gSave();gSummary();gRenderTopics();gRenderLevels();gInitWordFilter()}
+function gCheck(){const t=gTask();if(!t||gResolved)return;const u=gUser(t);if(!String(u).trim()){gFeed("info","Спочатку введи або обери відповідь.");return}window.CATALAN_ACTIVITY.record(gs);const s=gStat(t.id);if(gNorm(u)===gNorm(t.a)){const eligible=gWrong===0&&!gHintUsed;if(eligible){s.correct++;gs.mastered[t.id]=true;gFeed("ok","Правильно: "+t.a)}else{gFeed("info","Правильно: "+t.a+" Але результат не зараховано, бо була помилка або використана підказка.")}gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;ge("gHint").disabled=true}else{s.wrong++;gWrong++;delete gs.mastered[t.id];if(gWrong>=2){gResolved=true;ge("gCheck").disabled=true;ge("gNext").disabled=false;ge("gHint").disabled=true;gFeed("bad","Правильна відповідь: "+t.a+" Результат не зараховано.")}else gFeed("bad","Не зовсім. Спробуй ще раз. Навіть після виправлення ця вправа вже не зарахується.")}gSave();gSummary();gRenderTopics();gRenderLevels();gInitWordFilter()}
 function gNext(){
  const tasks=gTasks();
  const completedReview=gs.topic==="review"&&!tasks.some(task=>task.id===gTaskId);
@@ -475,7 +476,7 @@ function gNext(){
 }
 function gRender(){gRenderTopics();gTheory();gRenderLevels();if(gs.topic==="review"){const w=gAll().filter(gWeak).length;ge("gTopicSubtitle").textContent=w?"Вправ для повторення: "+w:"Немає вправ для повторення."}gRenderTask();gSummary()}
 function gStart(){gTaskId="";gRender()}
-gInitWordFilter();ge("gHint").onclick=gShowHint;ge("gCheck").onclick=gCheck;ge("gNext").onclick=gNext;ge("gReset").onclick=()=>{if(confirm("Скинути весь прогрес граматики на цьому пристрої?")){gs={mastered:{},stats:{},topic:"articles",indexes:{}};gSave();gTaskId="";gRender()}};gRender();
+gInitWordFilter();ge("gHint").onclick=gShowHint;ge("gCheck").onclick=gCheck;ge("gNext").onclick=gNext;ge("gReset").onclick=()=>{if(confirm("Скинути весь прогрес граматики на цьому пристрої?")){gs={mastered:{},stats:{},topic:"articles",indexes:{},activityDays:null};gSave();gTaskId="";gRender()}};gRender();
 </script>
 </body>
 </html>

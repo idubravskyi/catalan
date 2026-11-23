@@ -42,10 +42,28 @@ async function writeProgress({request,env}){
   const value=body?.value;
   if(!ALLOWED_PROFILES.has(profile)||!allowedKey(profile,storeKey)||typeof value!=="string") return json({error:"invalid_request"},400);
   if(value.length>500000) return json({error:"value_too_large"},413);
-  await env.DB.prepare(
-    "INSERT INTO profile_state(profile,store_key,value_json,updated_at) VALUES(?1,?2,?3,datetime('now')) "+
-    "ON CONFLICT(profile,store_key) DO UPDATE SET value_json=excluded.value_json, updated_at=datetime('now')"
-  ).bind(profile,storeKey,value).run();
+  let incoming;
+  try{incoming=JSON.parse(value)}catch{}
+  const mergeDays=incoming && typeof incoming==="object" && !Array.isArray(incoming)
+    && incoming.activityDays!==null && !storeKey.startsWith("catVocabularyPracticeV1:");
+  await env.DB.prepare(`
+    INSERT INTO profile_state(profile,store_key,value_json,updated_at)
+    VALUES(?1,?2,?3,datetime('now'))
+    ON CONFLICT(profile,store_key) DO UPDATE SET
+      value_json=CASE
+        WHEN ?4=1 AND json_type(
+          CASE WHEN json_valid(profile_state.value_json) THEN profile_state.value_json ELSE '{}' END,
+          '$.activityDays'
+        )='object'
+        THEN json_set(excluded.value_json,'$.activityDays',json_patch(
+          json_extract(profile_state.value_json,'$.activityDays'),
+          CASE WHEN json_type(excluded.value_json,'$.activityDays')='object'
+               THEN json_extract(excluded.value_json,'$.activityDays') ELSE '{}' END
+        ))
+        ELSE excluded.value_json
+      END,
+      updated_at=datetime('now')
+  `).bind(profile,storeKey,value,mergeDays?1:0).run();
   return json({ok:true});
 }
 async function deleteProgress({request,env}){
