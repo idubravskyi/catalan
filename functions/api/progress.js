@@ -60,6 +60,24 @@ async function writeProgress({request,env}){
             CASE WHEN json_type(excluded.value_json,'$.activityDays')='object'
                  THEN json_extract(excluded.value_json,'$.activityDays') ELSE '{}' END
           ),
+          '$.activityWork',json((
+            SELECT json_group_object(day,json(items))
+            FROM (
+              SELECT day,json_group_array(item) AS items
+              FROM (
+                SELECT days.key AS day,ids.value AS item
+                FROM json_each(profile_state.value_json,'$.activityWork') AS days
+                JOIN json_each(CASE WHEN days.type='array' THEN days.value ELSE '[]' END) AS ids
+                WHERE ids.type='text'
+                UNION
+                SELECT days.key AS day,ids.value AS item
+                FROM json_each(excluded.value_json,'$.activityWork') AS days
+                JOIN json_each(CASE WHEN days.type='array' THEN days.value ELSE '[]' END) AS ids
+                WHERE ids.type='text'
+              )
+              GROUP BY day
+            )
+          )),
           '$.activityTotal',coalesce(json_extract(excluded.value_json,'$.activityTotal'),
                                      json_extract(profile_state.value_json,'$.activityTotal')),
           '$.activityCompletion',json((

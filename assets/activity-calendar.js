@@ -15,6 +15,14 @@
     if(key)(state.activityDays??={})[key]=true;
   }
 
+  function recordWork(state,id,timestamp=Date.now()){
+    const key=keyFor(timestamp);
+    if(!key||typeof id!=="string"||!id)return;
+    const items=((state.activityWork??={})[key]??=[]);
+    if(!items.includes(id))items.push(id);
+    record(state,timestamp);
+  }
+
   function setCompletion(state,id,mastered,timestamp=Date.now()){
     const completion=state.activityCompletion??={};
     if(mastered && completion[id]>0)return;
@@ -25,41 +33,56 @@
   const percent=new Intl.NumberFormat("uk-UA",{style:"percent",maximumFractionDigits:2});
 
   function renderChart(root,detail,start,width,state,total,unit){
-    const counts=new Map();
-    const historicalBuckets=new Set();
-    for(const [day,active] of Object.entries(state.activityDays||{})){
-      if(active===true&&day<"2026-11-23")historicalBuckets.add(width===1?day:day.slice(0,7));
+    const bucketKey=day=>width===1?day:day.slice(0,7);
+    const workByBucket=new Map();
+    const measuredDays=new Set();
+    const creditedByBucket=new Map();
+    function addWork(day,id){
+      if(!day)return;
+      const key=bucketKey(day);
+      if(!workByBucket.has(key))workByBucket.set(key,new Set());
+      workByBucket.get(key).add(id);
+      measuredDays.add(day);
     }
-    for(const timestamp of Object.values(state.activityCompletion||{})){
-      if(timestamp<=0)continue;
-      const key=keyFor(timestamp);
-      if(!key)continue;
-      const bucket=width===1?key:key.slice(0,7);
-      counts.set(bucket,(counts.get(bucket)||0)+1);
+    for(const [day,items] of Object.entries(state.activityWork||{})){
+      if(Array.isArray(items))for(const id of items)addWork(day,id);
     }
+    for(const [id,timestamp] of Object.entries(state.activityCompletion||{})){
+      const day=keyFor(Math.abs(timestamp));
+      addWork(day,id);
+      if(!day||timestamp<=0)continue;
+      const key=bucketKey(day);
+      creditedByBucket.set(key,(creditedByBucket.get(key)||0)+1);
+    }
+    const dateOnlyBuckets=new Set(Object.entries(state.activityDays||{})
+      .filter(([day,active])=>active===true&&!measuredDays.has(day))
+      .map(([day])=>bucketKey(day)));
     const first=monthAt(start);
     const end=monthAt(start+width);
     const bins=[];
     for(let cursor=new Date(first);cursor<end;){
       const date=new Date(cursor);
       const key=date.toISOString().slice(0,width===1?10:7);
-      bins.push({count:counts.get(key)||0,historical:historicalBuckets.has(key),date,label:width===1?String(date.getUTCDate()):shortMonth.format(date)});
+      bins.push({items:workByBucket.get(key)||new Set(),credited:creditedByBucket.get(key)||0,dateOnly:dateOnlyBuckets.has(key),date,label:width===1?String(date.getUTCDate()):shortMonth.format(date)});
       if(width===1)cursor.setUTCDate(cursor.getUTCDate()+1);
       else cursor.setUTCMonth(cursor.getUTCMonth()+1);
     }
 
-    const sum=bins.reduce((result,{count})=>result+count,0);
-    const best=Math.max(1,...bins.map(({count})=>count));
+    const unique=new Set();
+    for(const {items} of bins)for(const id of items)unique.add(id);
+    const credited=bins.reduce((sum,bin)=>sum+bin.credited,0);
+    const best=Math.max(1,...bins.map(({items})=>items.size));
     const summary=total>0
-      ?percent.format(sum/total)+" від загального обсягу · "+sum+" із "+total+" "+unit
-      :"Поки немає даних про виконані вправи.";
+      ?"Опрацьовано "+unique.size+" із "+total+" "+unit+" · "+percent.format(unique.size/total)+" від загального обсягу. Зараховано: "+credited+"."
+      :"Поки немає даних про обсяг роботи.";
     detail.textContent=summary;
     const bars=create("div","","activity-bars");
     const scale=create("p",total>0?"Шкала до "+percent.format(best/total):"","activity-chart-scale");
-    for(const {count,historical,date,label} of bins){
-      const share=total>0?percent.format(count/total):percent.format(0);
-      const historicalNote="Є заняття без даних про зарахований результат";
-      const result=historical&&count===0?historicalNote:share+" · "+count+" "+unit+(historical?" · "+historicalNote:"");
+    for(const {items,dateOnly,date,label} of bins){
+      const count=items.size;
+      const share=total>0?percent.format(count/total):"";
+      const dateOnlyNote="Є заняття без запису про обсяг";
+      const result=dateOnly&&count===0?dateOnlyNote:"Опрацьовано: "+count+" "+unit+(share?" · "+share:"")+(dateOnly?" · "+dateOnlyNote:"");
       const description=(width===1?fullFormat:monthFormat).format(date)+" · "+result;
       const item=create("button","","activity-bar-item");
       item.type="button";
@@ -70,19 +93,24 @@
       const fill=create("span","","activity-bar-fill");
       fill.style.height=(count/best*100)+"%";
       track.append(fill);
-      if(historical)track.append(create("span","","activity-history-mark"));
+      if(dateOnly)track.append(create("span","","activity-history-mark"));
       item.append(track,create("span",label,"activity-bar-label"));
       bars.append(item);
     }
     root.replaceChildren(scale,bars);
-    if(bins.some(({historical})=>historical)){
-      root.append(create("p","Заняття до запуску діаграми · відсоток за ці дні не записувався","activity-history-legend"));
+    if(bins.some(({dateOnly})=>dateOnly)){
+      root.append(create("p","Заняття, для яких збереглася лише дата","activity-history-legend"));
     }
   }
 
   function seedVocabulary(state,phrases){
-    for(const word of Object.values(state.words||{}))record(state,word.last??0);
-    for(const phrase of phrases)record(state,phrase.timestamp??0);
+    for(const [id,word] of Object.entries(state.words||{}))recordWork(state,id,word.last??0);
+    for(const phrase of phrases){
+      record(state,phrase.timestamp??0);
+      if(String(phrase.answer??"").trim()){
+        for(const id of phrase.matchedWords||[])recordWork(state,id,phrase.timestamp??0);
+      }
+    }
   }
 
   function create(tag,text,className){
@@ -155,5 +183,5 @@
     render();
   }
 
-  window.CATALAN_ACTIVITY={record,setCompletion,seedVocabulary,mount};
+  window.CATALAN_ACTIVITY={record,recordWork,setCompletion,seedVocabulary,mount};
 })();
