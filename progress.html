@@ -36,8 +36,8 @@
 </style>
 <script src="assets/profile.js"></script>
 <script src="assets/progress-sync.js"></script>
-<link rel="stylesheet" href="assets/activity-calendar.css?v=3">
-<script src="assets/activity-calendar.js?v=4"></script>
+<link rel="stylesheet" href="assets/activity-calendar.css?v=5">
+<script src="assets/activity-calendar.js?v=5"></script>
 </head>
 <body>
 <header class="study-word-header">
@@ -165,7 +165,11 @@ document.getElementById("recentPhrases").innerHTML=recent.length?recent.map(r=>
  '<tr><td><strong>'+esc(r.phraseCa)+'</strong></td><td>'+esc(r.phraseUk)+'</td><td>'+esc(r.mode||"—")+'</td><td><span class="badge '+(r.correct?"ok":"bad")+'">'+(r.correct?"Правильно":"Повторити")+'</span></td></tr>'
 ).join(""):'<tr><td colspan="4" class="muted">Практики фраз ще не було.</td></tr>';
 window.CATALAN_ACTIVITY.seedVocabulary(wordData,phraseRecords);
-window.CATALAN_ACTIVITY.mount(document.getElementById("activityCalendar"),wordData,WORDS.length,"слів");
+const wordExerciseCoverage=["cards","meaning","recall","match"].map(mode=>new Set(wordData.modeCoverage?.[mode]||[]));
+function isFullyStudied(id){
+ return status(id)==="known"&&wordExerciseCoverage.every(coverage=>coverage.has(id));
+}
+window.CATALAN_ACTIVITY.mount(document.getElementById("activityCalendar"),wordData,WORDS.length,"слів",isFullyStudied);
 </script>
 </body>
 </html>

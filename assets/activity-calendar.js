@@ -32,7 +32,7 @@
   const shortMonth=new Intl.DateTimeFormat("uk-UA",{timeZone:"UTC",month:"short"});
   const percent=new Intl.NumberFormat("uk-UA",{style:"percent",maximumFractionDigits:2});
 
-  function renderChart(root,detail,start,width,state,total,unit){
+  function renderChart(root,detail,start,width,state,total,unit,isCompleted){
     const bucketKey=day=>width===1?day:day.slice(0,7);
     const workByBucket=new Map();
     const measuredDays=new Set();
@@ -80,10 +80,12 @@
     const scale=create("p",total>0?"Шкала до "+percent.format(best/total):"","activity-chart-scale");
     for(const {items,dateOnly,date,label} of bins){
       const count=items.size;
+      const completed=isCompleted?[...items].filter(isCompleted).length:0;
       const share=total>0?percent.format(count/total):"";
       const dateOnlyNote="Є заняття без запису про обсяг";
       const result=dateOnly&&count===0?dateOnlyNote:"Опрацьовано: "+count+" "+unit+(share?" · "+share:"")+(dateOnly?" · "+dateOnlyNote:"");
-      const description=(width===1?fullFormat:monthFormat).format(date)+" · "+result;
+      const breakdown=isCompleted&&count?" · Вивчено: "+completed+" · Ще в роботі: "+(count-completed):"";
+      const description=(width===1?fullFormat:monthFormat).format(date)+" · "+result+breakdown;
       const item=create("button","","activity-bar-item");
       item.type="button";
       item.title=description;
@@ -92,12 +94,22 @@
       const track=create("span","","activity-bar-track");
       const fill=create("span","","activity-bar-fill");
       fill.style.height=(count/best*100)+"%";
+      if(isCompleted&&count){
+        fill.classList.add("activity-bar-fill-split");
+        fill.style.setProperty("--completed-share",(completed/count*100)+"%");
+      }
       track.append(fill);
       if(dateOnly)track.append(create("span","","activity-history-mark"));
       item.append(track,create("span",label,"activity-bar-label"));
       bars.append(item);
     }
     root.replaceChildren(scale,bars);
+    if(isCompleted){
+      const legend=create("div","","activity-work-legend");
+      legend.append(create("span","Усі вправи пройдено","activity-key-complete"),
+                    create("span","Ще в роботі","activity-key-pending"));
+      root.append(legend);
+    }
     if(bins.some(({dateOnly})=>dateOnly)){
       root.append(create("p","Заняття, для яких збереглася лише дата","activity-history-legend"));
     }
@@ -126,7 +138,7 @@
     return date;
   }
 
-  function mount(root,state,total,unit){
+  function mount(root,state,total,unit,isCompleted){
     const today=keyFor(Date.now());
     const [year,month]=today.split("-").map(Number);
     let anchor=year*12+month-1;
@@ -163,7 +175,7 @@
       period.textContent=label;
       yearInput.value=date.getUTCFullYear();
       updatePart(date,width);
-      renderChart(chart,detail,start,width,state,total,unit);
+      renderChart(chart,detail,start,width,state,total,unit,isCompleted);
       previous.disabled=start<=12;
       next.disabled=start+width>=120000;
     }

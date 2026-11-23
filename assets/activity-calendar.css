@@ -20,3 +20,9 @@
 .activity-history-mark{position:absolute;bottom:4px;left:calc(50% - 3.5px)}
 .activity-history-legend{display:flex;align-items:center;gap:7px;margin:5px 0;font-size:.8rem;color:var(--muted)}
 .activity-history-legend::before{content:"";flex:none}
+
+.activity-bar-fill-split{background:linear-gradient(to top,#176b53 0% var(--completed-share),#ae5b08 var(--completed-share) 100%)}
+.activity-work-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:5px 0;font-size:.8rem;color:var(--muted)}
+.activity-work-legend span{display:inline-flex;align-items:center;gap:6px}
+.activity-work-legend span::before{content:"";display:block;width:10px;height:10px;border-radius:2px;background:#176b53}
+.activity-work-legend .activity-key-pending::before{background:#ae5b08}
