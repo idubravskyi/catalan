@@ -143,7 +143,7 @@
 </style>
 <script src="assets/profile.js"></script>
 <script src="assets/progress-sync.js"></script>
-<script src="assets/activity-calendar.js"></script>
+<script src="assets/activity-calendar.js?v=2"></script>
 </head>
 <body>
 <header class="study-word-header">
@@ -381,10 +381,12 @@ function refreshStats(){
  document.getElementById("scopeNote").textContent=(weakOnly?"Режим повторення · ":"")+scope.length+" слів у поточній вибірці";
 }
 function bump(id,skill,ok){
+ const wasKnown=status(id)==="known";
  const s=data.words[id];s.seen++;s.last=Date.now();
  window.CATALAN_ACTIVITY.record(data,s.last);
  if(ok){s[skill]=Math.min(5,(s[skill]||0)+1);s.streak++;const a=average(id);const days=a>=4?7:a>=3?3:a>=2?1:0;s.next=Date.now()+days*86400000;}
  else{s.errors++;s.streak=0;s[skill]=Math.max(0,(s[skill]||0)-1);s.next=Date.now();}
+ if(!ok||(!wasKnown&&status(id)==="known"))window.CATALAN_ACTIVITY.setCompletion(data,id,ok,s.last);
  save();
 }
 let catalanVoice=null;

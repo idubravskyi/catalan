@@ -51,15 +51,34 @@ async function writeProgress({request,env}){
     VALUES(?1,?2,?3,datetime('now'))
     ON CONFLICT(profile,store_key) DO UPDATE SET
       value_json=CASE
-        WHEN ?4=1 AND json_type(
-          CASE WHEN json_valid(profile_state.value_json) THEN profile_state.value_json ELSE '{}' END,
-          '$.activityDays'
-        )='object'
-        THEN json_set(excluded.value_json,'$.activityDays',json_patch(
-          json_extract(profile_state.value_json,'$.activityDays'),
-          CASE WHEN json_type(excluded.value_json,'$.activityDays')='object'
-               THEN json_extract(excluded.value_json,'$.activityDays') ELSE '{}' END
-        ))
+        WHEN ?4=1 AND json_valid(profile_state.value_json)
+        THEN json_set(
+          excluded.value_json,
+          '$.activityDays',json_patch(
+            CASE WHEN json_type(profile_state.value_json,'$.activityDays')='object'
+                 THEN json_extract(profile_state.value_json,'$.activityDays') ELSE '{}' END,
+            CASE WHEN json_type(excluded.value_json,'$.activityDays')='object'
+                 THEN json_extract(excluded.value_json,'$.activityDays') ELSE '{}' END
+          ),
+          '$.activityTotal',coalesce(json_extract(excluded.value_json,'$.activityTotal'),
+                                     json_extract(profile_state.value_json,'$.activityTotal')),
+          '$.activityCompletion',json((
+            SELECT json_group_object(key,value)
+            FROM (
+              SELECT key,value,row_number() OVER (
+                PARTITION BY key ORDER BY abs(value) DESC,value ASC
+              ) AS newest
+              FROM (
+                SELECT key,value FROM json_each(profile_state.value_json,'$.activityCompletion')
+                WHERE type='integer'
+                UNION ALL
+                SELECT key,value FROM json_each(excluded.value_json,'$.activityCompletion')
+                WHERE type='integer'
+              )
+            )
+            WHERE newest=1
+          ))
+        )
         ELSE excluded.value_json
       END,
       updated_at=datetime('now')

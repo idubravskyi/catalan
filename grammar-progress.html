@@ -53,8 +53,8 @@
 </style>
 <script src="assets/profile.js"></script>
 <script src="assets/progress-sync.js"></script>
-<link rel="stylesheet" href="assets/activity-calendar.css">
-<script src="assets/activity-calendar.js"></script>
+<link rel="stylesheet" href="assets/activity-calendar.css?v=2">
+<script src="assets/activity-calendar.js?v=2"></script>
 </head>
 <body>
 <header class="study-word-header">
@@ -111,10 +111,16 @@
         <option value="quarter">Квартал</option>
         <option value="year">Рік</option>
       </select>
+      <input type="number" data-activity-year min="1" max="9999" step="1" aria-label="Рік">
+      <select data-activity-part aria-label="Місяць"></select>
       <button type="button" data-activity-prev aria-label="Попередній період">←</button>
       <strong class="activity-period" data-activity-period aria-live="polite"></strong>
       <button type="button" data-activity-next aria-label="Наступний період">→</button>
     </div>
+    <h3>Виконано за період</h3>
+    <p class="muted">Зараховані результати з моменту запуску діаграми. Завдання для повторення не враховуються.</p>
+    <p class="activity-chart-detail" data-activity-detail aria-live="polite"></p>
+    <div class="activity-chart" data-activity-chart></div>
     <div class="activity-months" data-activity-months></div>
     <p class="activity-legend">День із заняттям</p>
   </section>
@@ -165,7 +171,7 @@ document.getElementById("accuracy").textContent=attempts?Math.round(correct/atte
 document.getElementById("topicProgress").innerHTML=TOPICS.map(topic=>{const d=topicData(topic);return '<div class="grammar-topic-row"><div class="grammar-topic-name"><strong>'+topic.name+'</strong><span>'+d.done+' / '+d.total+' вправ</span></div><div class="grammar-bar"><span style="width:'+d.pct+'%"></span></div><div class="grammar-topic-metric">'+d.pct+'%<small>прогрес</small></div><div class="grammar-topic-metric">'+(d.accuracy===null?'—':d.accuracy+'%')+'<small>точність</small></div></div>'}).join("");
 const reviewTopics=TOPICS.map(topic=>({topic,...topicData(topic)})).filter(x=>x.weakCount>0||x.done<x.total).sort((a,b)=>b.weakCount-a.weakCount||a.pct-b.pct);
 document.getElementById("reviewList").innerHTML=reviewTopics.length?reviewTopics.map(x=>{const label=x.weakCount?'<span class="badge review">'+x.weakCount+' слабк.</span>':'<span class="badge ok">'+x.done+' / '+x.total+'</span>';return '<div class="grammar-review-item"><div><strong>'+x.topic.name+'</strong><div style="margin-top:5px">'+label+'</div></div><a href="grammar.html?topic='+x.topic.id+'">Відкрити</a></div>'}).join(""):'<p class="muted">Немає тем для повторення.</p>';
-window.CATALAN_ACTIVITY.mount(document.getElementById("activityCalendar"),state);
+window.CATALAN_ACTIVITY.mount(document.getElementById("activityCalendar"),state,state.activityTotal||0,"вправ");
 </script>
 </body>
 </html>
