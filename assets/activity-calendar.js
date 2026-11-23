@@ -2,7 +2,6 @@
   const dayFormat=new Intl.DateTimeFormat("uk-UA",{timeZone:"Europe/Kyiv",year:"numeric",month:"2-digit",day:"2-digit"});
   const monthFormat=new Intl.DateTimeFormat("uk-UA",{timeZone:"UTC",month:"long",year:"numeric"});
   const fullFormat=new Intl.DateTimeFormat("uk-UA",{timeZone:"UTC",day:"numeric",month:"long",year:"numeric"});
-  const weekdays=["Пн","Вт","Ср","Чт","Пт","Сб","Нд"];
   const widths={month:1,quarter:3,year:12};
 
   function keyFor(timestamp){
@@ -27,6 +26,10 @@
 
   function renderChart(root,detail,start,width,state,total,unit){
     const counts=new Map();
+    const historicalBuckets=new Set();
+    for(const [day,active] of Object.entries(state.activityDays||{})){
+      if(active===true&&day<"2026-11-23")historicalBuckets.add(width===1?day:day.slice(0,7));
+    }
     for(const timestamp of Object.values(state.activityCompletion||{})){
       if(timestamp<=0)continue;
       const key=keyFor(timestamp);
@@ -40,7 +43,7 @@
     for(let cursor=new Date(first);cursor<end;){
       const date=new Date(cursor);
       const key=date.toISOString().slice(0,width===1?10:7);
-      bins.push({count:counts.get(key)||0,date,label:width===1?String(date.getUTCDate()):shortMonth.format(date)});
+      bins.push({count:counts.get(key)||0,historical:historicalBuckets.has(key),date,label:width===1?String(date.getUTCDate()):shortMonth.format(date)});
       if(width===1)cursor.setUTCDate(cursor.getUTCDate()+1);
       else cursor.setUTCMonth(cursor.getUTCMonth()+1);
     }
@@ -53,9 +56,11 @@
     detail.textContent=summary;
     const bars=create("div","","activity-bars");
     const scale=create("p",total>0?"Шкала до "+percent.format(best/total):"","activity-chart-scale");
-    for(const {count,date,label} of bins){
+    for(const {count,historical,date,label} of bins){
       const share=total>0?percent.format(count/total):percent.format(0);
-      const description=(width===1?fullFormat:monthFormat).format(date)+" · "+share+" · "+count+" "+unit;
+      const historicalNote="Є заняття без даних про зарахований результат";
+      const result=historical&&count===0?historicalNote:share+" · "+count+" "+unit+(historical?" · "+historicalNote:"");
+      const description=(width===1?fullFormat:monthFormat).format(date)+" · "+result;
       const item=create("button","","activity-bar-item");
       item.type="button";
       item.title=description;
@@ -65,10 +70,14 @@
       const fill=create("span","","activity-bar-fill");
       fill.style.height=(count/best*100)+"%";
       track.append(fill);
+      if(historical)track.append(create("span","","activity-history-mark"));
       item.append(track,create("span",label,"activity-bar-label"));
       bars.append(item);
     }
     root.replaceChildren(scale,bars);
+    if(bins.some(({historical})=>historical)){
+      root.append(create("p","Заняття до запуску діаграми · відсоток за ці дні не записувався","activity-history-legend"));
+    }
   }
 
   function seedVocabulary(state,phrases){
@@ -81,35 +90,6 @@
     if(text)el.textContent=text;
     if(className)el.className=className;
     return el;
-  }
-
-  function renderMonth(date,days,today){
-    const month=create("section","","activity-month");
-    month.append(create("h3",monthFormat.format(date)));
-    const grid=create("div","","activity-days");
-    for(const day of weekdays)grid.append(create("span",day,"activity-weekday"));
-    const offset=(date.getUTCDay()+6)%7;
-    for(let i=0;i<offset;i++){
-      const spacer=create("span");
-      spacer.setAttribute("aria-hidden","true");
-      grid.append(spacer);
-    }
-    const count=new Date(date.getTime());
-    count.setUTCMonth(count.getUTCMonth()+1,0);
-    for(let day=1;day<=count.getUTCDate();day++){
-      const value=new Date(date.getTime());
-      value.setUTCDate(day);
-      const key=value.toISOString().slice(0,10);
-      const active=days[key]===true;
-      const cell=create("time",String(day),active?"activity-day is-active":"activity-day");
-      cell.dateTime=key;
-      cell.setAttribute("aria-label",fullFormat.format(value)+(active?" · було заняття":""));
-      cell.title=fullFormat.format(value)+(active?" · було заняття":"");
-      if(key===today)cell.setAttribute("aria-current","date");
-      grid.append(cell);
-    }
-    month.append(grid);
-    return month;
   }
 
   function monthAt(index){
@@ -126,8 +106,6 @@
     const previous=root.querySelector("[data-activity-prev]");
     const next=root.querySelector("[data-activity-next]");
     const period=root.querySelector("[data-activity-period]");
-    const months=root.querySelector("[data-activity-months]");
-    const days=state.activityDays||{};
     const yearInput=root.querySelector("[data-activity-year]");
     const part=root.querySelector("[data-activity-part]");
     const chart=root.querySelector("[data-activity-chart]");
@@ -160,7 +138,6 @@
       renderChart(chart,detail,start,width,state,total,unit);
       previous.disabled=start<=12;
       next.disabled=start+width>=120000;
-      months.replaceChildren(...Array.from({length:width},(_,i)=>renderMonth(monthAt(start+i),days,today)));
     }
 
     function jump(){

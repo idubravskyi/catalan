@@ -53,8 +53,8 @@
 </style>
 <script src="assets/profile.js"></script>
 <script src="assets/progress-sync.js"></script>
-<link rel="stylesheet" href="assets/activity-calendar.css?v=2">
-<script src="assets/activity-calendar.js?v=2"></script>
+<link rel="stylesheet" href="assets/activity-calendar.css?v=3">
+<script src="assets/activity-calendar.js?v=3"></script>
 </head>
 <body>
 <header class="study-word-header">
@@ -104,7 +104,7 @@
     </div>
   </section>
   <section class="card activity-calendar" id="activityCalendar" aria-labelledby="activityTitle">
-    <h2 id="activityTitle">Календар занять</h2>
+    <h2 id="activityTitle">Прогрес за період</h2>
     <div class="activity-toolbar">
       <select data-activity-view aria-label="Період календаря">
         <option value="month">Місяць</option>
@@ -117,12 +117,9 @@
       <strong class="activity-period" data-activity-period aria-live="polite"></strong>
       <button type="button" data-activity-next aria-label="Наступний період">→</button>
     </div>
-    <h3>Виконано за період</h3>
     <p class="muted">Зараховані результати з моменту запуску діаграми. Завдання для повторення не враховуються.</p>
     <p class="activity-chart-detail" data-activity-detail aria-live="polite"></p>
     <div class="activity-chart" data-activity-chart></div>
-    <div class="activity-months" data-activity-months></div>
-    <p class="activity-legend">День із заняттям</p>
   </section>
 </main>
 
