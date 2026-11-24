@@ -379,10 +379,40 @@
       q:sentence,opts:(i+side)%2?[...pair.forms].reverse():[...pair.forms],
       a:pair.forms[side],help:hint(pair,side)
     }))),
+    {id:"diacritic-extra-0-0",type:"choice",stage:2,q:"La sopa ha quedat molt ___.",a:pairs[0].forms[0],help:hint(pairs[0],0),opts:[...pairs[0].forms].reverse()},
+    {id:"diacritic-extra-1-1",type:"choice",stage:2,q:"El tren surt a les ___.",a:pairs[1].forms[1],help:hint(pairs[1],1),opts:pairs[1].forms},
+    {id:"diacritic-extra-2-0",type:"choice",stage:2,q:"Aquesta cadira ___ còmoda.",a:pairs[2].forms[0],help:hint(pairs[2],0),opts:[...pairs[2].forms].reverse()},
+    {id:"diacritic-extra-3-1",type:"choice",stage:2,q:"___ germana estudia música.",a:pairs[3].forms[1],help:hint(pairs[3],1),opts:pairs[3].forms},
+    {id:"diacritic-extra-4-0",type:"choice",stage:2,q:"Posa-hi una mica ___ de sal.",a:pairs[4].forms[0],help:hint(pairs[4],0),opts:[...pairs[4].forms].reverse()},
+    {id:"diacritic-extra-5-1",type:"choice",stage:2,q:"___ germà fa els deures.",a:pairs[5].forms[1],help:hint(pairs[5],1),opts:pairs[5].forms},
+    {id:"diacritic-extra-6-0",type:"choice",stage:2,q:"Hi ha un ___ a la màniga.",a:pairs[6].forms[0],help:hint(pairs[6],0),opts:[...pairs[6].forms].reverse()},
+    {id:"diacritic-extra-7-1",type:"choice",stage:2,q:"Crec ___ avui farà fred.",a:pairs[7].forms[1],help:hint(pairs[7],1),opts:pairs[7].forms},
+    {id:"diacritic-extra-8-0",type:"choice",stage:2,q:"___ llegir en català.",a:pairs[8].forms[0],help:hint(pairs[8],0),opts:[...pairs[8].forms].reverse()},
+    {id:"diacritic-extra-9-1",type:"choice",stage:2,q:"___ acabes aviat, podem sortir.",a:pairs[9].forms[1],help:hint(pairs[9],1),opts:pairs[9].forms},
+    {id:"diacritic-extra-10-0",type:"choice",stage:2,q:"El ___ del jardí és argilós.",a:pairs[10].forms[0],help:hint(pairs[10],0),opts:[...pairs[10].forms].reverse()},
+    {id:"diacritic-extra-11-1",type:"choice",stage:2,q:"Tinc ___ després del viatge.",a:pairs[11].forms[1],help:hint(pairs[11],1),opts:pairs[11].forms},
+    {id:"diacritic-extra-12-0",type:"choice",stage:2,q:"La meva cosina ___ un gos petit.",a:pairs[12].forms[0],help:hint(pairs[12],0),opts:[...pairs[12].forms].reverse()},
+    {id:"diacritic-extra-13-1",type:"choice",stage:2,q:"___ enviaré una foto demà.",a:pairs[13].forms[1],help:hint(pairs[13],1),opts:pairs[13].forms},
+    {id:"diacritic-extra-14-0",type:"choice",stage:2,q:"He escrit aquesta carta per a ___.",a:pairs[14].forms[0],help:hint(pairs[14],0),opts:[...pairs[14].forms].reverse()},
     ...pairs.map((pair,i)=>({
       id:"diacritic-fill-"+i,type:"fill",stage:3,
       q:pair.fill[0],a:pair.forms[pair.fill[1]],help:hint(pair,pair.fill[1])
     })),
+    {id:"diacritic-extra-0-1",type:"fill",stage:3,q:"El pastor porta un ___ als braços.",a:pairs[0].forms[1],help:hint(pairs[0],1)},
+    {id:"diacritic-extra-1-0",type:"fill",stage:3,q:"En la mitologia grega, Zeus és un ___.",a:pairs[1].forms[0],help:hint(pairs[1],0)},
+    {id:"diacritic-extra-2-1",type:"fill",stage:3,q:"La Nina ___ posa l’abric.",a:pairs[2].forms[1],help:hint(pairs[2],1)},
+    {id:"diacritic-extra-3-0",type:"fill",stage:3,q:"Dona’m la ___ quan travessem el carrer.",a:pairs[3].forms[0],help:hint(pairs[3],0)},
+    {id:"diacritic-extra-4-1",type:"fill",stage:3,q:"El ___ que ve comencen les classes.",a:pairs[4].forms[1],help:hint(pairs[4],1)},
+    {id:"diacritic-extra-5-0",type:"fill",stage:3,q:"Hi ha països de tot el ___ al mapa.",a:pairs[5].forms[0],help:hint(pairs[5],0)},
+    {id:"diacritic-extra-6-1",type:"fill",stage:3,q:"Passegem ___ barri després de dinar.",a:pairs[6].forms[1],help:hint(pairs[6],1)},
+    {id:"diacritic-extra-7-0",type:"fill",stage:3,q:"___ portes a la motxilla?",a:pairs[7].forms[0],help:hint(pairs[7],0)},
+    {id:"diacritic-extra-8-1",type:"fill",stage:3,q:"No ___ sap quan arribarà el tren.",a:pairs[8].forms[1],help:hint(pairs[8],1)},
+    {id:"diacritic-extra-9-0",type:"fill",stage:3,q:"___, ja he acabat els deures.",a:pairs[9].forms[0],help:hint(pairs[9],0)},
+    {id:"diacritic-extra-10-1",type:"fill",stage:3,q:"El ___ escalfa la terrassa.",a:pairs[10].forms[1],help:hint(pairs[10],1)},
+    {id:"diacritic-extra-11-0",type:"fill",stage:3,q:"Les finestres ___ obertes.",a:pairs[11].forms[0],help:hint(pairs[11],0)},
+    {id:"diacritic-extra-12-1",type:"fill",stage:3,q:"Demano un ___ de menta.",a:pairs[12].forms[1],help:hint(pairs[12],1)},
+    {id:"diacritic-extra-13-0",type:"fill",stage:3,q:"Aquesta porta és d’___ exclusiu del personal.",a:pairs[13].forms[0],help:hint(pairs[13],0)},
+    {id:"diacritic-extra-14-1",type:"fill",stage:3,q:"Puc acompanyar-___ fins a la porta.",a:pairs[14].forms[1],help:hint(pairs[14],1)},
     ...pairs.map((pair,i)=>{
       const [sentence,side]=pair.correction;
       return {
@@ -401,26 +431,7 @@
       "У пропуску може знадобитися форма з наголосом або без нього. Визнач значення за контекстом.",
       pairs.map(pair=>pair.forms.join(" / ")).join(" · ")
     ],
-    examples:[
-      ["La sopa ha quedat molt bé. / El pastor porta un be als braços.","Суп вийшов дуже добре. / Пастух несе на руках ягня."],
-      ["En la mitologia grega, Zeus és un déu. / El tren surt a les deu.","У грецькій міфології Зевс — бог. / Потяг вирушає о десятій."],
-      ["Aquesta cadira és còmoda. / La Nina es posa l’abric.","Цей стілець зручний. / Ніна надягає пальто."],
-      ["Dona’m la mà quan travessem el carrer. / Ma germana estudia música.","Дай мені руку, коли переходитимемо вулицю. / Моя сестра вивчає музику."],
-      ["Posa-hi una mica més de sal. / El mes que ve comencen les classes.","Додай туди ще трохи солі. / Наступного місяця починаються заняття."],
-      ["Hi ha països de tot el món al mapa. / Mon germà fa els deures.","На карті є країни з усього світу. / Мій брат робить домашні завдання."],
-      ["Hi ha un pèl a la màniga. / Passegem pel barri després de dinar.","На рукаві є волосина. / Після обіду ми гуляємо районом."],
-      ["Què portes a la motxilla? / Crec que avui farà fred.","Що ти несеш у рюкзаку? / Думаю, що сьогодні буде холодно."],
-      ["Sé llegir en català. / No se sap quan arribarà el tren.","Я вмію читати каталонською. / Невідомо, коли прибуде потяг."],
-      ["Sí, ja he acabat els deures. / Si acabes aviat, podem sortir.","Так, я вже закінчила домашні завдання. / Якщо закінчиш рано, ми можемо вийти."],
-      ["El sòl del jardí és argilós. / El sol escalfa la terrassa.","Ґрунт у саду глинистий. / Сонце нагріває терасу."],
-      ["Les finestres són obertes. / Tinc son després del viatge.","Вікна відчинені. / Після подорожі мені хочеться спати."],
-      ["La meva cosina té un gos petit. / Demano un te de menta.","У моєї двоюрідної сестри є маленький пес. / Я замовляю м’ятний чай."],
-      ["Aquesta porta és d’ús exclusiu del personal. / Us enviaré una foto demà.","Ці двері призначені лише для персоналу. / Завтра я надішлю вам фото."],
-      ["He escrit aquesta carta per a vós. / Puc acompanyar-vos fins a la porta.","Я написала цього листа для Вас. / Можу провести вас до дверей."],
-      ["Ella té fred. / Beu te calent.","Їй холодно. / Вона п’є гарячий чай."],
-      ["Sí, vinc. / Si puc, vinc.","Так, я прийду. / Якщо зможу, прийду."],
-      ["Vull més pa. / El mes de maig.","Я хочу більше хліба. / Місяць травень."]
-    ],
+    examples:[["Ella té fred. / Beu te calent.","Їй холодно. / Вона п’є гарячий чай."],["Sí, vinc. / Si puc, vinc.","Так, я прийду. / Якщо зможу, прийду."],["Vull més pa. / El mes de maig.","Я хочу більше хліба. / Місяць травень."]],
     tasks
   };
 })();
