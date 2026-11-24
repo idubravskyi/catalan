@@ -201,7 +201,7 @@
       <form id="gWordLookup" class="g-word-lookup" hidden>
         <label for="gLookupInput">Переклад слова</label>
         <div class="g-word-lookup-row">
-          <input id="gLookupInput" type="text" lang="ca" placeholder="Наприклад: adoraven" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+          <input id="gLookupInput" type="text" lang="ca" placeholder="Введи каталонське слово" autocomplete="off" autocapitalize="off" spellcheck="false" required>
           <button type="submit" class="g-secondary">Перекласти</button>
         </div>
         <p id="gLookupResult" role="status"></p>
@@ -259,6 +259,25 @@ function gScopedVerbs(){
  const found=Object.keys(G_VERBS).filter(v=>allowed.has(v));
  return found.length?found:Object.keys(G_VERBS);
 }
+const G_LOOKUP_PERSONS=["я","ти","він / вона","ми","ви","вони"];
+const G_LOOKUP_TENSES={present:"теперішній час",future:"майбутній час"};
+function gVerbFormMeaning(meaning,tense,personIndex){
+ const person=G_LOOKUP_PERSONS[personIndex];
+ return tense==="past"
+   ?"Допоміжна форма минулого часу для «"+person+"» (у цьому реченні: «"+meaning+"»)."
+   :meaning+" (форма для «"+person+"», "+G_LOOKUP_TENSES[tense]+")";
+}
+
+const gVerbGlossary=new Map();
+for(const [lemma,verb] of Object.entries(G_VERBS)){
+ gVerbGlossary.set(lemma,verb.uk);
+ for(const tense of Object.keys(G_LOOKUP_TENSES)){
+   verb[tense].forEach((form,index)=>{
+     if(!gVerbGlossary.has(form))gVerbGlossary.set(form,gVerbFormMeaning(verb.uk,tense,index));
+   });
+ }
+}
+
 function gTenseTasksFromSelection(prefix,tense){
  const verbs=gScopedVerbs(),out=[];
  verbs.forEach((verb,vi)=>{
@@ -270,7 +289,7 @@ function gTenseTasksFromSelection(prefix,tense){
      out.push({id:prefix+"-b-"+verb+"-"+p.id,type:"build",stage:1,q:"Склади речення: "+p.p+" — "+v.uk+".",help:"Використай правильну форму дієслова "+verb+".",words,a:answer,person:p.id});
      const opts=tense==="past"?["vaig","vas","va","vam","vau","van"]:(v[tense]||[]);
      out.push({id:prefix+"-c-"+verb+"-"+p.id,type:"choice",stage:2,q:p.p+" ___ . ("+verb+")",help:"Обери форму для "+p.p+".",opts:[...new Set(opts)],a:form,person:p.id});
-     out.push({id:prefix+"-f-"+verb+"-"+p.id,type:"fill",stage:3,q:p.p+" ___ . ("+verb+")",help:"Введи правильну форму.",a:form,person:p.id});
+     out.push({id:prefix+"-f-"+verb+"-"+p.id,type:"fill",stage:3,q:p.p+" ___ . ("+verb+")",help:"Введи правильну форму.",a:form,person:p.id,formMeaning:gVerbFormMeaning(v.uk,tense,i)});
      out.push({id:prefix+"-w-"+verb+"-"+p.id,type:"write",stage:4,q:"Напиши каталонською: «"+p.p+" — "+v.uk+"».",help:"Напиши повне речення без варіантів.",a:answer,person:p.id});
    });
  });
@@ -478,7 +497,7 @@ function gRenderLevels(){
 }
 function gTheory(){const t=gTopic();ge("gTopicTitle").textContent=t.title;ge("gTopicSubtitle").textContent=t.subtitle;if(gs.topic==="review"){ge("gTheory").style.display="none";return}ge("gTheory").style.display="";ge("gRules").innerHTML=t.rules.map(x=>"<li>"+x+"</li>").join("");ge("gExamples").innerHTML=t.examples.map(x=>"<div class='g-example'><b>"+x[0]+"</b><span>"+x[1]+"</span></div>").join("")}
 function gResetRound(t){gChoice="";gBuild=[];gBuildBank=t&&t.type==="build"?gShuffle(t.words.map((w,i)=>({w,i}))):[];gWrong=0;gResolved=false;gHintUsed=false;gTaskId=t?t.id:"";ge("gFeedback").className="grammar-v2-feedback";ge("gFeedback").textContent="";ge("gCheck").disabled=false;ge("gNext").disabled=true;ge("gHelp").hidden=true;ge("gHint").disabled=false;ge("gHint").textContent="Підказка"}
-function gRenderTask(){const tasks=gTasks(),t=gTask();ge("gLessonCount").textContent=tasks.length?(gIndex()+1)+" / "+tasks.length:"";ge("gProgress").textContent=ge("gLessonCount").textContent;ge("gExercise").hidden=!t;if(!t)return;ge("gWordLookup").hidden=!t.id.startsWith("diacritic-");if(gTaskId!==t.id){ge("gLookupInput").value="";ge("gLookupResult").textContent="";gResetRound(t)}ge("gType").textContent=gType(t);ge("gQuestion").textContent=t.q;ge("gHelp").textContent=t.help||"";const a=ge("gAnswer");a.innerHTML="";
+function gRenderTask(){const tasks=gTasks(),t=gTask();ge("gLessonCount").textContent=tasks.length?(gIndex()+1)+" / "+tasks.length:"";ge("gProgress").textContent=ge("gLessonCount").textContent;ge("gExercise").hidden=!t;if(!t)return;ge("gWordLookup").hidden=t.type!=="fill"&&!t.id.startsWith("diacritic-");if(gTaskId!==t.id){ge("gLookupInput").value="";ge("gLookupResult").textContent="";gResetRound(t)}ge("gType").textContent=gType(t);ge("gQuestion").textContent=t.q;ge("gHelp").textContent=t.help||"";const a=ge("gAnswer");a.innerHTML="";
 if(t.type==="choice"){const box=document.createElement("div");box.className="g-options";t.opts.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="g-option"+(gChoice===o?" selected":"");b.textContent=o;b.onclick=()=>{if(!gResolved){gChoice=o;document.querySelectorAll(".g-option").forEach(btn=>btn.classList.toggle("selected",btn.textContent===o))}};box.appendChild(b)});a.appendChild(box)}
 else if(t.type==="fill"||t.type==="write"){const row=document.createElement("div"),inp=document.createElement("input");row.className="g-answer-row";inp.id="gInput";inp.autocomplete="off";inp.placeholder=t.type==="write"?"Напиши повне речення":"Введи відповідь";inp.onkeydown=e=>{if(e.key==="Enter"&&!ge("gCheck").disabled)gCheck()};row.appendChild(inp);a.appendChild(row);setTimeout(()=>inp.focus(),0)}
 else if(t.type==="build"){const bank=document.createElement("div");bank.className="g-bank";gBuildBank.forEach((it,idx)=>{const b=document.createElement("button");b.type="button";b.className="g-chip";b.textContent=it.w;b.disabled=gBuild.some(x=>x.idx===idx);b.onclick=()=>{if(!gResolved){gBuild.push({idx,w:it.w});gRenderTask()}};bank.appendChild(b)});const target=document.createElement("div");target.className="g-target";if(!gBuild.length){const s=document.createElement("span");s.textContent="Натискай слова у правильному порядку";s.style.color="var(--muted)";target.appendChild(s)}else gBuild.forEach((it,pos)=>{const b=document.createElement("button");b.type="button";b.className="g-chip";b.textContent=it.w;b.title="Натисни, щоб прибрати";b.onclick=()=>{if(!gResolved){gBuild.splice(pos,1);gRenderTask()}};target.appendChild(b)});a.append(bank,target)}}
@@ -499,7 +518,12 @@ function gStart(){gTaskId="";gRender()}
 ge("gWordLookup").onsubmit=event=>{
  event.preventDefault();
  const word=ge("gLookupInput").value.trim();
- const meaning=window.CATALAN_DIACRITIC_GLOSSARY.lookup(word);
+ const {lookup,normalize}=window.CATALAN_DIACRITIC_GLOSSARY;
+ const task=gTask();
+ const key=normalize(word);
+ const meaning=task?.formMeaning&&key===normalize(task.a)
+   ?task.formMeaning
+   :lookup(word)||gVerbGlossary.get(key);
  ge("gLookupResult").textContent=meaning?word+" — "+meaning:"Слово не знайдено. Перевір написання та наголос.";
 };
 ge("gLookupInput").addEventListener("input",()=>{ge("gLookupResult").textContent=""});

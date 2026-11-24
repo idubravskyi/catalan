@@ -252,13 +252,38 @@
   "hospital": "лікарня",
   "ovella": "вівця",
   "plantar": "садити",
-  "l'": "скорочений означений артикль перед голосною"
+  "l'": "скорочений означений артикль перед голосною",
+  "veig": "я бачу",
+  "poma": "яблуко",
+  "amiga": "подруга",
+  "amigues": "подруги",
+  "vint": "двадцять",
+  "alumnes": "учні, учениці",
+  "teniu": "ви маєте",
+  "viuen": "вони живуть",
+  "parlo": "я говорю",
+  "obrir": "відчиняти, відкривати",
+  "preparar-se": "готуватися",
+  "prepareu": "ви готуєте",
+  "jo": "я",
+  "tu": "ти",
+  "ell": "він",
+  "nosaltres": "ми",
+  "ells": "вони (чоловічий або змішаний рід)",
+  "elles": "вони (жіночий рід)",
+  "vas": "допоміжна форма минулого часу для «ти»",
+  "va": "допоміжна форма минулого часу для «він/вона», іде",
+  "vam": "допоміжна форма минулого часу для «ми»",
+  "vau": "допоміжна форма минулого часу для «ви»",
+  "van": "допоміжна форма минулого часу для «вони»"
 }));
-  function lookup(word){
-    const key=word.trim().normalize("NFC").toLocaleLowerCase("ca")
+  function normalize(word){
+    return word.trim().normalize("NFC").toLocaleLowerCase("ca")
       .replace(/[’‘ʼ]/g,"'").replace(/[‐‑]/g,"-")
       .replace(/^[«“„"¿¡(\[]+|[»”"!?.,;:)\]]+$/g,"");
-    return glossary.get(key);
   }
-  window.CATALAN_DIACRITIC_GLOSSARY={lookup};
+  function lookup(word){
+    return glossary.get(normalize(word));
+  }
+  window.CATALAN_DIACRITIC_GLOSSARY={lookup,normalize};
 })();
