@@ -54,6 +54,7 @@
 .g-example b{display:block;margin-bottom:3px}
 .g-example span{display:block;color:var(--muted);font-size:.84rem}
 .g-word-filter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 12px;margin-bottom:14px}
+.g-word-filter[hidden]{display:none}
 .g-word-filter label{display:grid;grid-template-rows:auto 52px;gap:6px;min-width:0}
 .g-word-filter select{width:100%;height:52px;min-width:0;margin:0}
 .g-word-scope{grid-column:1/-1;color:var(--muted);font-size:.82rem}
@@ -141,7 +142,7 @@
     </div>
   </div>
 
-  <section class="card g-word-filter">
+  <section class="card g-word-filter" id="gWordFilter">
     <label>Рівень
       <select id="gWordLevel">
         <option value="level1">Level 1</option>
@@ -478,7 +479,7 @@ function gNext(){
  gTaskId="";
  gRender();
 }
-function gRender(){gRenderTopics();gTheory();gRenderLevels();if(gs.topic==="review"){const w=gAll().filter(gWeak).length;ge("gTopicSubtitle").textContent=w?"Вправ для повторення: "+w:"Немає вправ для повторення."}gRenderTask();gSummary()}
+function gRender(){ge("gWordFilter").hidden=gs.topic==="accent-diacritic";gRenderTopics();gTheory();gRenderLevels();if(gs.topic==="review"){const w=gAll().filter(gWeak).length;ge("gTopicSubtitle").textContent=w?"Вправ для повторення: "+w:"Немає вправ для повторення."}gRenderTask();gSummary()}
 function gStart(){gTaskId="";gRender()}
 gInitWordFilter();ge("gHint").onclick=gShowHint;ge("gCheck").onclick=gCheck;ge("gNext").onclick=gNext;ge("gReset").onclick=()=>{if(confirm("Скинути весь прогрес граматики на цьому пристрої?")){gs={mastered:{},stats:{},topic:"articles",indexes:{},activityDays:null};gSave();gTaskId="";gRender()}};gRender();
 </script>
