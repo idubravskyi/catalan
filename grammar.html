@@ -106,6 +106,7 @@
 <script src="assets/profile.js"></script>
 <script src="assets/progress-sync.js"></script>
 <script src="assets/activity-calendar.js?v=4"></script>
+<script src="assets/grammar-diacritic.js"></script>
 </head>
 <body>
 <header class="study-word-header">
@@ -134,7 +135,7 @@
   <div class="grammar-v2-title">
     <h1>Граматика</h1>
     <div class="grammar-v2-summary">
-      <div class="g-stat"><b id="gTopicsDone">0 / 11</b><span>тем</span></div>
+      <div class="g-stat"><b id="gTopicsDone">0 / 12</b><span>тем</span></div>
       <div class="g-stat"><b id="gTasksDone">0 / 0</b><span>вправ</span></div>
       <div class="g-stat"><b id="gWeakCount">0</b><span>до повторення</span></div>
     </div>
@@ -306,6 +307,7 @@ write:[
 {q:"Напиши каталонською: «Ми зробимо домашнє завдання.»",a:"Nosaltres farem els deures."},{q:"Напиши каталонською: «Ви зробите домашнє завдання.»",a:"Vosaltres fareu els deures."},{q:"Напиши каталонською: «Вони зроблять домашнє завдання.»",a:"Ells faran els deures."}]};
 
 const G_TOPICS=[
+window.CATALAN_DIACRITIC_TOPIC,
 {id:"articles",title:"Артиклі",short:"el · la · l’ · els · les",subtitle:"Склади → Обери → Доповни → Напиши сам",rules:["Означені: el, la, l’, els, les.","Неозначені: un, una, uns, unes.","Перед голосною часто вживаємо l’."],examples:[["el llibre","книжка"],["la casa","будинок"],["una poma","яблуко"]],tasks:[
 {id:"a-b",type:"build",stage:1,q:"Склади: Книжка нова.",help:"Постав означений артикль перед llibre.",words:["El","llibre","és","nou."],a:"El llibre és nou."},
 {id:"a-c",type:"choice",stage:2,q:"___ amic és aquí.",help:"Перед голосною потрібна скорочена форма.",opts:["El","La","L’","Els"],a:"L’"},
@@ -419,7 +421,7 @@ if(!G_TOPICS.some(t=>t.id===gs.topic)&&gs.topic!=="review")gs.topic="articles";
 let gChoice="",gBuild=[],gBuildBank=[],gTaskId="",gWrong=0,gResolved=false,gHintUsed=false;
 const ge=id=>document.getElementById(id);
 function gSave(){localStorage.setItem(G_STORE,JSON.stringify(gs))}
-function gNorm(s){return String(s||"").trim().toLocaleLowerCase("ca").replace(/[’´]/g,"'").replace(/[.!?;,]/g,"").replace(/\s+/g," ")}
+function gNorm(s){return String(s||"").trim().normalize("NFC").toLocaleLowerCase("ca").replace(/[’´]/g,"'").replace(/[.!?;,]/g,"").replace(/\s+/g," ")}
 function gShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
 function gAll(){return G_TOPICS.flatMap(t=>t.tasks.map(z=>Object.assign({topicId:t.id},z)))}
 function gStat(id){if(!gs.stats[id])gs.stats[id]={correct:0,wrong:0};return gs.stats[id]}

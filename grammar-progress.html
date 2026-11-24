@@ -55,6 +55,7 @@
 <script src="assets/progress-sync.js"></script>
 <link rel="stylesheet" href="assets/activity-calendar.css?v=3">
 <script src="assets/activity-calendar.js?v=4"></script>
+<script src="assets/grammar-diacritic.js"></script>
 </head>
 <body>
 <header class="study-word-header">
@@ -87,7 +88,7 @@
 
   <section class="grammar-progress-hero">
     <div class="grammar-progress-card"><div class="big" id="masteredTasks">0 / 104</div><div class="label">засвоєно вправ</div></div>
-    <div class="grammar-progress-card"><div class="big" id="completedTopics">0 / 11</div><div class="label">завершено тем</div></div>
+    <div class="grammar-progress-card"><div class="big" id="completedTopics">0 / 12</div><div class="label">завершено тем</div></div>
     <div class="grammar-progress-card"><div class="big" id="weakTasks">0</div><div class="label">вправ для повторення</div></div>
     <div class="grammar-progress-card"><div class="big" id="accuracy">—</div><div class="label">загальна точність</div></div>
   </section>
@@ -128,6 +129,7 @@ const STORE="catGrammarBasicsV2:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFI
 function six(prefix,kind){return ["jo","tu","ell","nosaltres","vosaltres","ells"].map(p=>prefix+"-"+kind+"-"+p)}
 function tenseIds(prefix){return ["b","c","f","w"].flatMap(k=>six(prefix,k))}
 const TOPICS=[
+ {id:window.CATALAN_DIACRITIC_TOPIC.id,name:window.CATALAN_DIACRITIC_TOPIC.title,taskIds:window.CATALAN_DIACRITIC_TOPIC.tasks.map(task=>task.id)},
  {id:"articles",name:"Артиклі",taskIds:["a-b","a-c","a-f","a-w"]},
  {id:"gender",name:"Рід і число",taskIds:["g-b","g-c","g-f","g-w"]},
  {id:"serestar",name:"Ser · estar · haver-hi",taskIds:["s-b","s-c","s-f","s-w"]},
