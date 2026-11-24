@@ -394,25 +394,15 @@
     {id:"diacritic-extra-12-0",type:"choice",stage:2,q:"La meva cosina ___ un gos petit.",a:pairs[12].forms[0],help:hint(pairs[12],0),opts:[...pairs[12].forms].reverse()},
     {id:"diacritic-extra-13-1",type:"choice",stage:2,q:"___ enviaré una foto demà.",a:pairs[13].forms[1],help:hint(pairs[13],1),opts:pairs[13].forms},
     {id:"diacritic-extra-14-0",type:"choice",stage:2,q:"He escrit aquesta carta per a ___.",a:pairs[14].forms[0],help:hint(pairs[14],0),opts:[...pairs[14].forms].reverse()},
+    {id:"diacritic-extra-0-1",type:"choice",stage:2,q:"El pastor porta un ___ als braços.",opts:[...pairs[0].forms].reverse(),a:pairs[0].forms[1],help:hint(pairs[0],1)},
+    {id:"diacritic-extra-1-0",type:"choice",stage:2,q:"En la mitologia grega, Zeus és un ___.",opts:[...pairs[1].forms].reverse(),a:pairs[1].forms[0],help:hint(pairs[1],0)},
+    {id:"diacritic-extra-2-1",type:"choice",stage:2,q:"La Nina ___ posa l’abric.",opts:[...pairs[2].forms].reverse(),a:pairs[2].forms[1],help:hint(pairs[2],1)},
+    {id:"diacritic-extra-3-0",type:"choice",stage:2,q:"Dona’m la ___ quan travessem el carrer.",opts:[...pairs[3].forms].reverse(),a:pairs[3].forms[0],help:hint(pairs[3],0)},
+    {id:"diacritic-extra-4-1",type:"choice",stage:2,q:"El ___ que ve comencen les classes.",opts:[...pairs[4].forms].reverse(),a:pairs[4].forms[1],help:hint(pairs[4],1)},
     ...pairs.map((pair,i)=>({
       id:"diacritic-fill-"+i,type:"fill",stage:3,
       q:pair.fill[0],a:pair.forms[pair.fill[1]],help:hint(pair,pair.fill[1])
     })),
-    {id:"diacritic-extra-0-1",type:"fill",stage:3,q:"El pastor porta un ___ als braços.",a:pairs[0].forms[1],help:hint(pairs[0],1)},
-    {id:"diacritic-extra-1-0",type:"fill",stage:3,q:"En la mitologia grega, Zeus és un ___.",a:pairs[1].forms[0],help:hint(pairs[1],0)},
-    {id:"diacritic-extra-2-1",type:"fill",stage:3,q:"La Nina ___ posa l’abric.",a:pairs[2].forms[1],help:hint(pairs[2],1)},
-    {id:"diacritic-extra-3-0",type:"fill",stage:3,q:"Dona’m la ___ quan travessem el carrer.",a:pairs[3].forms[0],help:hint(pairs[3],0)},
-    {id:"diacritic-extra-4-1",type:"fill",stage:3,q:"El ___ que ve comencen les classes.",a:pairs[4].forms[1],help:hint(pairs[4],1)},
-    {id:"diacritic-extra-5-0",type:"fill",stage:3,q:"Hi ha països de tot el ___ al mapa.",a:pairs[5].forms[0],help:hint(pairs[5],0)},
-    {id:"diacritic-extra-6-1",type:"fill",stage:3,q:"Passegem ___ barri després de dinar.",a:pairs[6].forms[1],help:hint(pairs[6],1)},
-    {id:"diacritic-extra-7-0",type:"fill",stage:3,q:"___ portes a la motxilla?",a:pairs[7].forms[0],help:hint(pairs[7],0)},
-    {id:"diacritic-extra-8-1",type:"fill",stage:3,q:"No ___ sap quan arribarà el tren.",a:pairs[8].forms[1],help:hint(pairs[8],1)},
-    {id:"diacritic-extra-9-0",type:"fill",stage:3,q:"___, ja he acabat els deures.",a:pairs[9].forms[0],help:hint(pairs[9],0)},
-    {id:"diacritic-extra-10-1",type:"fill",stage:3,q:"El ___ escalfa la terrassa.",a:pairs[10].forms[1],help:hint(pairs[10],1)},
-    {id:"diacritic-extra-11-0",type:"fill",stage:3,q:"Les finestres ___ obertes.",a:pairs[11].forms[0],help:hint(pairs[11],0)},
-    {id:"diacritic-extra-12-1",type:"fill",stage:3,q:"Demano un ___ de menta.",a:pairs[12].forms[1],help:hint(pairs[12],1)},
-    {id:"diacritic-extra-13-0",type:"fill",stage:3,q:"Aquesta porta és d’___ exclusiu del personal.",a:pairs[13].forms[0],help:hint(pairs[13],0)},
-    {id:"diacritic-extra-14-1",type:"fill",stage:3,q:"Puc acompanyar-___ fins a la porta.",a:pairs[14].forms[1],help:hint(pairs[14],1)},
     ...pairs.map((pair,i)=>{
       const [sentence,side]=pair.correction;
       return {
