@@ -115,7 +115,7 @@
 .match-tile.selected{border-color:var(--violet);background:var(--violet-soft)}
 .match-tile.matched{visibility:hidden}
 .match-top{display:flex;justify-content:center;gap:28px;align-items:center;margin:10px 0 20px}
-.match-clock{font-size:2rem;font-weight:900;font-variant-numeric:tabular-nums}
+.match-count{font-size:2rem;font-weight:900;font-variant-numeric:tabular-nums}
 .test-list{display:grid;gap:16px}
 .test-item{border:1px solid var(--line);border-radius:16px;padding:16px}
 .test-item h3{margin:0 0 10px;font-size:1.05rem}
@@ -200,7 +200,7 @@
   <section class="mode-grid-v2 flat-modes">
     <button class="mode-card active" data-mode="cards"><strong>Картки</strong><span>слово ↔ переклад</span></button>
     <button class="mode-card" data-mode="meaning"><strong>Значення</strong><span>обери переклад</span></button>
-    <button class="mode-card match" data-mode="match"><strong>Match</strong><span>пари на швидкість</span></button>
+    <button class="mode-card match" data-mode="match"><strong>Match</strong><span>знайди пари</span></button>
     <button class="mode-card" data-mode="recall"><strong>Написати слово</strong><span>Українська → Català</span></button>
     <button class="mode-card phrases" data-mode="phrase-build"><strong>Скласти фразу</strong><span>слова в порядку</span></button>
     <button class="mode-card phrases" data-mode="phrase-write"><strong>Написати фразу</strong><span>Українська → Català</span></button>
@@ -258,7 +258,7 @@ const SKILL_LABEL={meaning:"Meaning",recall:"Recall"};
 const POS_UK={noun:"іменник",verb:"дієслово",adjective:"прикметник",adverb:"прислівник",pronoun:"займенник",interjection:"вигук",number:"числівник",conjunction:"сполучник",preposition:"прийменник"};
 
 function blankWord(){return {meaning:0,recall:0,seen:0,errors:0,streak:0,last:0,next:0}}
-let data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:{},bestMatch:null};
+let data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:{}};
 if(!data.modeCoverage)data.modeCoverage={};
 for(const key of ["cards","meaning","recall","match"]){
   if(!Array.isArray(data.modeCoverage[key]))data.modeCoverage[key]=[];
@@ -565,28 +565,27 @@ function renderWordExerciseSummary(){
 function startMatch(){
  const pool=scopeWords();if(pool.length<6){renderEmpty();return}
  const selected=sample(pool,6),tiles=shuffle(selected.flatMap(w=>[{id:w.id,t:"ca",text:w.display},{id:w.id,t:"uk",text:w.uk}]));
- matchState={tiles,start:null,selected:null,matched:new Set(),timer:null,elapsed:0,mistakes:0};renderMatch();
+ matchState={tiles,selected:null,matched:new Set(),mistakes:0};renderMatch();
 }
 function renderMatch(){
  const tiles=matchState.tiles;
- panel().innerHTML='<div class="panel-head"><div><h2>Match</h2><span class="muted">Знайди 6 пар якомога швидше.</span></div><button class="btn secondary" id="restartMatch">Заново</button></div><div class="match-top"><div><span class="muted">Час</span><div class="match-clock" id="clock">0.0</div></div><div><span class="muted">Помилки</span><div class="match-clock" id="mistakes">0</div></div></div><div class="match-board">'+tiles.map((t,i)=>'<button class="match-tile" data-i="'+i+'" data-id="'+t.id+'" data-t="'+t.t+'">'+esc(t.text)+'</button>').join("")+'</div>';
+ panel().innerHTML='<div class="panel-head"><div><h2>Match</h2><span class="muted">Знайди 6 пар: слово та його переклад.</span></div><button class="btn secondary" id="restartMatch">Заново</button></div><div class="match-top"><div><span class="muted">Помилки</span><div class="match-count" id="mistakes">0</div></div></div><div class="match-board">'+tiles.map((t,i)=>'<button class="match-tile" data-i="'+i+'" data-id="'+t.id+'" data-t="'+t.t+'">'+esc(t.text)+'</button>').join("")+'</div>';
  document.getElementById("restartMatch").onclick=startMatch;
  const btns=[...document.querySelectorAll(".match-tile")];
  btns.forEach(b=>b.onclick=()=>{
-   if(!matchState.start){matchState.start=performance.now();matchState.timer=setInterval(()=>{matchState.elapsed=(performance.now()-matchState.start)/1000;const c=document.getElementById("clock");if(c)c.textContent=matchState.elapsed.toFixed(1)},100)}
    if(b.classList.contains("selected"))return;
    if(matchState.selected===null){matchState.selected=b;b.classList.add("selected");return}
    const a=matchState.selected;
    if(a.dataset.id===b.dataset.id&&a.dataset.t!==b.dataset.t){
      a.classList.remove("selected");a.classList.add("matched");b.classList.add("matched");matchState.matched.add(a.dataset.id);markModeCoverage("match",a.dataset.id);bump(a.dataset.id,"meaning",true);matchState.selected=null;
-     if(matchState.matched.size===6){clearInterval(matchState.timer);const sec=(performance.now()-matchState.start)/1000;if(!data.bestMatch||sec<data.bestMatch)data.bestMatch=sec;save();setTimeout(()=>renderMatchDone(sec),250)}
+     if(matchState.matched.size===6)renderMatchDone();
    }else{
      matchState.mistakes++;document.getElementById("mistakes").textContent=matchState.mistakes;bump(a.dataset.id,"meaning",false);a.classList.remove("selected");matchState.selected=b;b.classList.add("selected");
    }
  });
 }
-function renderMatchDone(sec){
- panel().innerHTML='<div class="panel-head"><div><h2>Match завершено</h2></div></div><div class="result-grid"><div class="result-box"><span class="muted">Час</span><b>'+sec.toFixed(1)+' s</b></div><div class="result-box"><span class="muted">Best</span><b>'+(data.bestMatch?data.bestMatch.toFixed(1):"—")+' s</b></div><div class="result-box"><span class="muted">Помилки</span><b>'+matchState.mistakes+'</b></div></div><div class="center-actions"><button class="btn orange" id="againMatch">Грати ще</button></div>';
+function renderMatchDone(){
+ panel().innerHTML='<div class="panel-head"><div><h2>Match завершено</h2></div></div><div class="result-grid"><div class="result-box"><span class="muted">Знайдено пар</span><b>'+matchState.matched.size+' / 6</b></div><div class="result-box"><span class="muted">Помилки</span><b>'+matchState.mistakes+'</b></div></div><div class="center-actions"><button class="btn orange" id="againMatch">Грати ще</button></div>';
  document.getElementById("againMatch").onclick=startMatch;
 }
 
