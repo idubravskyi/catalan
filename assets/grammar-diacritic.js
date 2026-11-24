@@ -402,6 +402,21 @@
       pairs.map(pair=>pair.forms.join(" / ")).join(" · ")
     ],
     examples:[
+      ["La sopa ha quedat molt bé. / El pastor porta un be als braços.","Суп вийшов дуже добре. / Пастух несе на руках ягня."],
+      ["En la mitologia grega, Zeus és un déu. / El tren surt a les deu.","У грецькій міфології Зевс — бог. / Потяг вирушає о десятій."],
+      ["Aquesta cadira és còmoda. / La Nina es posa l’abric.","Цей стілець зручний. / Ніна надягає пальто."],
+      ["Dona’m la mà quan travessem el carrer. / Ma germana estudia música.","Дай мені руку, коли переходитимемо вулицю. / Моя сестра вивчає музику."],
+      ["Posa-hi una mica més de sal. / El mes que ve comencen les classes.","Додай туди ще трохи солі. / Наступного місяця починаються заняття."],
+      ["Hi ha països de tot el món al mapa. / Mon germà fa els deures.","На карті є країни з усього світу. / Мій брат робить домашні завдання."],
+      ["Hi ha un pèl a la màniga. / Passegem pel barri després de dinar.","На рукаві є волосина. / Після обіду ми гуляємо районом."],
+      ["Què portes a la motxilla? / Crec que avui farà fred.","Що ти несеш у рюкзаку? / Думаю, що сьогодні буде холодно."],
+      ["Sé llegir en català. / No se sap quan arribarà el tren.","Я вмію читати каталонською. / Невідомо, коли прибуде потяг."],
+      ["Sí, ja he acabat els deures. / Si acabes aviat, podem sortir.","Так, я вже закінчила домашні завдання. / Якщо закінчиш рано, ми можемо вийти."],
+      ["El sòl del jardí és argilós. / El sol escalfa la terrassa.","Ґрунт у саду глинистий. / Сонце нагріває терасу."],
+      ["Les finestres són obertes. / Tinc son després del viatge.","Вікна відчинені. / Після подорожі мені хочеться спати."],
+      ["La meva cosina té un gos petit. / Demano un te de menta.","У моєї двоюрідної сестри є маленький пес. / Я замовляю м’ятний чай."],
+      ["Aquesta porta és d’ús exclusiu del personal. / Us enviaré una foto demà.","Ці двері призначені лише для персоналу. / Завтра я надішлю вам фото."],
+      ["He escrit aquesta carta per a vós. / Puc acompanyar-vos fins a la porta.","Я написала цього листа для Вас. / Можу провести вас до дверей."],
       ["Ella té fred. / Beu te calent.","Їй холодно. / Вона п’є гарячий чай."],
       ["Sí, vinc. / Si puc, vinc.","Так, я прийду. / Якщо зможу, прийду."],
       ["Vull més pa. / El mes de maig.","Я хочу більше хліба. / Місяць травень."]
