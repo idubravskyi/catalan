@@ -44,6 +44,29 @@
     }
   };
 
+  function mergeProgress(key,local,remote){
+    if(local===null||local===remote)return remote;
+    try{
+      const l=JSON.parse(local),r=JSON.parse(remote);
+      if(key.startsWith("catVocabularyPracticeV1:")&&Array.isArray(l)&&Array.isArray(r)){
+        const records=new Map();
+        for(const x of [...r,...l]) records.set(JSON.stringify([x.timestamp,x.mode,x.phraseCa,x.answer,x.correct]),x);
+        return JSON.stringify([...records.values()].sort((a,b)=>(a.timestamp||0)-(b.timestamp||0)));
+      }
+      if(key.startsWith("catVocabularyAdaptiveV3:")&&l&&r&&l.words&&r.words){
+        const merged={...r,words:{...r.words},modeCoverage:{...r.modeCoverage}};
+        for(const [id,w] of Object.entries(l.words)){
+          const old=r.words[id];
+          if(!old||(w.last||0)>(old.last||0))merged.words[id]=w;
+        }
+        for(const mode of ["cards","meaning","recall","match"]){
+          merged.modeCoverage[mode]=[...new Set([...(r.modeCoverage?.[mode]||[]),...(l.modeCoverage?.[mode]||[])])];
+        }
+        return JSON.stringify(merged);
+      }
+    }catch(e){}
+    return remote;
+  }
   async function initialSync(){
     let changed=false;
     for(const key of KEYS){
@@ -53,9 +76,12 @@
         if(!res.ok || localStorage.getItem(key)!==local) continue;
         const remote=await res.json();
         if(remote.found){
-          if(local!==remote.value){
+          const merged=mergeProgress(key,local,remote.value);
+          if(merged!==remote.value) await push(key,merged);
+          if(localStorage.getItem(key)!==local) continue;
+          if(local!==merged){
             applyingRemote=true;
-            nativeSet.call(localStorage,key,remote.value);
+            nativeSet.call(localStorage,key,merged);
             applyingRemote=false;
             changed=true;
           }
