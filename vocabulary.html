@@ -184,6 +184,7 @@
   <section class="card filter-bar" style="display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important;gap:12px!important;align-items:end!important">
     <label style="min-width:0!important;margin:0!important">Рівень
       <select id="levelSelect">
+        <option value="level0">Level 0 (books) · 70</option>
         <option value="level1">Level 1 · 280</option>
         <option value="level2">Level 2 · 250</option>
         <option value="level3">Level 3 · 250</option>
@@ -218,7 +219,8 @@ const RAW_LEVELS=[
  {id:"level1",label:"Level 1",items:window.CATALAN_VOCAB_LEVEL1||[]},
  {id:"level2",label:"Level 2",items:window.CATALAN_VOCAB_LEVEL2||[]},
  {id:"level3",label:"Level 3",items:window.CATALAN_VOCAB_LEVEL3||[]},
- {id:"level4",label:"Level 4",items:window.CATALAN_VOCAB_LEVEL4||[]}
+ {id:"level4",label:"Level 4",items:window.CATALAN_VOCAB_LEVEL4||[]},
+ {id:"level0",label:"Level 0 (books)",items:[["l’instrument","інструмент","noun","El bolígraf"],["la boleta","маленька кулька","noun","El bolígraf"],["la punta","кінчик","noun","El bolígraf"],["el contacte","контакт","noun","El bolígraf"],["dosificar","дозувати","verb","El bolígraf"],["la tinta","чорнило","noun","El bolígraf"],["rodar","котитися; обертатися","verb","El bolígraf"],["el funcionament","функціонування","noun","El bolígraf"],["l’invent","винахід","noun","El bolígraf"],["revolucionar","докорінно змінювати","verb","El bolígraf"],["la creació","створення","noun","El bolígraf"],["hongarès","угорський","adjective","El bolígraf"],["furiós","розлючений","adjective","El bolígraf"],["provocar","спричиняти","verb","El bolígraf"],["la ploma","перова ручка","noun","El bolígraf"],["encallar-se","застрягати","verb","El bolígraf"],["escopir","випльовувати","verb","El bolígraf"],["enmig de","посеред","preposition","El bolígraf"],["l’entrevista","інтерв’ю","noun","El bolígraf"],["acudir-se","спадати на думку","verb","El bolígraf"],["l’infant","дитина","noun","El bolígraf"],["travessar","перетинати","verb","El bolígraf"],["el bassal","калюжа","noun","El bolígraf"],["la superfície","поверхня","noun","El bolígraf"],["l’asfalt","асфальт","noun","El bolígraf"],["l’observació","спостереження","noun","El bolígraf"],["l’esfera","сфера; кулька","noun","El bolígraf"],["patentar","патентувати","verb","El bolígraf"],["el prototip","прототип","noun","El bolígraf"],["comercialitzar","випускати на ринок","verb","El bolígraf"],["el reportatge","репортаж","noun","El bolígraf"],["curiós","допитливий","adjective","El bolígraf"],["acostar-se","наближатися","verb","El bolígraf"],["fascinar","захоплювати","verb","El bolígraf"],["el suport","підтримка","noun","El bolígraf"],["difondre","поширювати","verb","El bolígraf"],["immediatament","негайно","adverb","El bolígraf"],["traslladar-se","переїжджати","verb","El bolígraf"],["tristament","сумно","adverb","El bolígraf"],["el visat","віза","noun","El bolígraf"],["preocupar","турбувати","verb","El bolígraf"],["optar","обирати","verb","El bolígraf"],["la targeta de visita","візитна картка","noun","El bolígraf"],["el president","президент","noun","El bolígraf"],["el soci","партнер","noun","El bolígraf"],["emigrar","емігрувати","verb","El bolígraf"],["la companyia","компанія","noun","El bolígraf"],["llançar","випускати; запускати","verb","El bolígraf"],["l’acrònim","акронім","noun","El bolígraf"],["anomenar","називати","verb","El bolígraf"],["el botiguer","продавець; власник крамниці","noun","El bolígraf"],["considerar","вважати","verb","El bolígraf"],["l’eina","інструмент; знаряддя","noun","El bolígraf"],["la joguina","іграшка","noun","El bolígraf"],["la ironia","іронія","noun","El bolígraf"],["darrer","останній","adjective","El bolígraf"],["afirmar","стверджувати","verb","El bolígraf"],["el tresor","скарб; скарбниця","noun","El bolígraf"],["el cervell","мозок","noun","El bolígraf"],["aleshores","тоді","adverb","El bolígraf"],["extraordinari","надзвичайний","adjective","El bolígraf"],["la suma","сума","noun","El bolígraf"],["de baix cost","недорогий","adjective","El bolígraf"],["la marca","торгова марка","noun","El bolígraf"],["contribuir","сприяти","verb","El bolígraf"],["enormement","надзвичайно; значною мірою","adverb","El bolígraf"],["popularitzar","популяризувати","verb","El bolígraf"],["la comanda","замовлення","noun","El bolígraf"],["l’inventor","винахідник","noun","El bolígraf"],["el naixement","народження","noun","El bolígraf"]]}
 ];
 
 const RICH={
@@ -648,7 +650,7 @@ function choosePhrase(){
 }
 function renderPhrasePractice(){
  const pool=matchedPhrasesForScope(),words=scopeWords();
- const levelName=selectedLevel==="all"?"Усі рівні":selectedLevel.replace("level","Level ");
+ const levelName=selectedLevel==="all"?"Усі рівні":(selectedLevel==="level0"?"Level 0 (books)":selectedLevel.replace("level","Level "));
  const topicName=selectedTopic==="all"?"Усі теми":selectedTopic;
  document.getElementById("scopeNote").textContent=(weakOnly?"Слова для повторення · ":"")+words.length+" слів · "+pool.length+" пов’язаних фраз";
  panel().innerHTML=
