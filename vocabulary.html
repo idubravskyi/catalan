@@ -187,8 +187,8 @@
         <option value="level1">Level 1 · 250</option>
         <option value="level2">Level 2 · 250</option>
         <option value="level3">Level 3 · 250</option>
-        <option value="level4">Level 4 · 280</option>
-        <option value="all">Усі рівні · 1030</option>
+        <option value="level4">Level 4 · 493</option>
+        <option value="all">Усі рівні · 1243</option>
       </select>
     </label>
     <label style="min-width:0!important;margin:0!important">Тема
@@ -255,7 +255,7 @@ const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>{
 const STORE="catVocabularyAdaptiveV3:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 const SKILLS=["meaning","recall"];
 const SKILL_LABEL={meaning:"Meaning",recall:"Recall"};
-const POS_UK={noun:"іменник",verb:"дієслово",adjective:"прикметник",adverb:"прислівник",pronoun:"займенник",interjection:"вигук",number:"числівник",conjunction:"сполучник",preposition:"прийменник"};
+const POS_UK={word:"слово",article:"артикль",noun:"іменник",verb:"дієслово",adjective:"прикметник",adverb:"прислівник",pronoun:"займенник",interjection:"вигук",number:"числівник",conjunction:"сполучник",preposition:"прийменник"};
 
 function blankWord(){return {meaning:0,recall:0,seen:0,errors:0,streak:0,last:0,next:0}}
 let data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:{}};
