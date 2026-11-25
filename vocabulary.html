@@ -676,7 +676,7 @@ function nextPhraseQuestion(){
      if(phraseChecked||phraseHintUsed)return;
      phraseHintUsed=true;
      document.getElementById("phraseHintBtn").disabled=true;
-     document.getElementById("phraseHint").textContent=phraseExpected.split(/\s+/).map(word=>Array.from(word).map((ch,i)=>i===0||!/[\p{L}\p{N}]/u.test(ch)?ch:"_").join("")).join(" ")+" — відповідь із підказкою не зараховується.";
+     document.getElementById("phraseHint").textContent=phraseExpected+" — відповідь із підказкою не зараховується.";
    };
  }
  else renderPhraseBuild();
