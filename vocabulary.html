@@ -271,7 +271,7 @@ const PHRASE_BLOCKS=window.CATALAN_BLOCKS||[];
 const PHRASE_RECORD_KEY="catVocabularyPracticeV1:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 let phraseRecords=JSON.parse(localStorage.getItem(PHRASE_RECORD_KEY)||"[]");
 window.CATALAN_ACTIVITY.seedVocabulary(data,phraseRecords);
-let phrase=null,phraseExpected="",phraseSelected="",phraseBuilt=[],phraseChecked=false,phraseHintUsed=false;
+let phrase=null,phraseExpected="",phraseSelected="",phraseBuilt=[],phraseChecked=false,phraseHintUsed=false,phraseTranslationUsed=false;
 let phraseCorrect=0,phraseTotal=0;
 let phraseSeen=new Set();
 
@@ -658,7 +658,7 @@ function renderPhrasePractice(){
  if(pool.length)nextPhraseQuestion();
 }
 function nextPhraseQuestion(){
- phraseChecked=false;phraseHintUsed=false;phraseSelected="";phraseBuilt=[];
+ phraseChecked=false;phraseHintUsed=false;phraseTranslationUsed=false;phraseSelected="";phraseBuilt=[];
  phrase=choosePhrase();if(!phrase)return;
  phraseExpected=phrase.ca;
  const type=phraseModeType();
@@ -671,12 +671,19 @@ function nextPhraseQuestion(){
  '<div class="flash-actions" style="justify-content:flex-start"><button class="btn green" id="phraseCheck">Перевірити</button><button class="btn secondary" id="phraseNext" disabled>Наступне завдання</button></div>';
  if(type==="choice")renderPhraseChoice();
  else if(type==="write"){
-   document.getElementById("phraseBody").innerHTML='<input id="phraseAnswer" type="text" autocomplete="off" placeholder="Напиши каталонською"><div class="center-actions"><button class="btn ghost" id="phraseHintBtn" type="button">Підказка</button></div><div id="phraseHint" class="hint-line" aria-live="polite"></div>';
+   document.getElementById("phraseBody").innerHTML='<input id="phraseAnswer" type="text" autocomplete="off" placeholder="Напиши каталонською"><div class="center-actions"><button class="btn ghost" id="phraseHintBtn" type="button">Підказка</button><button class="btn ghost" id="phraseTranslationBtn" type="button">Показати переклад</button></div><div id="phraseHint" class="hint-line" aria-live="polite"></div>';
    document.getElementById("phraseHintBtn").onclick=()=>{
-     if(phraseChecked||phraseHintUsed)return;
+     if(phraseChecked||phraseHintUsed||phraseTranslationUsed)return;
      phraseHintUsed=true;
      document.getElementById("phraseHintBtn").disabled=true;
-     document.getElementById("phraseHint").textContent=phraseExpected+" — відповідь із підказкою не зараховується.";
+     document.getElementById("phraseHint").textContent=phraseExpected.split(/\s+/).map(word=>Array.from(word).map((ch,i)=>i===0||!/[\p{L}\p{N}]/u.test(ch)?ch:"_").join("")).join(" ");
+   };
+   document.getElementById("phraseTranslationBtn").onclick=()=>{
+     if(phraseChecked||phraseTranslationUsed)return;
+     phraseTranslationUsed=true;
+     document.getElementById("phraseTranslationBtn").disabled=true;
+     document.getElementById("phraseHintBtn").disabled=true;
+     document.getElementById("phraseHint").textContent=phraseExpected+" — відповідь після показу перекладу не зараховується.";
    };
  }
  else renderPhraseBuild();
@@ -708,7 +715,7 @@ function phraseAnswer(){
 function checkPhrase(){
  if(phraseChecked)return;phraseChecked=true;
  const type=phraseModeType();
- const user=phraseAnswer(),answerCorrect=loose(user)===loose(phraseExpected),ok=answerCorrect&&!phraseHintUsed;
+ const user=phraseAnswer(),answerCorrect=loose(user)===loose(phraseExpected),ok=answerCorrect&&!phraseTranslationUsed;
  phraseTotal++;if(ok)phraseCorrect++;
  const timestamp=Date.now();
  if(String(user).trim()){
@@ -729,13 +736,14 @@ function checkPhrase(){
    answer:user,
    correct:ok,
    hintUsed:phraseHintUsed,
+   translationUsed:phraseTranslationUsed,
    answerCorrect
  });
  localStorage.setItem(PHRASE_RECORD_KEY,JSON.stringify(phraseRecords.slice(-3000)));
  updateTopics();refreshModeProgress();
  const fb=document.getElementById("phraseFeedback");
  fb.className="feedback show "+(ok?"ok":"bad");
- fb.innerHTML=phraseHintUsed?'<strong>Не зараховано: використано підказку.</strong><br>Правильно: <strong>'+esc(phraseExpected)+'</strong>':ok?'<strong>Правильно.</strong><br>'+esc(phraseExpected):'<strong>Потрібно повторити.</strong><br>Правильно: <strong>'+esc(phraseExpected)+'</strong>';
+ fb.innerHTML=phraseTranslationUsed?'<strong>Не зараховано: показано переклад.</strong><br>Правильно: <strong>'+esc(phraseExpected)+'</strong>':ok?'<strong>Правильно.</strong><br>'+esc(phraseExpected):'<strong>Потрібно повторити.</strong><br>Правильно: <strong>'+esc(phraseExpected)+'</strong>';
  document.getElementById("phraseScore").textContent=phraseCorrect;document.getElementById("phraseTotal").textContent=phraseTotal;
  document.getElementById("phraseCheck").disabled=true;document.getElementById("phraseNext").disabled=false;
  document.querySelectorAll("#phraseBody button,#phraseBody input").forEach(x=>x.disabled=true);
