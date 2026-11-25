@@ -300,7 +300,7 @@ function topicProgress(topic){
  const wordModes=["cards","meaning","recall","match"];
  for(const modeId of wordModes){
    const done=new Set(data.modeCoverage[modeId]||[]);
-   completed+=words.filter(w=>(modeId==="match"||status(w.id)!=="weak")&&done.has(w.id)).length;
+   completed+=words.filter(w=>done.has(w.id)).length;
    total+=words.length;
  }
 
@@ -314,7 +314,7 @@ function topicProgress(topic){
    for(const type of ["choice","write","build"]){
      const done=new Set(
        phraseRecords
-         .filter(r=>r.mode===type)
+         .filter(r=>r.mode===type&&r.correct===true)
          .map(r=>r.phraseCa)
      );
      completed+=phrasePool.filter(p=>done.has(p.ca)).length;
@@ -333,15 +333,15 @@ function exerciseProgress(modeId){
  if(!words.length)return 0;
  if(["cards","meaning","recall","match"].includes(modeId)){
    const completed=new Set(data.modeCoverage[modeId]||[]);
-   return Math.round(words.filter(w=>(modeId==="match"||status(w.id)!=="weak")&&completed.has(w.id)).length/words.length*100);
+   return Math.round(words.filter(w=>completed.has(w.id)).length/words.length*100);
  }
  if(["phrase-choice","phrase-write","phrase-build"].includes(modeId)){
    const type=modeId.replace("phrase-","");
-   const pool=matchedPhrasesForScope();
+   const pool=matchedPhrasesForScope(baseScope());
    if(!pool.length)return 0;
    const completed=new Set(
      phraseRecords
-       .filter(r=>r.mode===type)
+       .filter(r=>r.mode===type&&r.correct===true)
        .map(r=>r.phraseCa)
    );
    return Math.round(pool.filter(p=>completed.has(p.ca)).length/pool.length*100);
@@ -460,12 +460,12 @@ function renderCards(){
  '<div class="center-actions"><button class="btn ghost" id="stillLearning">Ще вчу</button><button class="btn green" id="knowCard">✓ Знаю</button></div>';
  const flash=document.getElementById("flashV2"),flip=()=>flash.classList.toggle("flipped");
  flash.onclick=flip;document.getElementById("flipCard").onclick=flip;
- document.getElementById("prevCard").onclick=()=>{markModeCoverage("cards",w.id);data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);window.CATALAN_ACTIVITY.recordWork(data,w.id);save();cardIndex=(cardIndex-1+list.length)%list.length;renderCards()};
- document.getElementById("nextCard").onclick=()=>{markModeCoverage("cards",w.id);data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);window.CATALAN_ACTIVITY.recordWork(data,w.id);save();cardIndex=(cardIndex+1)%list.length;renderCards()};
+ document.getElementById("prevCard").onclick=()=>{data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);window.CATALAN_ACTIVITY.recordWork(data,w.id);save();cardIndex=(cardIndex-1+list.length)%list.length;renderCards()};
+ document.getElementById("nextCard").onclick=()=>{data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);window.CATALAN_ACTIVITY.recordWork(data,w.id);save();cardIndex=(cardIndex+1)%list.length;renderCards()};
  document.getElementById("randomCard").onclick=()=>{cardIndex=Math.floor(Math.random()*list.length);renderCards()};
  document.getElementById("speakCard").onclick=()=>speak(w.display);
  document.getElementById("knowCard").onclick=()=>{markModeCoverage("cards",w.id);bump(w.id,"meaning",true);cardIndex=(cardIndex+1)%list.length;renderCards()};
- document.getElementById("stillLearning").onclick=()=>{markModeCoverage("cards",w.id);bump(w.id,"meaning",false);cardIndex=(cardIndex+1)%list.length;renderCards()};
+ document.getElementById("stillLearning").onclick=()=>{bump(w.id,"meaning",false);cardIndex=(cardIndex+1)%list.length;renderCards()};
 }
 function renderEmpty(){
  panel().innerHTML='<div class="panel-head"><div><h2>Немає слів у вибірці</h2></div></div><div class="notice-v2">Для цього фільтра поки немає слів, що відповідають умовам. Вимкни «Слова для повторення» або обери іншу тему.</div>';
@@ -524,7 +524,7 @@ function gradeWordChoice(btn,ok,w,skill,correctText){
  const fb=document.getElementById("fb");
  fb.textContent=ok?"✓ Правильно":"Правильно: "+correctText;
  fb.className="feedback-v2 "+(ok?"ok":"bad");
- markModeCoverage(learnSession.task,w.id);
+ if(ok)markModeCoverage(learnSession.task,w.id);
  bump(w.id,skill,ok);
  if(ok)learnSession.correct++;
  learnSession.n++;
@@ -546,7 +546,7 @@ function wireWordInput(w,answer,skill,isStrict){
    const fb=document.getElementById("fb");
    fb.textContent=ok?"✓ "+w.display:"Правильно: "+w.display;
    fb.className="feedback-v2 "+(ok?"ok":"bad");
-   markModeCoverage(learnSession.task,w.id);
+   if(ok)markModeCoverage(learnSession.task,w.id);
    bump(w.id,skill,ok);
    if(ok)learnSession.correct++;
    learnSession.n++;
@@ -564,13 +564,14 @@ function renderWordExerciseSummary(){
 }
 
 function startMatch(){
- const pool=scopeWords();if(pool.length<6){renderEmpty();return}
- const selected=sample(pool,6),tiles=shuffle(selected.flatMap(w=>[{id:w.id,t:"ca",text:w.display},{id:w.id,t:"uk",text:w.uk}]));
+ const pool=scopeWords();if(!pool.length){renderEmpty();return}
+ const done=new Set(data.modeCoverage.match||[]),pending=pool.filter(w=>!done.has(w.id));
+ const selected=pending.length?sample(pending,6):sample(pool,6),tiles=shuffle(selected.flatMap(w=>[{id:w.id,t:"ca",text:w.display},{id:w.id,t:"uk",text:w.uk}]));
  matchState={tiles,selected:null,matched:new Set(),mistakes:0};renderMatch();
 }
 function renderMatch(){
  const tiles=matchState.tiles;
- panel().innerHTML='<div class="panel-head"><div><h2>Match</h2><span class="muted">Знайди 6 пар: слово та його переклад.</span></div><button class="btn secondary" id="restartMatch">Заново</button></div><div class="match-top"><div><span class="muted">Помилки</span><div class="match-count" id="mistakes">0</div></div></div><div class="match-board">'+tiles.map((t,i)=>'<button class="match-tile" data-i="'+i+'" data-id="'+t.id+'" data-t="'+t.t+'">'+esc(t.text)+'</button>').join("")+'</div>';
+ panel().innerHTML='<div class="panel-head"><div><h2>Match</h2><span class="muted">Знайди '+(tiles.length/2)+' пар: слово та його переклад.</span></div><button class="btn secondary" id="restartMatch">Заново</button></div><div class="match-top"><div><span class="muted">Помилки</span><div class="match-count" id="mistakes">0</div></div></div><div class="match-board">'+tiles.map((t,i)=>'<button class="match-tile" data-i="'+i+'" data-id="'+t.id+'" data-t="'+t.t+'">'+esc(t.text)+'</button>').join("")+'</div>';
  document.getElementById("restartMatch").onclick=startMatch;
  const btns=[...document.querySelectorAll(".match-tile")];
  btns.forEach(b=>b.onclick=()=>{
@@ -579,14 +580,14 @@ function renderMatch(){
    const a=matchState.selected;
    if(a.dataset.id===b.dataset.id&&a.dataset.t!==b.dataset.t){
      a.classList.remove("selected");a.classList.add("matched");b.classList.add("matched");matchState.matched.add(a.dataset.id);markModeCoverage("match",a.dataset.id);bump(a.dataset.id,"meaning",true);matchState.selected=null;
-     if(matchState.matched.size===6)renderMatchDone();
+     if(matchState.matched.size===matchState.tiles.length/2)renderMatchDone();
    }else{
      matchState.mistakes++;document.getElementById("mistakes").textContent=matchState.mistakes;bump(a.dataset.id,"meaning",false);a.classList.remove("selected");matchState.selected=b;b.classList.add("selected");
    }
  });
 }
 function renderMatchDone(){
- panel().innerHTML='<div class="panel-head"><div><h2>Match завершено</h2></div></div><div class="result-grid"><div class="result-box"><span class="muted">Знайдено пар</span><b>'+matchState.matched.size+' / 6</b></div><div class="result-box"><span class="muted">Помилки</span><b>'+matchState.mistakes+'</b></div></div><div class="center-actions"><button class="btn orange" id="againMatch">Грати ще</button></div>';
+ panel().innerHTML='<div class="panel-head"><div><h2>Match завершено</h2></div></div><div class="result-grid"><div class="result-box"><span class="muted">Знайдено пар</span><b>'+matchState.matched.size+' / '+(matchState.tiles.length/2)+'</b></div><div class="result-box"><span class="muted">Помилки</span><b>'+matchState.mistakes+'</b></div></div><div class="center-actions"><button class="btn orange" id="againMatch">Грати ще</button></div>';
  document.getElementById("againMatch").onclick=startMatch;
 }
 
@@ -617,8 +618,7 @@ function phraseContainsWord(p,w){
  const text=" "+phraseNorm(p.ca)+" ";
  return wordMatchVariants(w).some(v=>text.includes(" "+v+" "));
 }
-function matchedPhrasesForScope(){
- const words=scopeWords();
+function matchedPhrasesForScope(words=scopeWords()){
  const allowedLevel=selectedLevel==="all"?null:selectedLevel;
  return ALL_PHRASES
    .filter(p=>!allowedLevel||p.level===allowedLevel)
@@ -638,8 +638,10 @@ function phraseModeLabel(){
 function choosePhrase(){
  const pool=matchedPhrasesForScope();
  if(!pool.length)return null;
- let available=pool.filter(p=>!phraseSeen.has(p.ca));
- if(!available.length){phraseSeen.clear();available=pool;}
+ const completed=new Set(phraseRecords.filter(r=>r.mode===phraseModeType()&&r.correct===true).map(r=>r.phraseCa));
+ const pending=pool.filter(p=>!completed.has(p.ca));
+ let available=(pending.length?pending:pool).filter(p=>!phraseSeen.has(p.ca));
+ if(!available.length){phraseSeen.clear();available=pending.length?pending:pool;}
  const chosen=available[Math.floor(Math.random()*available.length)];
  phraseSeen.add(chosen.ca);
  return chosen;
@@ -720,7 +722,7 @@ function checkPhrase(){
    correct:ok
  });
  localStorage.setItem(PHRASE_RECORD_KEY,JSON.stringify(phraseRecords.slice(-3000)));
- refreshModeProgress();
+ updateTopics();refreshModeProgress();
  const fb=document.getElementById("phraseFeedback");
  fb.className="feedback show "+(ok?"ok":"bad");
  fb.innerHTML=ok?'<strong>Правильно.</strong><br>'+esc(phraseExpected):'<strong>Потрібно повторити.</strong><br>Правильно: <strong>'+esc(phraseExpected)+'</strong>';
