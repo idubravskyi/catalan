@@ -69,18 +69,18 @@
   <div class="dictionary-head">
     <div>
       <h1>Словник</h1>
-      <div class="dictionary-sub">1000 слів · 4 рівні</div>
+      <div class="dictionary-sub">1030 слів · 4 рівні</div>
     </div>
   </div>
 
   <section class="card dictionary-filter">
     <label>Рівень
       <select id="levelSelect">
-        <option value="level1">Level 1 · 250</option>
+        <option value="level1">Level 1 · 280</option>
         <option value="level2">Level 2 · 250</option>
         <option value="level3">Level 3 · 250</option>
-        <option value="level4">Level 4 · 493</option>
-        <option value="all">Усі рівні · 1243</option>
+        <option value="level4">Level 4 · 250</option>
+        <option value="all">Усі рівні · 1030</option>
       </select>
     </label>
     <label>Тема
@@ -124,7 +124,7 @@ const POS_UK={noun:"іменник",verb:"дієслово",adjective:"прик�
 let n=0;
 const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>({
  id:"v"+String(++n).padStart(4,"0"),
- display:row[0],uk:row[1],pos:row[2],topic:row[3],level:level.id,levelLabel:level.label
+ display:row[0],uk:row[1],pos:row[2],topic:row[3],level:row[3]==="L’accent diacrític"?"level1":level.id,levelLabel:row[3]==="L’accent diacrític"?"Level 1":level.label
 })));
 const STORE="catVocabularyAdaptiveV3:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 const PHRASE_STORE="catVocabularyPracticeV1:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
