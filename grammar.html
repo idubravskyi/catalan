@@ -233,7 +233,7 @@ const G_RAW_LEVELS=[
 ];
 const G_VOCAB=G_RAW_LEVELS.flatMap(level=>level.items.map(row=>({
  display:row[0],word:String(row[0]).replace(/^(el|la|els|les)\s+/i,"").replace(/^l[’']/i,"").trim(),
- uk:row[1],pos:row[2],topic:row[3],level:level.id
+ uk:row[1],pos:row[2],topic:row[3],level:row[3]==="L’accent diacrític"?"level1":level.id
 })));
 const G_VERBS={
  parlar:{uk:"говорити",present:["parlo","parles","parla","parlem","parleu","parlen"],future:["parlaré","parlaràs","parlarà","parlarem","parlareu","parlaran"]},
