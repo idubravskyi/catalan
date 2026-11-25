@@ -267,7 +267,7 @@ for(const key of ["cards","meaning","recall","match"]){
 }
 for(const w of WORDS) if(!data.words[w.id]) data.words[w.id]=blankWord();
 
-let mode="cards",selectedLevel="level1",selectedTopic="",weakOnly=false,cardIndex=0;
+let mode="cards",selectedLevel="level0",selectedTopic="",weakOnly=false,cardIndex=0;
 let learnSession=null,matchState=null,dictPage=0,dictSearch="";
 const PHRASE_BLOCKS=window.CATALAN_BLOCKS||[];
 const PHRASE_RECORD_KEY="catVocabularyPracticeV1:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
@@ -279,6 +279,7 @@ let phraseSeen=new Set();
 
 const levelSelect=document.getElementById("levelSelect");
 const topicSelect=document.getElementById("topicSelect");
+selectedLevel=levelSelect.value;
 
 function save(){localStorage.setItem(STORE,JSON.stringify(data));refreshStats();updateTopics();refreshModeProgress()}
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
@@ -361,9 +362,10 @@ function refreshModeProgress(){
 function updateTopics(){
  const pool=WORDS.filter(w=>selectedLevel==="all"||w.level===selectedLevel);
  const topics=[...new Set(pool.map(w=>w.topic))];
- if(!selectedTopic||(!topics.includes(selectedTopic)&&selectedTopic!=="all"))selectedTopic=topics[0]||"all";
+ if(topics.length===1)selectedTopic=topics[0];
+ else if(!selectedTopic||(!topics.includes(selectedTopic)&&selectedTopic!=="all"))selectedTopic=topics[0]||"all";
  topicSelect.innerHTML=
-   '<option value="all">Усі теми · '+topicProgress("all")+'%</option>'+
+   (topics.length>1?'<option value="all">Усі теми · '+topicProgress("all")+'%</option>':'')+
    topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+' · '+topicProgress(t)+'%</option>').join("");
  topicSelect.value=selectedTopic;
 }
@@ -782,6 +784,7 @@ document.getElementById("weakBtn").onclick=()=>{
 };
 document.getElementById("resetAll").onclick=()=>{if(confirm("Скинути весь локальний прогрес Study words на цьому пристрої?")){localStorage.removeItem(STORE);localStorage.removeItem(PHRASE_RECORD_KEY);location.reload()}};
 
+levelSelect.value=selectedLevel;
 updateTopics();
 refreshStats();
 refreshModeProgress();
