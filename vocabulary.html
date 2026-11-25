@@ -300,7 +300,7 @@ function topicProgress(topic){
  const wordModes=["cards","meaning","recall","match"];
  for(const modeId of wordModes){
    const done=new Set(data.modeCoverage[modeId]||[]);
-   completed+=words.filter(w=>status(w.id)!=="weak"&&done.has(w.id)).length;
+   completed+=words.filter(w=>(modeId==="match"||status(w.id)!=="weak")&&done.has(w.id)).length;
    total+=words.length;
  }
 
@@ -333,7 +333,7 @@ function exerciseProgress(modeId){
  if(!words.length)return 0;
  if(["cards","meaning","recall","match"].includes(modeId)){
    const completed=new Set(data.modeCoverage[modeId]||[]);
-   return Math.round(words.filter(w=>status(w.id)!=="weak"&&completed.has(w.id)).length/words.length*100);
+   return Math.round(words.filter(w=>(modeId==="match"||status(w.id)!=="weak")&&completed.has(w.id)).length/words.length*100);
  }
  if(["phrase-choice","phrase-write","phrase-build"].includes(modeId)){
    const type=modeId.replace("phrase-","");
