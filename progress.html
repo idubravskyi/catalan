@@ -68,7 +68,7 @@
   </div>
 
   <section class="progress-hero">
-    <div class="progress-card"><div class="big" id="knownWords">0 / 1000</div><div class="label">засвоєно слів</div></div>
+    <div class="progress-card"><div class="big" id="knownWords">0 / 1030</div><div class="label">засвоєно слів</div></div>
     <div class="progress-card"><div class="big" id="reviewWords">0</div><div class="label">слів для повторення</div></div>
     <div class="progress-card"><div class="big" id="phraseAttempts">0</div><div class="label">вправ із фразами</div></div>
     <div class="progress-card"><div class="big" id="phraseAccuracy">—</div><div class="label">точність практики фраз</div></div>
@@ -123,7 +123,7 @@ const RAW_LEVELS=[
  {id:"level4",label:"Level 4",items:window.CATALAN_VOCAB_LEVEL4||[]}
 ];
 let n=0;
-const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>({id:"v"+String(++n).padStart(4,"0"),display:row[0],uk:row[1],topic:row[3],level:level.id,levelLabel:level.label})));
+const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>({id:"v"+String(++n).padStart(4,"0"),display:row[0],uk:row[1],topic:row[3],level:row[3]==="L’accent diacrític"?"level1":level.id,levelLabel:row[3]==="L’accent diacrític"?"Level 1":level.label})));
 const WORD_STORE="catVocabularyAdaptiveV3:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 const PHRASE_STORE="catVocabularyPracticeV1:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 const wordData=JSON.parse(localStorage.getItem(WORD_STORE)||"null")||{words:{}};
