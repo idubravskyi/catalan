@@ -187,8 +187,8 @@
         <option value="level1">Level 1 · 250</option>
         <option value="level2">Level 2 · 250</option>
         <option value="level3">Level 3 · 250</option>
-        <option value="level4">Level 4 · 250</option>
-        <option value="all">Усі рівні · 1000</option>
+        <option value="level4">Level 4 · 280</option>
+        <option value="all">Усі рівні · 1030</option>
       </select>
     </label>
     <label style="min-width:0!important;margin:0!important">Тема
@@ -541,7 +541,8 @@ function wireWordInput(w,answer,skill,isStrict){
  const go=()=>{
    if(learnSession.locked)return;
    learnSession.locked=true;
-   const ok=(isStrict?strict(inp.value):loose(inp.value))===(isStrict?strict(answer):loose(answer));
+   const compare=(isStrict||w.topic==="L’accent diacrític")?strict:loose;
+   const ok=compare(inp.value)===compare(answer);
    const fb=document.getElementById("fb");
    fb.textContent=ok?"✓ "+w.display:"Правильно: "+w.display;
    fb.className="feedback-v2 "+(ok?"ok":"bad");
