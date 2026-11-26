@@ -292,7 +292,7 @@ function average(id){const s=data.words[id];return SKILLS.reduce((a,k)=>a+(s[k]|
 const WORD_REVIEW_MODES=["cards","meaning","recall","match"];
 function legacyReview(s){return s.reviewPending===undefined?((s.errors||0)>0&&s.streak===0):s.reviewPending===true;}
 function needsReview(id,task){const s=data.words[id];if(!s.reviewByMode){if(WORD_REVIEW_MODES.includes(task))return (s.errors||0)>0&&!data.modeCoverage[task].includes(id)||legacyReview(s);return legacyReview(s);}if(WORD_REVIEW_MODES.includes(task))return s.reviewByMode[task]===true;return WORD_REVIEW_MODES.some(k=>s.reviewByMode[k]===true);}
-function reviewForCurrentMode(id){return needsReview(id,mode);}
+function reviewForCurrentMode(id){return WORD_REVIEW_MODES.includes(mode)?!data.modeCoverage[mode].includes(id):needsReview(id,mode);}
 function status(id){const s=data.words[id],a=average(id);if(needsReview(id))return"weak";if(a>=4)return"known";return"learning"}
 function due(id){return !data.words[id].next||data.words[id].next<=Date.now()}
 function baseScope(){
@@ -498,6 +498,7 @@ function chooseWordForExercise(){
  if(unused.length)pool=unused;
  else if(weakOnly)return null;
  else learnSession.used.clear();
+ if(weakOnly){const mistakes=pool.filter(w=>needsReview(w.id,learnSession.task));if(mistakes.length)pool=mistakes;}
  const duePool=pool.filter(w=>due(w.id));
  if(duePool.length)pool=duePool;
  const chosen=pool.map(w=>({w,score:average(w.id)+(Math.random()*.5)-(data.words[w.id].errors*.14)}))
@@ -595,7 +596,8 @@ function renderWordExerciseSummary(){
 function startMatch(){
  const pool=scopeWords();if(!pool.length){renderEmpty();return}
  const done=new Set(data.modeCoverage.match||[]),pending=pool.filter(w=>!done.has(w.id));
- const selected=weakOnly?sample(pool,6):(pending.length?sample(pending,6):sample(pool,6)),tiles=shuffle(selected.flatMap(w=>[{id:w.id,t:"ca",text:w.display},{id:w.id,t:"uk",text:w.uk}]));
+ const mistakes=pool.filter(w=>needsReview(w.id,"match"));
+ const selected=weakOnly?[...sample(mistakes,6),...sample(pool.filter(w=>!needsReview(w.id,"match")),Math.max(0,6-mistakes.length))]:(pending.length?sample(pending,6):sample(pool,6)),tiles=shuffle(selected.flatMap(w=>[{id:w.id,t:"ca",text:w.display},{id:w.id,t:"uk",text:w.uk}]));
  matchState={tiles,selected:null,matched:new Set(),mistakes:0};renderMatch();
 }
 function renderMatch(){
