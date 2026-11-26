@@ -142,7 +142,7 @@
 @media(min-width:900px) and (orientation:landscape){.panel{min-height:560px}}
 </style>
 <script src="assets/profile.js"></script>
-<script src="assets/progress-sync.js"></script>
+<script src="assets/progress-sync.js?v=20261126-answer"></script>
 <script src="assets/activity-calendar.js?v=4"></script>
 </head>
 <body>
@@ -549,6 +549,8 @@ function wireWordInput(w,answer,skill,isStrict){
  const next=document.createElement("button");
  next.type="button";next.className="btn";next.textContent="Далі";next.hidden=true;
  fb.insertAdjacentElement("afterend",next);
+ check.type="button";
+ next.style.display="none";
  next.onclick=()=>{if(learnSession===session&&session.locked)nextWordExercise()};
  inp.focus();
  const go=()=>{
@@ -563,12 +565,15 @@ function wireWordInput(w,answer,skill,isStrict){
    check.disabled=true;
    document.getElementById("hintBtn").disabled=true;
    next.hidden=false;
+   next.style.display="inline-block";
+   check.blur();
+   inp.blur();
    if(ok)markModeCoverage(session.task,w.id);
    if(ok)session.correct++;
    session.n++;
    bump(w.id,skill,ok);
  };
- check.onclick=go;
+ check.onclick=e=>{e.preventDefault();e.stopPropagation();go()};
  inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(!e.repeat)go()}};
 }
 function renderWordExerciseSummary(){
