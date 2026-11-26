@@ -292,7 +292,7 @@ function average(id){const s=data.words[id];return SKILLS.reduce((a,k)=>a+(s[k]|
 const WORD_REVIEW_MODES=["cards","meaning","recall","match"];
 function legacyReview(s){return s.reviewPending===undefined?((s.errors||0)>0&&s.streak===0):s.reviewPending===true;}
 function needsReview(id,task){const s=data.words[id];if(!s.reviewByMode){if(WORD_REVIEW_MODES.includes(task))return (s.errors||0)>0&&!data.modeCoverage[task].includes(id)||legacyReview(s);return legacyReview(s);}if(WORD_REVIEW_MODES.includes(task))return s.reviewByMode[task]===true;return WORD_REVIEW_MODES.some(k=>s.reviewByMode[k]===true);}
-function reviewForCurrentMode(id){return WORD_REVIEW_MODES.includes(mode)?!data.modeCoverage[mode].includes(id):needsReview(id,mode);}
+function reviewForCurrentMode(id){return WORD_REVIEW_MODES.includes(mode)?!data.modeCoverage[mode].includes(id):mode.startsWith("phrase-")?pendingPhrases().some(p=>p.matchedWords.some(w=>w.id===id)):needsReview(id,mode);}
 function status(id){const s=data.words[id],a=average(id);if(needsReview(id))return"weak";if(a>=4)return"known";return"learning"}
 function due(id){return !data.words[id].next||data.words[id].next<=Date.now()}
 function baseScope(){
@@ -300,7 +300,9 @@ function baseScope(){
 }
 function scopeWords(){
  const base=baseScope();
- return weakOnly?base.filter(w=>reviewForCurrentMode(w.id)):base;
+ if(!weakOnly)return base;
+ if(mode.startsWith("phrase-")){const ids=new Set(pendingPhrases().flatMap(p=>p.matchedWords.map(w=>w.id)));return base.filter(w=>ids.has(w.id));}
+ return base.filter(w=>reviewForCurrentMode(w.id));
 }
 function topicProgress(topic){
  const words=WORDS.filter(w=>(selectedLevel==="all"||w.level===selectedLevel)&&(topic==="all"||w.topic===topic));
@@ -379,7 +381,8 @@ function updateTopics(){
 function refreshStats(){
  const base=baseScope(),scope=scopeWords();
  let known=0,learning=0,weak=0,dueN=0;
- base.forEach(w=>{const st=status(w.id);if(reviewForCurrentMode(w.id))weak++;else if(st==="known")known++;else learning++;if(due(w.id))dueN++});
+ const phrasePendingIds=mode.startsWith("phrase-")?new Set(pendingPhrases().flatMap(p=>p.matchedWords.map(w=>w.id))):null;
+ base.forEach(w=>{const st=status(w.id);if(phrasePendingIds?phrasePendingIds.has(w.id):reviewForCurrentMode(w.id))weak++;else if(st==="known")known++;else learning++;if(due(w.id))dueN++});
  document.getElementById("totalStat").textContent=scope.length;
  document.getElementById("knownStat").textContent=known;
  document.getElementById("learningStat").textContent=learning;
@@ -649,7 +652,7 @@ function phraseContainsWord(p,w){
  const text=" "+phraseNorm(p.ca)+" ";
  return wordMatchVariants(w).some(v=>text.includes(" "+v+" "));
 }
-function matchedPhrasesForScope(words=scopeWords()){
+function matchedPhrasesForScope(words=baseScope()){
  const allowedLevel=selectedLevel==="all"?null:selectedLevel;
  return ALL_PHRASES
    .filter(p=>!allowedLevel||p.level===allowedLevel)
@@ -666,19 +669,21 @@ function phraseModeLabel(){
  if(mode==="phrase-build")return"Скласти фразу";
  return"Обрати фразу";
 }
+function pendingPhrases(){const done=new Set(phraseRecords.filter(r=>r.mode===phraseModeType()&&r.correct===true).map(r=>r.phraseCa));return matchedPhrasesForScope(baseScope()).filter(p=>!done.has(p.ca));}
 function choosePhrase(){
- const pool=matchedPhrasesForScope();
+ const pool=weakOnly?pendingPhrases():matchedPhrasesForScope();
  if(!pool.length)return null;
  const completed=new Set(phraseRecords.filter(r=>r.mode===phraseModeType()&&r.correct===true).map(r=>r.phraseCa));
  const pending=pool.filter(p=>!completed.has(p.ca));
  let available=(pending.length?pending:pool).filter(p=>!phraseSeen.has(p.ca));
  if(!available.length){phraseSeen.clear();available=pending.length?pending:pool;}
+ if(weakOnly){const mistakes=new Set(phraseRecords.filter(r=>r.mode===phraseModeType()&&r.correct===false).map(r=>r.phraseCa));const priority=available.filter(p=>mistakes.has(p.ca));if(priority.length)available=priority;}
  const chosen=available[Math.floor(Math.random()*available.length)];
  phraseSeen.add(chosen.ca);
  return chosen;
 }
 function renderPhrasePractice(){
- const pool=matchedPhrasesForScope(),words=scopeWords();
+ const pool=weakOnly?pendingPhrases():matchedPhrasesForScope(),words=baseScope();
  const levelName=selectedLevel==="all"?"Усі рівні":(selectedLevel==="level0"?"Level 0 (books)":selectedLevel.replace("level","Level "));
  const topicName=selectedTopic==="all"?"Усі теми":selectedTopic;
  document.getElementById("scopeNote").textContent=(weakOnly?"Слова для повторення · ":"")+words.length+" слів · "+pool.length+" пов’язаних фраз";
@@ -690,7 +695,7 @@ function renderPhrasePractice(){
 }
 function nextPhraseQuestion(){
  phraseChecked=false;phraseHintUsed=false;phraseTranslationUsed=false;phraseSelected="";phraseBuilt=[];
- phrase=choosePhrase();if(!phrase)return;
+ phrase=choosePhrase();if(!phrase){const host=document.getElementById("phraseExercise");if(host)host.innerHTML='<div class="notice-v2">Усі фрази виконано.</div>';return;}
  phraseExpected=phrase.ca;
  const type=phraseModeType();
  const trained=phrase.matchedWords.slice(0,5).map(w=>'<span class="chip">'+esc(w.display)+'</span>').join("");
@@ -771,7 +776,7 @@ function checkPhrase(){
    answerCorrect
  });
  localStorage.setItem(PHRASE_RECORD_KEY,JSON.stringify(phraseRecords.slice(-3000)));
- updateTopics();refreshModeProgress();
+ refreshStats();updateTopics();refreshModeProgress();
  const fb=document.getElementById("phraseFeedback");
  fb.className="feedback show "+(ok?"ok":"bad");
  fb.innerHTML=phraseTranslationUsed?'<strong>Не зараховано: показано переклад.</strong><br>Правильно: <strong>'+esc(phraseExpected)+'</strong>':ok?'<strong>Правильно.</strong><br>'+esc(phraseExpected):'<strong>Потрібно повторити.</strong><br>Правильно: <strong>'+esc(phraseExpected)+'</strong>';
@@ -805,7 +810,7 @@ levelSelect.onchange=()=>{selectedLevel=levelSelect.value;selectedTopic="";weakO
 topicSelect.onchange=()=>{selectedTopic=topicSelect.value;weakOnly=false;phraseSeen.clear();document.getElementById("weakBtn").textContent="Слова для повторення";cardIndex=0;dictPage=0;refreshStats();refreshModeProgress();modeRender()};
 document.getElementById("weakBtn").onclick=()=>{
  weakOnly=!weakOnly;
- if(weakOnly&&!baseScope().some(w=>reviewForCurrentMode(w.id))){weakOnly=false;alert("У цій вибірці поки немає слів для повторення.");return}
+ if(weakOnly&&!(mode.startsWith("phrase-")?pendingPhrases().length:baseScope().some(w=>reviewForCurrentMode(w.id)))){weakOnly=false;alert("У цій вибірці поки немає слів для повторення.");return}
  document.getElementById("weakBtn").textContent=weakOnly?"Показати всі слова":"Слова для повторення";
  cardIndex=0;dictPage=0;refreshStats();modeRender();
 };
