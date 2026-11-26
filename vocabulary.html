@@ -544,27 +544,32 @@ function renderWordInput(w,title,instruction,prompt,answer,skill,isStrict){
 }
 function wireWordInput(w,answer,skill,isStrict){
  const inp=document.getElementById("answerInput"),check=document.getElementById("checkInput");
+ const fb=document.getElementById("fb");
+ const session=learnSession;
+ const next=document.createElement("button");
+ next.type="button";next.className="btn";next.textContent="Далі";next.hidden=true;
+ fb.insertAdjacentElement("afterend",next);
+ next.onclick=()=>{if(learnSession===session&&session.locked)nextWordExercise()};
  inp.focus();
  const go=()=>{
-   if(learnSession.locked)return;
-   learnSession.locked=true;
+   if(session.locked)return;
+   session.locked=true;
    const compare=(isStrict||w.topic==="L’accent diacrític")?strict:loose;
    const ok=compare(inp.value)===compare(answer);
-   const fb=document.getElementById("fb");
-   fb.textContent=ok?"✓ "+w.display:"Правильно: "+w.display;
+   fb.textContent=(ok?"Правильно: ":"Правильна відповідь: ")+w.display;
    fb.className="feedback-v2 "+(ok?"ok":"bad");
-   if(ok)markModeCoverage(learnSession.task,w.id);
-   bump(w.id,skill,ok);
-   if(ok)learnSession.correct++;
-   learnSession.n++;
+   fb.style.cssText="display:block;visibility:visible;opacity:1;font-size:1.5rem;padding:16px;margin:12px 0;border-radius:12px;background:"+(ok?"#e8f7ed;color:#166646":"#fff0f0;color:#9a3131");
    inp.readOnly=true;
+   check.disabled=true;
    document.getElementById("hintBtn").disabled=true;
-   check.textContent="Далі";
-   check.onclick=nextWordExercise;
-   check.focus();
+   next.hidden=false;
+   if(ok)markModeCoverage(session.task,w.id);
+   if(ok)session.correct++;
+   session.n++;
+   bump(w.id,skill,ok);
  };
  check.onclick=go;
- inp.onkeydown=e=>{if(e.key==="Enter")go()};
+ inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(!e.repeat)go()}};
 }
 function renderWordExerciseSummary(){
  const names={meaning:"Значення",recall:"Написання"};
