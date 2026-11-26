@@ -92,7 +92,8 @@
     }
     if(changed&&!sessionStorage.getItem("catProgressSyncedReload")){
       sessionStorage.setItem("catProgressSyncedReload","1");
-      location.reload();
+      if(!document.querySelector("#answerInput")) location.reload();
+      else sessionStorage.removeItem("catProgressSyncedReload");
     }else{
       sessionStorage.removeItem("catProgressSyncedReload");
     }
