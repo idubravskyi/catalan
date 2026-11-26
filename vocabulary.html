@@ -236,7 +236,7 @@ const RICH={
  "tancar":{example:"Has de tancar la porta.",exampleUk:"Треба зачинити двері."}
 };
 
-function normalizeApostrophe(s){return String(s).replace(/'/g,"’")}
+function normalizeApostrophe(s){return String(s).trim().replace(/['‘’ʼ´`′]/g,"’").replace(/\s*’\s*/g,"’")}
 function getArticle(display){
  const s=normalizeApostrophe(display);
  if(/^l’/i.test(s))return"l’";
@@ -289,7 +289,10 @@ function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").
 function loose(s){return stripArticle(String(s)).toLocaleLowerCase("ca").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").replace(/[.,!?;:]/g,"").trim().replace(/\s+/g," ")}
 function strict(s){return stripArticle(String(s)).toLocaleLowerCase("ca").replace(/[’]/g,"'").replace(/[.,!?;:]/g,"").trim().replace(/\s+/g," ")}
 function average(id){const s=data.words[id];return SKILLS.reduce((a,k)=>a+(s[k]||0),0)/SKILLS.length}
-function needsReview(id){const s=data.words[id];return s.reviewPending===undefined?((s.errors||0)>0&&s.streak===0):s.reviewPending===true;}
+const WORD_REVIEW_MODES=["cards","meaning","recall","match"];
+function legacyReview(s){return s.reviewPending===undefined?((s.errors||0)>0&&s.streak===0):s.reviewPending===true;}
+function needsReview(id,task){const s=data.words[id];if(!s.reviewByMode){if(WORD_REVIEW_MODES.includes(task))return (s.errors||0)>0&&!data.modeCoverage[task].includes(id)||legacyReview(s);return legacyReview(s);}if(WORD_REVIEW_MODES.includes(task))return s.reviewByMode[task]===true;return WORD_REVIEW_MODES.some(k=>s.reviewByMode[k]===true);}
+function reviewForCurrentMode(id){return needsReview(id,mode);}
 function status(id){const s=data.words[id],a=average(id);if(needsReview(id))return"weak";if(a>=4)return"known";return"learning"}
 function due(id){return !data.words[id].next||data.words[id].next<=Date.now()}
 function baseScope(){
@@ -297,7 +300,7 @@ function baseScope(){
 }
 function scopeWords(){
  const base=baseScope();
- return weakOnly?base.filter(w=>status(w.id)==="weak"):base;
+ return weakOnly?base.filter(w=>reviewForCurrentMode(w.id)):base;
 }
 function topicProgress(topic){
  const words=WORDS.filter(w=>(selectedLevel==="all"||w.level===selectedLevel)&&(topic==="all"||w.topic===topic));
@@ -376,7 +379,7 @@ function updateTopics(){
 function refreshStats(){
  const base=baseScope(),scope=scopeWords();
  let known=0,learning=0,weak=0,dueN=0;
- base.forEach(w=>{const st=status(w.id);if(st==="known")known++;else if(st==="weak")weak++;else learning++;if(due(w.id))dueN++});
+ base.forEach(w=>{const st=status(w.id);if(reviewForCurrentMode(w.id))weak++;else if(st==="known")known++;else learning++;if(due(w.id))dueN++});
  document.getElementById("totalStat").textContent=scope.length;
  document.getElementById("knownStat").textContent=known;
  document.getElementById("learningStat").textContent=learning;
@@ -388,10 +391,12 @@ function refreshStats(){
  document.getElementById("dueStat").textContent=dueN;
  document.getElementById("scopeNote").textContent=(weakOnly?"Режим повторення · ":"")+scope.length+" слів у поточній вибірці";
 }
-function bump(id,skill,ok){
+function bump(id,skill,ok,task=mode){
  const wasKnown=status(id)==="known";
  const s=data.words[id];s.seen++;s.last=Date.now();
- s.reviewPending=!ok;
+ if(!s.reviewByMode){const pending=legacyReview(s);s.reviewByMode=Object.fromEntries(WORD_REVIEW_MODES.map(k=>[k,((s.errors||0)>0&&!data.modeCoverage[k].includes(id))||pending]));}
+ if(WORD_REVIEW_MODES.includes(task))s.reviewByMode[task]=!ok;
+ s.reviewPending=needsReview(id);
  window.CATALAN_ACTIVITY.recordWork(data,id,s.last);
  if(ok){s[skill]=Math.min(5,(s[skill]||0)+1);s.streak++;const a=average(id);const days=a>=4?7:a>=3?3:a>=2?1:0;s.next=Date.now()+days*86400000;}
  else{s.errors++;s.streak=0;s[skill]=Math.max(0,(s[skill]||0)-1);s.next=Date.now();}
@@ -450,7 +455,7 @@ function modeRender(){
  else if(["phrase-choice","phrase-write","phrase-build"].includes(mode))renderPhrasePractice(mode);
 }
 function selectMode(m){
- mode=m;dictPage=0;
+ mode=m;dictPage=0;cardIndex=0;refreshStats();
  if(["phrase-choice","phrase-write","phrase-build"].includes(m))phraseSeen.clear();
  document.querySelectorAll(".mode-card").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));
  modeRender();
@@ -582,7 +587,7 @@ function wireWordInput(w,answer,skill,isStrict){
 function renderWordExerciseSummary(){
  const names={meaning:"Значення",recall:"Написання"};
  panel().innerHTML='<div class="panel-head"><div><h2>'+names[learnSession.task]+' завершено</h2><span class="muted">Результат сеансу</span></div></div>'+
- '<div class="result-grid"><div class="result-box"><span class="muted">Правильно</span><b>'+learnSession.correct+' / '+learnSession.total+'</b></div><div class="result-box"><span class="muted">Для повторення</span><b>'+baseScope().filter(w=>status(w.id)==="weak").length+'</b></div><div class="result-box"><span class="muted">Засвоєно</span><b>'+baseScope().filter(w=>status(w.id)==="known").length+'</b></div></div>'+
+ '<div class="result-grid"><div class="result-box"><span class="muted">Правильно</span><b>'+learnSession.correct+' / '+learnSession.total+'</b></div><div class="result-box"><span class="muted">Для повторення</span><b>'+baseScope().filter(w=>reviewForCurrentMode(w.id)).length+'</b></div><div class="result-box"><span class="muted">Засвоєно</span><b>'+baseScope().filter(w=>status(w.id)==="known").length+'</b></div></div>'+
  '<div class="center-actions"><button class="btn green" id="againExercise">Повторити групу</button></div>';
  document.getElementById("againExercise").onclick=()=>startWordExercise(learnSession.task);
 }
@@ -798,7 +803,7 @@ levelSelect.onchange=()=>{selectedLevel=levelSelect.value;selectedTopic="";weakO
 topicSelect.onchange=()=>{selectedTopic=topicSelect.value;weakOnly=false;phraseSeen.clear();document.getElementById("weakBtn").textContent="Слова для повторення";cardIndex=0;dictPage=0;refreshStats();refreshModeProgress();modeRender()};
 document.getElementById("weakBtn").onclick=()=>{
  weakOnly=!weakOnly;
- if(weakOnly&&!baseScope().some(w=>status(w.id)==="weak")){weakOnly=false;alert("У цій вибірці поки немає слів для повторення.");return}
+ if(weakOnly&&!baseScope().some(w=>reviewForCurrentMode(w.id))){weakOnly=false;alert("У цій вибірці поки немає слів для повторення.");return}
  document.getElementById("weakBtn").textContent=weakOnly?"Показати всі слова":"Слова для повторення";
  cardIndex=0;dictPage=0;refreshStats();modeRender();
 };
@@ -814,7 +819,7 @@ const normalizedMode=requestedMode==="phrases"?"phrase-choice":requestedMode;
 
 if(params.get("review")==="1"){
   weakOnly=true;
-  if(baseScope().some(w=>status(w.id)==="weak")){
+  if(baseScope().some(w=>reviewForCurrentMode(w.id))){
     document.getElementById("weakBtn").textContent="Показати всі слова";
     cardIndex=0;
     dictPage=0;
