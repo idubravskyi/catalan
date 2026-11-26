@@ -448,7 +448,7 @@ function gInitWordFilter(){
 gRefreshTenseTasks();
 const G_ACTIVITY_TOTAL=G_TOPICS.filter(t=>!["present","past","future"].includes(t.id))
  .reduce((sum,t)=>sum+t.tasks.length,0)+Object.keys(G_VERBS).length*3*4*PERSONS.length;
-const G_REVIEW={id:"review",title:"Повторення",short:"вправи, у яких були помилки",subtitle:"Спочатку повертаємо вправи, де були помилки."};
+const G_REVIEW={id:"review",title:"Повторення",short:"усі незараховані вправи",subtitle:"Усі незараховані вправи; спочатку завдання з помилками."};
 let gs={mastered:{},stats:{},topic:"articles",indexes:{}};
 try{const x=JSON.parse(localStorage.getItem(G_STORE)||"null");if(x&&typeof x==="object")gs=Object.assign(gs,x)}catch(e){}
 const gParams=new URLSearchParams(location.search),gRequestedTopic=gParams.get("topic");
@@ -463,19 +463,19 @@ function gAll(){return G_TOPICS.flatMap(t=>t.tasks.map(z=>Object.assign({topicId
 function gStat(id){if(!gs.stats[id])gs.stats[id]={correct:0,wrong:0};return gs.stats[id]}
 function gWeak(t){const s=gStat(t.id);return s.wrong>0&&!gs.mastered[t.id]}
 function gProg(t){const d=t.tasks.filter(x=>gs.mastered[x.id]).length;return{done:d,total:t.tasks.length,pct:Math.round(d/t.tasks.length*100)}}
-function gReview(){return gAll().filter(gWeak)}
+function gReview(){return gAll().filter(t=>!gs.mastered[t.id]).sort((a,b)=>Number(gWeak(b))-Number(gWeak(a)))}
 function gTopic(){return gs.topic==="review"?G_REVIEW:G_TOPICS.find(t=>t.id===gs.topic)||G_TOPICS[0]}
 function gTasks(){return gs.topic==="review"?gReview():gTopic().tasks}
 function gIndex(){const a=gTasks();return a.length?Number(gs.indexes[gs.topic]||0)%a.length:0}
-function gTask(){return gTasks()[gIndex()]||null}
+function gTask(){const tasks=gTasks();return (gs.topic==="review"&&gTaskId?tasks.find(t=>t.id===gTaskId):null)||tasks[gIndex()]||null}
 function gType(t){return (t.stage?t.stage+" · ":"")+({choice:"Обери",fill:"Доповни",build:"Склади",write:"Напиши сам"})[t.type]}
-function gSummary(){const topics=G_TOPICS.filter(t=>gProg(t).done===t.tasks.length).length,all=gAll(),done=all.filter(t=>gs.mastered[t.id]).length,weak=all.filter(gWeak).length;ge("gTopicsDone").textContent=topics+" / "+G_TOPICS.length;ge("gTasksDone").textContent=done+" / "+all.length;ge("gWeakCount").textContent=weak;
+function gSummary(){const topics=G_TOPICS.filter(t=>gProg(t).done===t.tasks.length).length,all=gAll(),done=all.filter(t=>gs.mastered[t.id]).length,weak=gReview().length;ge("gTopicsDone").textContent=topics+" / "+G_TOPICS.length;ge("gTasksDone").textContent=done+" / "+all.length;ge("gWeakCount").textContent=weak;
  const reviewLink=ge("gReviewLink");
  reviewLink.classList.toggle("has-review-words",weak>0);
  if(weak>0)reviewLink.setAttribute("aria-description","Є вправи для повторення");
  else reviewLink.removeAttribute("aria-description");
 }
-function gRenderTopics(){const box=ge("gTopicGrid");box.innerHTML="";G_TOPICS.forEach(t=>{const p=gProg(t),b=document.createElement("button");b.className="g-topic"+(gs.topic===t.id?" active":"");b.type="button";b.innerHTML="<span class='g-topic-progress'>"+p.pct+"%</span><strong>"+t.title+"</strong><small>"+t.short+"</small>";b.onclick=()=>{gs.topic=t.id;gs.indexes[t.id]=0;gSave();gStart()};box.appendChild(b)});const weak=gAll().filter(gWeak).length,b=document.createElement("button");b.className="g-topic"+(gs.topic==="review"?" active":"");b.type="button";b.innerHTML="<span class='g-topic-progress'>"+weak+"</span><strong>Повторення</strong><small>вправи, у яких були помилки</small>";b.onclick=()=>{gs.topic="review";gs.indexes.review=0;gSave();gStart()};box.appendChild(b)}
+function gRenderTopics(){const box=ge("gTopicGrid");box.innerHTML="";G_TOPICS.forEach(t=>{const p=gProg(t),b=document.createElement("button");b.className="g-topic"+(gs.topic===t.id?" active":"");b.type="button";b.innerHTML="<span class='g-topic-progress'>"+p.pct+"%</span><strong>"+t.title+"</strong><small>"+t.short+"</small>";b.onclick=()=>{gs.topic=t.id;gs.indexes[t.id]=0;gSave();gStart()};box.appendChild(b)});const weak=gReview().length,b=document.createElement("button");b.className="g-topic"+(gs.topic==="review"?" active":"");b.type="button";b.innerHTML="<span class='g-topic-progress'>"+weak+"</span><strong>Повторення</strong><small>усі незараховані вправи</small>";b.onclick=()=>{gs.topic="review";gs.indexes.review=0;gSave();gStart()};box.appendChild(b)}
 function gRenderLevels(){
  const box=ge("gLevels");
  if(!box)return;
@@ -511,12 +511,13 @@ function gCheck(){const t=gTask();if(!t||gResolved)return;const u=gUser(t);if(!S
 function gNext(){
  const tasks=gTasks();
  const completedReview=gs.topic==="review"&&!tasks.some(task=>task.id===gTaskId);
- gs.indexes[gs.topic]=tasks.length?(gIndex()+(completedReview?0:1))%tasks.length:0;
+ const currentIndex=tasks.findIndex(t=>t.id===gTaskId);
+ gs.indexes[gs.topic]=gs.topic==="review"?(tasks.length?(currentIndex<0?0:(currentIndex+1)%tasks.length):0):(tasks.length?(gIndex()+1)%tasks.length:0);
  gSave();
  gTaskId="";
  gRender();
 }
-function gRender(){ge("gWordFilter").hidden=gs.topic==="accent-diacritic";gRenderTopics();gTheory();gRenderLevels();if(gs.topic==="review"){const w=gAll().filter(gWeak).length;ge("gTopicSubtitle").textContent=w?"Вправ для повторення: "+w:"Немає вправ для повторення."}gRenderTask();gSummary()}
+function gRender(){ge("gWordFilter").hidden=gs.topic==="accent-diacritic";gRenderTopics();gTheory();gRenderLevels();if(gs.topic==="review"){const w=gReview().length;ge("gTopicSubtitle").textContent=w?"Вправ для повторення: "+w:"Немає вправ для повторення."}gRenderTask();gSummary()}
 function gStart(){gTaskId="";gRender()}
 ge("gWordLookup").onsubmit=event=>{
  event.preventDefault();
