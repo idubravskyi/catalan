@@ -289,7 +289,8 @@ function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").
 function loose(s){return stripArticle(String(s)).toLocaleLowerCase("ca").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").replace(/[.,!?;:]/g,"").trim().replace(/\s+/g," ")}
 function strict(s){return stripArticle(String(s)).toLocaleLowerCase("ca").replace(/[’]/g,"'").replace(/[.,!?;:]/g,"").trim().replace(/\s+/g," ")}
 function average(id){const s=data.words[id];return SKILLS.reduce((a,k)=>a+(s[k]||0),0)/SKILLS.length}
-function status(id){const s=data.words[id],a=average(id);if((s.errors||0)>0&&(s.streak===0||a<3.5))return"weak";if(a>=4)return"known";return"learning"}
+function needsReview(id){const s=data.words[id];return s.reviewPending===undefined?((s.errors||0)>0&&s.streak===0):s.reviewPending===true;}
+function status(id){const s=data.words[id],a=average(id);if(needsReview(id))return"weak";if(a>=4)return"known";return"learning"}
 function due(id){return !data.words[id].next||data.words[id].next<=Date.now()}
 function baseScope(){
  return WORDS.filter(w=>(selectedLevel==="all"||w.level===selectedLevel)&&(selectedTopic==="all"||w.topic===selectedTopic));
@@ -390,6 +391,7 @@ function refreshStats(){
 function bump(id,skill,ok){
  const wasKnown=status(id)==="known";
  const s=data.words[id];s.seen++;s.last=Date.now();
+ s.reviewPending=!ok;
  window.CATALAN_ACTIVITY.recordWork(data,id,s.last);
  if(ok){s[skill]=Math.min(5,(s[skill]||0)+1);s.streak++;const a=average(id);const days=a>=4?7:a>=3?3:a>=2?1:0;s.next=Date.now()+days*86400000;}
  else{s.errors++;s.streak=0;s[skill]=Math.max(0,(s[skill]||0)-1);s.next=Date.now();}
@@ -471,7 +473,7 @@ function renderCards(){
  document.getElementById("nextCard").onclick=()=>{data.words[w.id].seen=Math.max(1,data.words[w.id].seen||0);window.CATALAN_ACTIVITY.recordWork(data,w.id);save();cardIndex=(cardIndex+1)%list.length;renderCards()};
  document.getElementById("randomCard").onclick=()=>{cardIndex=Math.floor(Math.random()*list.length);renderCards()};
  document.getElementById("speakCard").onclick=()=>speak(w.display);
- document.getElementById("knowCard").onclick=()=>{markModeCoverage("cards",w.id);bump(w.id,"meaning",true);cardIndex=(cardIndex+1)%list.length;renderCards()};
+ document.getElementById("knowCard").onclick=()=>{markModeCoverage("cards",w.id);bump(w.id,"meaning",true);cardIndex=weakOnly?cardIndex:(cardIndex+1)%list.length;renderCards()};
  document.getElementById("stillLearning").onclick=()=>{bump(w.id,"meaning",false);cardIndex=(cardIndex+1)%list.length;renderCards()};
 }
 function renderEmpty(){
@@ -489,6 +491,7 @@ function chooseWordForExercise(){
  if(!pool.length)return null;
  const unused=pool.filter(w=>!learnSession.used.has(w.id));
  if(unused.length)pool=unused;
+ else if(weakOnly)return null;
  else learnSession.used.clear();
  const duePool=pool.filter(w=>due(w.id));
  if(duePool.length)pool=duePool;
@@ -505,7 +508,7 @@ function startWordExercise(type){
 function nextWordExercise(){
  if(learnSession.n>=learnSession.total){renderWordExerciseSummary();return}
  const w=chooseWordForExercise();
- if(!w){renderEmpty();return}
+ if(!w){renderWordExerciseSummary();return}
  learnSession.current=w;learnSession.locked=false;
  renderWordExercise();
 }
@@ -587,7 +590,7 @@ function renderWordExerciseSummary(){
 function startMatch(){
  const pool=scopeWords();if(!pool.length){renderEmpty();return}
  const done=new Set(data.modeCoverage.match||[]),pending=pool.filter(w=>!done.has(w.id));
- const selected=pending.length?sample(pending,6):sample(pool,6),tiles=shuffle(selected.flatMap(w=>[{id:w.id,t:"ca",text:w.display},{id:w.id,t:"uk",text:w.uk}]));
+ const selected=weakOnly?sample(pool,6):(pending.length?sample(pending,6):sample(pool,6)),tiles=shuffle(selected.flatMap(w=>[{id:w.id,t:"ca",text:w.display},{id:w.id,t:"uk",text:w.uk}]));
  matchState={tiles,selected:null,matched:new Set(),mistakes:0};renderMatch();
 }
 function renderMatch(){
