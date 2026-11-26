@@ -557,7 +557,11 @@ function wireWordInput(w,answer,skill,isStrict){
    bump(w.id,skill,ok);
    if(ok)learnSession.correct++;
    learnSession.n++;
-   setTimeout(nextWordExercise,700);
+   inp.readOnly=true;
+   document.getElementById("hintBtn").disabled=true;
+   check.textContent="Далі";
+   check.onclick=nextWordExercise;
+   check.focus();
  };
  check.onclick=go;
  inp.onkeydown=e=>{if(e.key==="Enter")go()};
