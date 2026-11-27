@@ -37,7 +37,7 @@
 <script src="assets/profile.js"></script>
 <script src="assets/progress-sync.js"></script>
 <link rel="stylesheet" href="assets/activity-calendar.css?v=5">
-<script src="assets/activity-calendar.js?v=5"></script>
+<script src="assets/activity-calendar.js?v=6"></script>
 </head>
 <body>
 <header class="study-word-header">
@@ -109,7 +109,7 @@
       <strong class="activity-period" data-activity-period aria-live="polite"></strong>
       <button type="button" data-activity-next aria-label="Наступний період">→</button>
     </div>
-    <p class="muted">Скільки різних слів опрацьовано за вибраний період. Слова для повторення враховуються лише в обсязі роботи.</p>
+    <p class="muted">Скільки різних слів опрацьовано за вибраний період. Зараховано — опрацьовані за цей період слова, для яких зараз пройдено всі чотири словникові вправи.</p>
     <p class="activity-chart-detail" data-activity-detail aria-live="polite"></p>
     <div class="activity-chart" data-activity-chart></div>
   </section>
@@ -167,7 +167,7 @@ document.getElementById("recentPhrases").innerHTML=recent.length?recent.map(r=>
 window.CATALAN_ACTIVITY.seedVocabulary(wordData,phraseRecords);
 const wordExerciseCoverage=["cards","meaning","recall","match"].map(mode=>new Set(wordData.modeCoverage?.[mode]||[]));
 function isFullyStudied(id){
- return status(id)==="known"&&wordExerciseCoverage.every(coverage=>coverage.has(id));
+ return wordExerciseCoverage.every(coverage=>coverage.has(id));
 }
 window.CATALAN_ACTIVITY.mount(document.getElementById("activityCalendar"),wordData,WORDS.length,"слів",isFullyStudied);
 </script>
