@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Catalan · Прогрес</title>
 <link rel="stylesheet" href="assets/styles.css?v=20261122-homefix1">
+<script src="assets/energy-vocabulary.js?v=20261127-energy"></script>
 <script src="assets/vocab-level1.js"></script>
 <script src="assets/vocab-level2.js"></script>
 <script src="assets/vocab-level3.js"></script>
@@ -135,6 +136,9 @@ function state(id){return wordData.words[id]||{meaning:0,recall:0,seen:0,errors:
 function avg(id){const s=state(id);return SKILLS.reduce((a,k)=>a+(s[k]||0),0)/SKILLS.length}
 function status(id){const s=state(id),a=avg(id);if((s.errors||0)>0&&(s.streak===0||a<3.5))return"review";if(a>=4)return"known";return"learning"}
 
+const ENERGY_ADDITIONS=window.CATALAN_ENERGY_WORDS||[];
+WORDS.push(...ENERGY_ADDITIONS);
+RAW_LEVELS.push({id:"medi",label:"Medi · Меді",items:ENERGY_ADDITIONS.map(w=>[w.display,w.uk,w.pos,w.topic])});
 const known=WORDS.filter(w=>status(w.id)==="known").length;
 const review=WORDS.filter(w=>status(w.id)==="review").length;
 document.getElementById("knownWords").textContent=known+" / "+WORDS.length;

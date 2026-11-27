@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Catalan · Study words</title>
 <link rel="stylesheet" href="assets/styles.css?v=20261122-filterrow4">
+<script src="assets/energy-vocabulary.js?v=20261127-energy"></script>
 <script src="assets/vocab-level1.js"></script>
 <script src="assets/vocab-level2.js"></script>
 <script src="assets/vocab-level3.js"></script>
@@ -189,7 +190,8 @@
         <option value="level2">Level 2 · 250</option>
         <option value="level3">Level 3 · 250</option>
         <option value="level4">Level 4 · 250</option>
-        <option value="all">Усі рівні · 1030</option>
+        <option value="medi">Medi · Енергія · 48</option>
+        <option value="all">Усі рівні · 1108</option>
       </select>
     </label>
     <label style="min-width:0!important;margin:0!important">Тема
@@ -257,6 +259,9 @@ const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>{
  return {id:"v"+String(wordId).padStart(4,"0"),display,word,uk:row[1],pos:row[2],topic:row[3],level:row[3]==="L’accent diacrític"?"level1":level.id,levelLabel:row[3]==="L’accent diacrític"?"Level 1":level.label,article:getArticle(display),rich};
 }));
 
+const ENERGY_ADDITIONS=window.CATALAN_ENERGY_WORDS||[];
+WORDS.push(...ENERGY_ADDITIONS);
+RAW_LEVELS.push({id:"medi",label:"Medi · Меді",items:ENERGY_ADDITIONS.map(w=>[w.display,w.uk,w.pos,w.topic])});
 const STORE="catVocabularyAdaptiveV3:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 const SKILLS=["meaning","recall"];
 const SKILL_LABEL={meaning:"Meaning",recall:"Recall"};
@@ -625,6 +630,7 @@ function renderMatchDone(){
  document.getElementById("againMatch").onclick=startMatch;
 }
 
+PHRASE_BLOCKS.push(...(window.CATALAN_ENERGY_PHRASES||[]));
 const ALL_PHRASES=PHRASE_BLOCKS.flatMap(b=>b.phrases.map(p=>({
  ca:p.ca,uk:p.uk,level:b.level,blockId:b.id,blockTitle:b.title
 })));
@@ -816,6 +822,8 @@ document.getElementById("weakBtn").onclick=()=>{
 };
 document.getElementById("resetAll").onclick=()=>{if(confirm("Скинути весь локальний прогрес Study words на цьому пристрої?")){localStorage.removeItem(STORE);localStorage.removeItem(PHRASE_RECORD_KEY);location.reload()}};
 
+const energyLink=new URLSearchParams(location.search);
+if(energyLink.get("level")==="medi"){selectedLevel="medi";selectedTopic="L’energia · Енергія";}
 levelSelect.value=selectedLevel;
 updateTopics();
 refreshStats();

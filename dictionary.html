@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Catalan · Словник</title>
 <link rel="stylesheet" href="assets/styles.css?v=20261122-homefix1">
+<script src="assets/energy-vocabulary.js?v=20261127-energy"></script>
 <script src="assets/vocab-level1.js"></script>
 <script src="assets/vocab-level2.js"></script>
 <script src="assets/vocab-level3.js"></script>
@@ -80,7 +81,8 @@
         <option value="level2">Level 2 · 250</option>
         <option value="level3">Level 3 · 250</option>
         <option value="level4">Level 4 · 250</option>
-        <option value="all">Усі рівні · 1030</option>
+        <option value="medi">Medi · Енергія · 48</option>
+        <option value="all">Усі рівні · 1078</option>
       </select>
     </label>
     <label>Тема
@@ -126,6 +128,9 @@ const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>({
  id:"v"+String(++n).padStart(4,"0"),
  display:row[0],uk:row[1],pos:row[2],topic:row[3],level:row[3]==="L’accent diacrític"?"level1":level.id,levelLabel:row[3]==="L’accent diacrític"?"Level 1":level.label
 })));
+const ENERGY_ADDITIONS=window.CATALAN_ENERGY_WORDS||[];
+WORDS.push(...ENERGY_ADDITIONS);
+RAW_LEVELS.push({id:"medi",label:"Medi · Меді",items:ENERGY_ADDITIONS.map(w=>[w.display,w.uk,w.pos,w.topic])});
 const STORE="catVocabularyAdaptiveV3:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 const PHRASE_STORE="catVocabularyPracticeV1:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 const SKILLS=["meaning","recall"];
