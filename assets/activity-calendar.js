@@ -70,7 +70,7 @@
 
     const unique=new Set();
     for(const {items} of bins)for(const id of items)unique.add(id);
-    const credited=bins.reduce((sum,bin)=>sum+bin.credited,0);
+    const credited=isCompleted?[...unique].filter(isCompleted).length:bins.reduce((sum,bin)=>sum+bin.credited,0);
     const best=Math.max(1,...bins.map(({items})=>items.size));
     const summary=total>0
       ?"Опрацьовано "+unique.size+" із "+total+" "+unit+" · "+percent.format(unique.size/total)+" від загального обсягу. Зараховано: "+credited+"."
