@@ -372,7 +372,7 @@ function updateTopics(){
  const pool=WORDS.filter(w=>selectedLevel==="all"||w.level===selectedLevel);
  const topics=[...new Set(pool.map(w=>w.topic))];
  if(topics.length===1)selectedTopic=topics[0];
- else if(!selectedTopic||(!topics.includes(selectedTopic)&&selectedTopic!=="all"))selectedTopic=topics[0]||"all";
+ else if(!selectedTopic||(!topics.includes(selectedTopic)&&selectedTopic!=="all"))selectedTopic=topics.find(t=>topicProgress(t)<100)||topics[0]||"all";
  topicSelect.innerHTML=
    (topics.length>1?'<option value="all">Усі теми · '+topicProgress("all")+'%</option>':'')+
    topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+' · '+topicProgress(t)+'%</option>').join("");
