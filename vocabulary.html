@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="assets/styles.css?v=20261122-filterrow4">
 <script src="assets/energy-vocabulary.js?v=20261127-energy"></script>
 <script src="assets/vocab-level1.js"></script>
+<script src="assets/grammar-diacritic.js"></script>
+<script src="assets/grammar-orthography.js"></script>
 <script src="assets/vocab-level2.js"></script>
 <script src="assets/vocab-level3.js"></script>
 <script src="assets/vocab-level4.js"></script>
@@ -260,6 +262,7 @@ const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>{
 }));
 
 const ENERGY_ADDITIONS=window.CATALAN_ENERGY_WORDS||[];
+WORDS.splice(WORDS.findIndex(w=>w.topic==="L’accent diacrític")+WORDS.filter(w=>w.topic==="L’accent diacrític").length,0,...window.CATALAN_ORTHO_WORDS);
 WORDS.push(...ENERGY_ADDITIONS);
 RAW_LEVELS.push({id:"medi",label:"Medi · Меді",items:ENERGY_ADDITIONS.map(w=>[w.display,w.uk,w.pos,w.topic])});
 const STORE="catVocabularyAdaptiveV3:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
@@ -573,7 +576,7 @@ function wireWordInput(w,answer,skill,isStrict){
  const go=()=>{
    if(session.locked)return;
    session.locked=true;
-   const compare=(isStrict||w.topic==="L’accent diacrític")?strict:loose;
+   const compare=(isStrict||["L’accent diacrític","Els diftongs","La dièresi"].includes(w.topic))?strict:loose;
    const ok=compare(inp.value)===compare(answer);
    fb.textContent=(ok?"Правильно: ":"Правильна відповідь: ")+w.display;
    fb.className="feedback-v2 "+(ok?"ok":"bad");
