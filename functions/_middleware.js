@@ -87,6 +87,8 @@ async function signIn(request, url, key, credentials) {
 
 export async function onRequest({request, env, next}) {
   const url = new URL(request.url);
+  // The shared endpoint handles its own bearer authentication and CORS.
+  if (url.pathname === "/api/shared-progress") return next();
   // Learning pages and static assets do not require a session.
   // Keep shared progress behind authentication.
   if (!url.pathname.startsWith("/api/") && url.pathname !== "/__login") {

@@ -111,7 +111,7 @@
 }
 </style>
 <script src="assets/profile.js"></script>
-<script src="assets/progress-sync.js"></script>
+<script src="assets/progress-sync.js?v=shared20261129"></script>
 <script src="assets/activity-calendar.js?v=4"></script>
 <script src="assets/grammar-diacritic.js"></script>
 <script src="assets/grammar-orthography.js"></script>
@@ -220,6 +220,8 @@
 
 
 <script id="grammar-v2-script">
+(async function(){await window.CATALAN_SYNC_READY;
+
 if("scrollRestoration" in history) history.scrollRestoration="manual";
 window.addEventListener("load",()=>window.scrollTo(0,0));
 const G_STORE="catGrammarBasicsV2:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
@@ -534,6 +536,8 @@ ge("gWordLookup").onsubmit=event=>{
 };
 ge("gLookupInput").addEventListener("input",()=>{ge("gLookupResult").textContent=""});
 gInitWordFilter();ge("gHint").onclick=gShowHint;ge("gReveal").onclick=gRevealAnswer;ge("gCheck").onclick=gCheck;ge("gNext").onclick=gNext;ge("gReset").onclick=()=>{if(confirm("Скинути весь прогрес граматики на цьому пристрої?")){gs={mastered:{},stats:{},topic:"articles",indexes:{},activityDays:null};gSave();gTaskId="";gRender()}};gRender();
+
+})();
 </script>
 </body>
 </html>

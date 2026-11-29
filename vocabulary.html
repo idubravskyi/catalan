@@ -145,7 +145,7 @@
 @media(min-width:900px) and (orientation:landscape){.panel{min-height:560px}}
 </style>
 <script src="assets/profile.js"></script>
-<script src="assets/progress-sync.js?v=20261126-answer"></script>
+<script src="assets/progress-sync.js?v=shared20261129"></script>
 <script src="assets/activity-calendar.js?v=4"></script>
 </head>
 <body>
@@ -219,6 +219,8 @@
 </main>
 
 <script>
+(async function(){await window.CATALAN_SYNC_READY;
+
 const RAW_LEVELS=[
  {id:"level1",label:"Level 1",items:window.CATALAN_VOCAB_LEVEL1||[]},
  {id:"level2",label:"Level 2",items:window.CATALAN_VOCAB_LEVEL2||[]},
@@ -848,6 +850,8 @@ if(params.get("review")==="1"){
 }
 
 if(["phrase-choice","phrase-write","phrase-build","meaning","recall","match"].includes(normalizedMode)) selectMode(normalizedMode); else renderCards();
+
+})();
 </script>
 </body>
 </html>

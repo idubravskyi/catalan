@@ -1,4 +1,6 @@
 (function(){
+if(location.hostname!=="idubravskyi.github.io"){
+(function(){
   const PROFILE=(window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get)?window.CATALAN_PROFILE.get():"student";
   const KEYS=[
     "catVocabularyAdaptiveV3:"+PROFILE,
@@ -102,4 +104,47 @@
   window.CATALAN_PROGRESS_SYNC={profile:PROFILE,keys:KEYS,sync:initialSync};
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",initialSync,{once:true});
   else initialSync();
+})();
+return;}
+const PROFILE=window.CATALAN_PROFILE?.get()||"student", KEYS=["catVocabularyAdaptiveV3","catVocabularyPracticeV1","catGrammarBasicsV2"].map(x=>x+":"+PROFILE);
+const TOKEN_KEY="catSharedSyncTokenV1", token=localStorage.getItem(TOKEN_KEY);
+const endpoint="https://catalan-study.pages.dev/api/shared-progress";
+const nativeSet=Storage.prototype.setItem;
+function union(a,b){return [...new Set([...(a||[]),...(b||[])])];}
+function merge(k,a,b){
+if(!a)return b;if(!b)return a;
+if(k.startsWith("catVocabularyPracticeV1:")){const m=new Map();for(const x of [...a,...b])m.set(JSON.stringify([x.timestamp,x.mode,x.phraseCa,x.answer,x.correct]),x);return [...m.values()].sort((x,y)=>(x.timestamp||0)-(y.timestamp||0));}
+const z={...a,...b};z.activityDays={...a.activityDays,...b.activityDays};z.activityWork={};for(const day of union(Object.keys(a.activityWork||{}),Object.keys(b.activityWork||{})))z.activityWork[day]=union(a.activityWork?.[day],b.activityWork?.[day]);
+z.activityCompletion={...a.activityCompletion};for(const [id,v] of Object.entries(b.activityCompletion||{})){if(Math.abs(v)>=Math.abs(z.activityCompletion[id]||0))z.activityCompletion[id]=v;}
+if(k.startsWith("catVocabularyAdaptiveV3:")){z.words={...a.words};for(const [id,w] of Object.entries(b.words||{})){if(!z.words[id]||(w.last||0)>=(z.words[id].last||0))z.words[id]=w;}z.modeCoverage={};for(const mode of union(Object.keys(a.modeCoverage||{}),Object.keys(b.modeCoverage||{})))z.modeCoverage[mode]=union(a.modeCoverage?.[mode],b.modeCoverage?.[mode]);}
+else{z.mastered={...a.mastered,...b.mastered};z.stats={...a.stats};for(const [id,s] of Object.entries(b.stats||{})){const p=z.stats[id]||{};z.stats[id]={...p,...s,correct:Math.max(p.correct||0,s.correct||0),wrong:Math.max(p.wrong||0,s.wrong||0)};}for(const [id,t] of Object.entries(z.activityCompletion)){if(t>0)z.mastered[id]=true;else if(t<0)delete z.mastered[id];}}
+return z;
+}
+let busy=false, timers={},dirty=new Set(), label, activeExercise=/\/(vocabulary|grammar)(\.html)?$/.test(location.pathname);
+function status(msg){if(label)label.textContent=msg;}
+function url(k){return endpoint+"?profile="+encodeURIComponent(PROFILE)+"&key="+encodeURIComponent(k);}
+async function request(k,value){const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),8000);try{const r=await fetch(url(k),{method:value===undefined?"GET":"PUT",headers:{"Authorization":"Bearer "+token,...(value===undefined?{}:{"Content-Type":"application/json"})},body:value,signal:ctrl.signal,cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return (await r.json()).value;}finally{clearTimeout(timeout);}}
+function merged(k,a,b){return JSON.stringify(merge(k,a?JSON.parse(a):null,b?JSON.parse(b):null));}
+async function sync(initial=false){
+if(!token||busy)return false;busy=true;let changed=false;
+try{status("Синхронізація…");for(const k of KEYS){
+const before=localStorage.getItem(k);
+const remote=await request(k);
+const local=localStorage.getItem(k);
+const combined=local!==null&&remote!==null?merged(k,remote,local):local??remote;
+if(combined===null)continue;
+const stored=combined!==remote?await request(k,combined):remote;
+const latest=localStorage.getItem(k);
+const finalValue=latest!==local&&latest!==null?merged(k,stored,latest):stored;
+if(finalValue!==latest&&(!activeExercise||initial)){nativeSet.call(localStorage,k,finalValue);changed=true;}
+if(latest!==local||activeExercise&&!initial&&finalValue!==latest){dirty.add(k);}else dirty.delete(k);
+}status("Прогрес синхронізовано");return changed;
+}catch(e){status("Прогрес локально · сервер недоступний");return false;}finally{busy=false;}
+}
+Storage.prototype.setItem=function(k,v){nativeSet.call(this,k,v);if(this===localStorage&&KEYS.includes(String(k))){dirty.add(String(k));clearTimeout(timers[k]);timers[k]=setTimeout(()=>sync(false),350);}};
+function ui(){const box=document.createElement("div");box.style.cssText="padding:8px 16px;text-align:center;font:13px system-ui;background:#eef2ff;color:#243c78";label=document.createElement("span");box.append(label);const button=document.createElement("button");button.textContent=token?"Оновити прогрес":"Підключити синхронізацію";button.style.cssText="margin-left:10px;padding:5px 12px";button.onclick=()=>{if(token){if(activeExercise){location.reload();}else sync(true).then(ch=>{if(ch)location.reload();});}else location.href="sync.html";};box.append(button);document.body.prepend(box);status(token?"Підключення до бази…":"Синхронізація не підключена");}
+window.CATALAN_PROGRESS_SYNC={profile:PROFILE,keys:KEYS,sync:()=>sync(true)};
+window.CATALAN_SYNC_READY=sync(true);
+document.addEventListener("DOMContentLoaded",()=>{ui();window.CATALAN_SYNC_READY.then(()=>{if(token)status("Синхронізація підключена · перевіряється автоматично");});});
+if(token)setInterval(()=>{if(!activeExercise||dirty.size)sync(false).then(ch=>{if(ch&&!activeExercise)location.reload();});},15000);
 })();
