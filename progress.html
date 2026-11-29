@@ -141,7 +141,9 @@ function status(id){const s=state(id),a=avg(id);if((s.errors||0)>0&&(s.streak===
 const ENERGY_ADDITIONS=window.CATALAN_ENERGY_WORDS||[];
 WORDS.push(...ENERGY_ADDITIONS);
 RAW_LEVELS.push({id:"medi",label:"Medi · Меді",items:ENERGY_ADDITIONS.map(w=>[w.display,w.uk,w.pos,w.topic])});
-const known=WORDS.filter(w=>status(w.id)==="known").length;
+const wordExerciseCoverage=["cards","meaning","recall","match"].map(mode=>new Set(wordData.modeCoverage?.[mode]||[]));
+function isFullyStudied(id){return wordExerciseCoverage.every(coverage=>coverage.has(id));}
+const known=WORDS.filter(w=>isFullyStudied(w.id)).length;
 const review=WORDS.filter(w=>status(w.id)==="review").length;
 document.getElementById("knownWords").textContent=known+" / "+WORDS.length;
 document.getElementById("reviewWords").textContent=review;
@@ -150,7 +152,7 @@ const good=phraseRecords.filter(r=>r.correct).length;
 document.getElementById("phraseAccuracy").textContent=phraseRecords.length?Math.round(good/phraseRecords.length*100)+"%":"—";
 
 document.getElementById("levels").innerHTML=RAW_LEVELS.map(l=>{
- const items=WORDS.filter(w=>w.level===l.id),k=items.filter(w=>status(w.id)==="known").length,r=items.filter(w=>status(w.id)==="review").length;
+ const items=WORDS.filter(w=>w.level===l.id),k=items.filter(w=>isFullyStudied(w.id)).length,r=items.filter(w=>status(w.id)==="review").length;
  const pct=Math.round(k/items.length*100);
  return '<div class="level-row"><div><strong>'+l.label+'</strong><div class="muted">'+k+' / '+items.length+' Known · '+r+' Review</div></div><div class="level-bar"><span style="width:'+pct+'%"></span></div><strong>'+pct+'%</strong></div>';
 }).join("");
@@ -171,10 +173,6 @@ document.getElementById("recentPhrases").innerHTML=recent.length?recent.map(r=>
  '<tr><td><strong>'+esc(r.phraseCa)+'</strong></td><td>'+esc(r.phraseUk)+'</td><td>'+esc(r.mode||"—")+'</td><td><span class="badge '+(r.correct?"ok":"bad")+'">'+(r.correct?"Правильно":"Повторити")+'</span></td></tr>'
 ).join(""):'<tr><td colspan="4" class="muted">Практики фраз ще не було.</td></tr>';
 window.CATALAN_ACTIVITY.seedVocabulary(wordData,phraseRecords);
-const wordExerciseCoverage=["cards","meaning","recall","match"].map(mode=>new Set(wordData.modeCoverage?.[mode]||[]));
-function isFullyStudied(id){
- return wordExerciseCoverage.every(coverage=>coverage.has(id));
-}
 window.CATALAN_ACTIVITY.mount(document.getElementById("activityCalendar"),wordData,WORDS.length,"слів",isFullyStudied);
 
 })();
