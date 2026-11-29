@@ -145,6 +145,6 @@ Storage.prototype.setItem=function(k,v){nativeSet.call(this,k,v);if(this===local
 function ui(){const box=document.createElement("div");box.style.cssText="padding:8px 16px;text-align:center;font:13px system-ui;background:#eef2ff;color:#243c78";label=document.createElement("span");box.append(label);const button=document.createElement("button");button.textContent=token?"Оновити прогрес":"Підключити синхронізацію";button.style.cssText="margin-left:10px;padding:5px 12px";button.onclick=()=>{if(token){if(activeExercise){location.reload();}else sync(true).then(ch=>{if(ch)location.reload();});}else location.href="sync.html";};box.append(button);document.body.prepend(box);status(lastStatus);}
 window.CATALAN_PROGRESS_SYNC={profile:PROFILE,keys:KEYS,sync:()=>sync(true)};
 window.CATALAN_SYNC_READY=sync(true);
-document.addEventListener("DOMContentLoaded",ui);
+// Sync is automatic; no toolbar is displayed.
 if(token)setInterval(()=>{if(!activeExercise||dirty.size)sync(false).then(ch=>{if(ch&&!activeExercise)location.reload();});},15000);
 })();
