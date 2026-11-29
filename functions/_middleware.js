@@ -87,6 +87,16 @@ async function signIn(request, url, key, credentials) {
 
 export async function onRequest({request, env, next}) {
   const url = new URL(request.url);
+  // Learning pages and static assets do not require a session.
+  // Keep shared progress behind authentication.
+  if (!url.pathname.startsWith("/api/") && url.pathname !== "/__login") {
+    const response = await next();
+    const headers = new Headers(response.headers);
+    headers.set("X-Robots-Tag", "noindex");
+    headers.set("Cache-Control", "no-cache");
+    return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
+  }
+  if (url.pathname === "/__login" && request.method === "GET") return loginPage();
   const {FAMILY_USERNAME, FAMILY_PASSWORD, FAMILY_SESSION_KEY} = env;
   if (!FAMILY_USERNAME || !FAMILY_PASSWORD || !FAMILY_SESSION_KEY) return apiError("sign_in_unavailable", 503);
 
