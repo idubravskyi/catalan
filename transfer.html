@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Перенесення прогресу</title><link rel="stylesheet" href="assets/styles.css"><style>main{max-width:700px;margin:24px auto;padding:16px}button,input{font:inherit;margin:8px 0;min-height:44px}button{padding:8px 16px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><main><a href="index.html">← Головна</a><h1>Перенесення прогресу</h1><p>Файл містить особистий прогрес. Не публікуйте його в GitHub.</p><button id="local">Зберегти локальний прогрес</button><section id="cloud" hidden><p>Для експорту з бази потрібно <a href="/__login">увійти</a> в Cloudflare.</p><button id="remote">Завантажити прогрес з бази</button></section><h2>Імпорт на цей пристрій</h2><p>Існуючі записи не перезаписуються. Імпортуйте перед початком вправ.</p><input type="file" id="file" accept=".json,application/json"><button id="import">Імпортувати</button><pre id="status" role="status"></pre></main><script>
+(function(){
+const profiles=["student","guest"], types=["catVocabularyAdaptiveV3","catVocabularyPracticeV1","catGrammarBasicsV2"];
+const keys=profiles.flatMap(function(p){return types.map(function(t){return t+":"+p;});});
+const out=document.getElementById("status");
+const cloud=location.hostname==="catalan-study.pages.dev";
+document.getElementById("cloud").hidden=!cloud;
+function download(records,source){
+if(!Object.keys(records).length)throw Error("Немає записів для експорту.");
+const blob=new Blob([JSON.stringify({version:1,source:source,records:records},null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob), a=document.createElement("a");a.href=url;a.download="catalan-progress-"+source+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},30000);
+out.textContent="Експортовано записів: "+Object.keys(records).length;
+}
+document.getElementById("local").onclick=function(){try{const records={};keys.forEach(function(k){const v=localStorage.getItem(k);if(v!==null)records[k]=v;});download(records,"local");}catch(e){out.textContent=e.message;}};
+document.getElementById("remote").onclick=async function(){try{const records={};for(const k of keys){const p=k.split(":")[1];const r=await fetch("/api/progress?profile="+encodeURIComponent(p)+"&store_key="+encodeURIComponent(k),{cache:"no-store"});if(!r.ok)throw Error("Не вдалося отримати повну копію бази: HTTP "+r.status+". Увійдіть і повторіть.");const d=await r.json();if(d.found){if(typeof d.value!=="string")throw Error("Некоректний запис");JSON.parse(d.value);records[k]=d.value;}}download(records,"cloud");}catch(e){out.textContent=e.message;}};
+document.getElementById("import").onclick=async function(){try{const f=document.getElementById("file").files[0];if(!f)throw Error("Виберіть файл.");if(f.size>10000000)throw Error("Файл завеликий.");const d=JSON.parse(await f.text());if(d.version!==1||!d.records||typeof d.records!=="object"||Array.isArray(d.records))throw Error("Невідомий формат.");const entries=Object.entries(d.records);if(!entries.length)throw Error("Порожній файл.");for(const [k,v] of entries){if(!keys.includes(k)||typeof v!=="string"||v.length>500000)throw Error("Некоректний запис");const parsed=JSON.parse(v);if(!parsed||typeof parsed!=="object"||(k.startsWith("catVocabularyPracticeV1:")?!Array.isArray(parsed):Array.isArray(parsed)))throw Error("Некоректний формат прогресу");}
+let added=0, same=0, conflicts=[];for(const [k,v] of entries){const existing=localStorage.getItem(k);if(existing===v){same++;continue;}if(existing!==null){conflicts.push(k);continue;}localStorage.setItem(k,v);added++;}out.textContent="Імпортовано: "+added+". Уже існують: "+same+". Конфлікти (не змінено): "+conflicts.length+(conflicts.length?"\n"+conflicts.join("\n"):"");}catch(e){out.textContent=e.message;}};
+})();
+</script></body></html>
