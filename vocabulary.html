@@ -44,6 +44,10 @@
 }
 .filter-bar{display:flex!important;flex-direction:row!important;align-items:flex-end!important;gap:12px!important;margin-bottom:14px}.filter-bar>label{flex:1 1 0!important;min-width:0!important}.filter-bar>label+label{flex:2 1 0!important}
 .filter-bar label{margin:0;display:grid;grid-template-rows:auto 52px;gap:6px;min-width:0}.filter-bar select{width:100%;height:52px;min-width:0;margin:0}
+.topic-reset-slot{align-self:end}
+.topic-reset-btn{width:52px;height:52px;min-width:52px;padding:0;border:1px solid var(--line);border-radius:12px;background:#fff;color:#596579;font-size:1.45rem;font-weight:800;display:grid;place-items:center;cursor:pointer}
+.topic-reset-btn:hover{border-color:#c7a1a1;background:#fff5f5;color:#9a3131}
+.topic-reset-btn:disabled{opacity:.4;cursor:not-allowed;background:#f6f7fa;color:#98a0af}
 .mode-grid-v2{
   display:grid;
   grid-template-columns:repeat(7,minmax(120px,1fr));
@@ -184,7 +188,7 @@
   </section>
   </div>
 
-  <section class="card filter-bar" style="display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important;gap:12px!important;align-items:end!important">
+  <section class="card filter-bar" style="display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 52px!important;gap:12px!important;align-items:end!important">
     <label style="min-width:0!important;margin:0!important">Рівень
       <select id="levelSelect">
         <option value="level0">Level 0 (books) · 30</option>
@@ -199,6 +203,9 @@
     <label style="min-width:0!important;margin:0!important">Тема
       <select id="topicSelect"></select>
     </label>
+    <div class="topic-reset-slot">
+      <button class="topic-reset-btn" id="resetTopic" type="button" title="Скинути прогрес вибраної теми" aria-label="Скинути прогрес вибраної теми">↺</button>
+    </div>
     <div id="scopeNote" hidden></div>
   </section>
 
@@ -387,6 +394,8 @@ function updateTopics(){
    (topics.length>1?'<option value="all">Усі теми · '+topicProgress("all")+'%</option>':'')+
    topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+' · '+topicProgress(t)+'%</option>').join("");
  topicSelect.value=selectedTopic;
+ const resetTopicButton=document.getElementById("resetTopic");
+ if(resetTopicButton)resetTopicButton.disabled=!selectedTopic||selectedTopic==="all";
 }
 function refreshStats(){
  const base=baseScope(),scope=scopeWords();
@@ -825,6 +834,53 @@ document.getElementById("weakBtn").onclick=()=>{
  document.getElementById("weakBtn").textContent=weakOnly?"Показати всі слова":"Слова для повторення";
  cardIndex=0;dictPage=0;refreshStats();modeRender();
 };
+document.getElementById("resetTopic").onclick=()=>{
+ if(!selectedTopic||selectedTopic==="all"){alert("Спочатку оберіть конкретну тему.");return;}
+ const topicName=selectedTopic;
+ const topicWords=WORDS.filter(w=>(selectedLevel==="all"||w.level===selectedLevel)&&w.topic===topicName);
+ if(!topicWords.length)return;
+ if(!confirm("Скинути прогрес лише для теми «"+topicName+"»? Інші теми залишаться без змін."))return;
+
+ const ids=new Set(topicWords.map(w=>w.id));
+ for(const id of ids)data.words[id]=blankWord();
+
+ for(const key of ["cards","meaning","recall","match"]){
+   data.modeCoverage[key]=(data.modeCoverage[key]||[]).filter(id=>!ids.has(id));
+ }
+
+ if(data.activityCompletion){
+   for(const id of ids)delete data.activityCompletion[id];
+ }
+ if(data.activityWork){
+   for(const day of Object.keys(data.activityWork)){
+     const items=data.activityWork[day];
+     if(!Array.isArray(items))continue;
+     data.activityWork[day]=items.filter(id=>!ids.has(id));
+     if(!data.activityWork[day].length)delete data.activityWork[day];
+   }
+ }
+
+ const topicPhraseCas=new Set(
+   ALL_PHRASES
+     .map(p=>({...p,matchedWords:topicWords.filter(w=>phraseContainsWord(p,w))}))
+     .filter(p=>p.matchedWords.length>0)
+     .map(p=>p.ca)
+ );
+ phraseRecords=phraseRecords.filter(r=>!topicPhraseCas.has(r.phraseCa));
+
+ localStorage.setItem(STORE,JSON.stringify(data));
+ localStorage.setItem(PHRASE_RECORD_KEY,JSON.stringify(phraseRecords));
+ weakOnly=false;
+ phraseSeen.clear();
+ cardIndex=0;
+ dictPage=0;
+ document.getElementById("weakBtn").textContent="Слова для повторення";
+ updateTopics();
+ refreshStats();
+ refreshModeProgress();
+ modeRender();
+};
+
 document.getElementById("resetAll").onclick=()=>{if(confirm("Скинути весь локальний прогрес Study words на цьому пристрої?")){localStorage.removeItem(STORE);localStorage.removeItem(PHRASE_RECORD_KEY);location.reload()}};
 
 const energyLink=new URLSearchParams(location.search);
