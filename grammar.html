@@ -114,6 +114,7 @@
 <script src="assets/progress-sync.js"></script>
 <script src="assets/activity-calendar.js?v=4"></script>
 <script src="assets/grammar-diacritic.js"></script>
+<script src="assets/grammar-orthography.js"></script>
 <script src="assets/grammar-diacritic-glossary.js"></script>
 </head>
 <body>
@@ -344,6 +345,7 @@ write:[
 
 const G_TOPICS=[
 window.CATALAN_DIACRITIC_TOPIC,
+...window.CATALAN_ORTHO_TOPICS,
 {id:"articles",title:"Артиклі",short:"el · la · l’ · els · les",subtitle:"Склади → Обери → Доповни → Напиши сам",rules:["Означені: el, la, l’, els, les.","Неозначені: un, una, uns, unes.","Перед голосною часто вживаємо l’."],examples:[["el llibre","книжка"],["la casa","будинок"],["una poma","яблуко"]],tasks:[
 {id:"a-b",type:"build",stage:1,q:"Склади: Книжка нова.",help:"Постав означений артикль перед llibre.",words:["El","llibre","és","nou."],a:"El llibre és nou."},
 {id:"a-c",type:"choice",stage:2,q:"___ amic és aquí.",help:"Перед голосною потрібна скорочена форма.",opts:["El","La","L’","Els"],a:"L’"},
@@ -500,7 +502,7 @@ function gTheory(){const t=gTopic();ge("gTopicTitle").textContent=t.title;ge("gT
 function gResetRound(t){gChoice="";gBuild=[];gBuildBank=t&&t.type==="build"?gShuffle(t.words.map((w,i)=>({w,i}))):[];gWrong=0;gResolved=false;gHintUsed=false;gRevealUsed=false;ge("gReveal").disabled=false;gTaskId=t?t.id:"";ge("gFeedback").className="grammar-v2-feedback";ge("gFeedback").textContent="";ge("gCheck").disabled=false;ge("gNext").disabled=true;ge("gHelp").hidden=true;ge("gHint").disabled=false;ge("gHint").textContent="Підказка"}
 function gRenderTask(){const tasks=gTasks(),t=gTask();ge("gLessonCount").textContent=tasks.length?(gIndex()+1)+" / "+tasks.length:"";ge("gProgress").textContent=ge("gLessonCount").textContent;ge("gExercise").hidden=!t;if(!t)return;ge("gWordLookup").hidden=t.type!=="fill"&&!t.id.startsWith("diacritic-");if(gTaskId!==t.id){ge("gLookupInput").value="";ge("gLookupResult").textContent="";gResetRound(t)}ge("gType").textContent=gType(t);ge("gQuestion").textContent=t.q;ge("gReveal").hidden=t.type!=="write";ge("gHelp").textContent=t.type==="write"?(gRevealUsed?t.a:gHintUsed?gLetterHint(t.a):""):(t.help||"");const a=ge("gAnswer");a.innerHTML="";
 if(t.type==="choice"){const box=document.createElement("div");box.className="g-options";t.opts.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="g-option"+(gChoice===o?" selected":"");b.textContent=o;b.onclick=()=>{if(!gResolved){gChoice=o;document.querySelectorAll(".g-option").forEach(btn=>btn.classList.toggle("selected",btn.textContent===o))}};box.appendChild(b)});a.appendChild(box)}
-else if(t.type==="fill"||t.type==="write"){const row=document.createElement("div"),inp=document.createElement("input");row.className="g-answer-row";inp.id="gInput";inp.autocomplete="off";inp.placeholder=t.type==="write"?"Напиши повне речення":"Введи відповідь";inp.onkeydown=e=>{if(e.key==="Enter"&&!ge("gCheck").disabled)gCheck()};row.appendChild(inp);a.appendChild(row);setTimeout(()=>inp.focus(),0)}
+else if(t.type==="fill"||t.type==="write"){const row=document.createElement("div"),inp=document.createElement("input");row.className="g-answer-row";inp.id="gInput";inp.autocomplete="off";inp.placeholder=t.type==="write"&&!/^(diftong|dieresi)-/.test(t.id)?"Напиши повне речення":"Введи відповідь";inp.onkeydown=e=>{if(e.key==="Enter"&&!ge("gCheck").disabled)gCheck()};row.appendChild(inp);a.appendChild(row);setTimeout(()=>inp.focus(),0)}
 else if(t.type==="build"){const bank=document.createElement("div");bank.className="g-bank";gBuildBank.forEach((it,idx)=>{const b=document.createElement("button");b.type="button";b.className="g-chip";b.textContent=it.w;b.disabled=gBuild.some(x=>x.idx===idx);b.onclick=()=>{if(!gResolved){gBuild.push({idx,w:it.w});gRenderTask()}};bank.appendChild(b)});const target=document.createElement("div");target.className="g-target";if(!gBuild.length){const s=document.createElement("span");s.textContent="Натискай слова у правильному порядку";s.style.color="var(--muted)";target.appendChild(s)}else gBuild.forEach((it,pos)=>{const b=document.createElement("button");b.type="button";b.className="g-chip";b.textContent=it.w;b.title="Натисни, щоб прибрати";b.onclick=()=>{if(!gResolved){gBuild.splice(pos,1);gRenderTask()}};target.appendChild(b)});a.append(bank,target)}}
 function gUser(t){if(t.type==="choice")return gChoice;if(t.type==="build")return gBuild.map(x=>x.w).join(" ");const i=ge("gInput");return i?i.value:""}
 function gFeed(kind,text){const f=ge("gFeedback");f.className="grammar-v2-feedback show "+kind;f.textContent=text}
@@ -517,7 +519,7 @@ function gNext(){
  gTaskId="";
  gRender();
 }
-function gRender(){ge("gWordFilter").hidden=gs.topic==="accent-diacritic";gRenderTopics();gTheory();gRenderLevels();if(gs.topic==="review"){const w=gReview().length;ge("gTopicSubtitle").textContent=w?"Вправ для повторення: "+w:"Немає вправ для повторення."}gRenderTask();gSummary()}
+function gRender(){ge("gWordFilter").hidden=["accent-diacritic","diftongs","dieresi","ortho-final"].includes(gs.topic);gRenderTopics();gTheory();gRenderLevels();if(gs.topic==="review"){const w=gReview().length;ge("gTopicSubtitle").textContent=w?"Вправ для повторення: "+w:"Немає вправ для повторення."}gRenderTask();gSummary()}
 function gStart(){gTaskId="";gRender()}
 ge("gWordLookup").onsubmit=event=>{
  event.preventDefault();
