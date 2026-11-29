@@ -1,7 +1,6 @@
 const ORIGIN="https://idubravskyi.github.io";
-const DIGEST="9b45e1e41ab583cc19b8ef7c4e7b68e4b60c5b37cd3c2e0c3d1c36abe65453ee";
 const types=["catVocabularyAdaptiveV3","catVocabularyPracticeV1","catGrammarBasicsV2"];
-function reply(v,status=200){return new Response(JSON.stringify(v),{status,headers:{"Content-Type":"application/json","Cache-Control":"no-store","Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Headers":"Authorization, Content-Type","Access-Control-Allow-Methods":"GET, PUT, OPTIONS","Vary":"Origin","X-Robots-Tag":"noindex"}})}
+function reply(v,status=200){return new Response(JSON.stringify(v),{status,headers:{"Content-Type":"application/json","Cache-Control":"no-store","Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Headers":"Content-Type","Access-Control-Allow-Methods":"GET, PUT, OPTIONS","Vary":"Origin","X-Robots-Tag":"noindex"}})}
 function union(a,b){return [...new Set([...(a||[]),...(b||[])])];}
 function merge(k,a,b){
 if(!a)return b;if(!b)return a;
@@ -15,9 +14,6 @@ return z;
 export async function onRequest({request,env}){
 const origin=request.headers.get("Origin");if(origin!==ORIGIN)return reply({error:"origin"},403);
 if(request.method==="OPTIONS")return reply({});
-const token=(request.headers.get("Authorization")||"").replace(/^Bearer /,"");if(!/^[0-9a-f]{64}$/.test(token))return reply({error:"unauthorized"},401);
-const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token))),x=>x.toString(16).padStart(2,"0")).join("");
-if(digest!==DIGEST)return reply({error:"unauthorized"},401);
 if(!env.DB)return reply({error:"database"},503);
 const u=new URL(request.url),profile=u.searchParams.get("profile"),k=u.searchParams.get("key");
 if(!["student","guest"].includes(profile)||!types.some(t=>k===t+":"+profile))return reply({error:"key"},400);
