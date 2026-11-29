@@ -56,6 +56,7 @@
 <link rel="stylesheet" href="assets/activity-calendar.css?v=3">
 <script src="assets/activity-calendar.js?v=4"></script>
 <script src="assets/grammar-diacritic.js"></script>
+<script src="assets/grammar-orthography.js"></script>
 </head>
 <body>
 <header class="study-word-header">
@@ -129,6 +130,7 @@ const STORE="catGrammarBasicsV2:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFI
 function six(prefix,kind){return ["jo","tu","ell","nosaltres","vosaltres","ells"].map(p=>prefix+"-"+kind+"-"+p)}
 function tenseIds(prefix){return ["b","c","f","w"].flatMap(k=>six(prefix,k))}
 const TOPICS=[
+ ...window.CATALAN_ORTHO_TOPICS.map(t=>({id:t.id,name:t.title,taskIds:t.tasks.map(x=>x.id)})),
  {id:window.CATALAN_DIACRITIC_TOPIC.id,name:window.CATALAN_DIACRITIC_TOPIC.title,taskIds:window.CATALAN_DIACRITIC_TOPIC.tasks.map(task=>task.id)},
  {id:"articles",name:"Артиклі",taskIds:["a-b","a-c","a-f","a-w"]},
  {id:"gender",name:"Рід і число",taskIds:["g-b","g-c","g-f","g-w"]},
