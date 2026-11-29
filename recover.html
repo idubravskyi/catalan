@@ -1,0 +1,60 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Відновлення прогресу</title><link rel="stylesheet" href="assets/styles.css"><style>main{max-width:650px;margin:32px auto;padding:20px}button,a{font:inherit}button{min-height:44px;padding:10px 20px}#status{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><main><h1>Відновлення прогресу</h1><p>Попередні результати Student і Guest будуть об’єднані з локальними. Перед відновленням завершіть поточну вправу та закрийте інші вкладки навчання.</p><button id="restore" disabled>Відновити прогрес</button><p id="status" role="status">Перевіряємо захищену копію…</p><a href="index.html">До навчання</a></main><script>
+(function(){
+"use strict";
+const status=document.getElementById("status"),button=document.getElementById("restore");
+const keys=["student","guest"].flatMap(p=>["catVocabularyAdaptiveV3","catVocabularyPracticeV1","catGrammarBasicsV2"].map(t=>t+":"+p));
+const b64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(s.length/4)*4,"=")),c=>c.charCodeAt(0));
+function union(a,b){return Array.from(new Set([...(a||[]),...(b||[])]));}
+function mergeRecord(k,backup,current){
+ const a=JSON.parse(backup),b=JSON.parse(current);
+ if(k.startsWith("catVocabularyPracticeV1:")){
+  const m=new Map();for(const x of [...a,...b])m.set(JSON.stringify([x.timestamp,x.mode,x.phraseCa,x.answer,x.correct]),x);
+  return JSON.stringify([...m.values()].sort((x,y)=>(x.timestamp||0)-(y.timestamp||0)));
+ }
+ const z={...a,...b};
+ z.activityDays={...(a.activityDays||{}),...(b.activityDays||{})};
+ z.activityWork={};for(const day of new Set([...Object.keys(a.activityWork||{}),...Object.keys(b.activityWork||{})]))z.activityWork[day]=union(a.activityWork?.[day],b.activityWork?.[day]);
+ z.activityCompletion={...(a.activityCompletion||{})};for(const [id,v] of Object.entries(b.activityCompletion||{})){const old=z.activityCompletion[id];if(old===undefined||Math.abs(v)>=Math.abs(old))z.activityCompletion[id]=v;}
+ if(k.startsWith("catVocabularyAdaptiveV3:")){
+  z.words={...(a.words||{})};for(const [id,w] of Object.entries(b.words||{})){const old=z.words[id];if(!old||(w.last||0)>=(old.last||0))z.words[id]=w;}
+  z.modeCoverage={};for(const mode of new Set([...Object.keys(a.modeCoverage||{}),...Object.keys(b.modeCoverage||{})]))z.modeCoverage[mode]=union(a.modeCoverage?.[mode],b.modeCoverage?.[mode]);
+ }else{
+  z.mastered={...(a.mastered||{}),...(b.mastered||{})};z.stats={...(a.stats||{})};
+  for(const [id,s] of Object.entries(b.stats||{})){const p=z.stats[id]||{};z.stats[id]={...p,...s,correct:Math.max(p.correct||0,s.correct||0),wrong:Math.max(p.wrong||0,s.wrong||0)};if(s.wrong>0&&!b.mastered?.[id])delete z.mastered[id];}
+ }
+ return JSON.stringify(z);
+}
+
+let records=null;
+async function init(){
+try{
+ const fragment=location.hash.slice(1);if(!/^[A-Za-z0-9_-]{43}$/.test(fragment))throw Error("Потрібне приватне посилання для відновлення.");
+ const key=await crypto.subtle.importKey("raw",b64(fragment),{name:"AES-GCM"},false,["decrypt"]);
+ const r=await fetch("assets/progress-recovery-20261129.json",{cache:"no-store"});if(!r.ok)throw Error("Копія ще недоступна (HTTP "+r.status+").");
+ const snap=await r.json();
+ const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(snap.iv)},key,b64(snap.ciphertext));
+ const d=JSON.parse(new TextDecoder().decode(plain));
+ if(d.version!==1||!d.records||Object.keys(d.records).length!==5)throw Error("Некоректна копія.");
+ for(const [k,v] of Object.entries(d.records)){if(!keys.includes(k)||typeof v!=="string")throw Error("Некоректний запис");const parsed=JSON.parse(v);if(!parsed||typeof parsed!=="object"|| (k.startsWith("catVocabularyPracticeV1:")?!Array.isArray(parsed):Array.isArray(parsed)))throw Error("Некоректний формат");}
+ records=d.records;button.disabled=false;status.textContent="Знайдено 5 збережених записів. Можна відновити.";
+}catch(e){status.textContent="Помилка: "+e.message;}
+}
+button.onclick=function(){
+ if(!records)return;
+ button.disabled=true;
+ const original={};const writes=[];
+ try{
+ for(const [k,v] of Object.entries(records)){const local=localStorage.getItem(k);original[k]=local;const result=local===null?v:mergeRecord(k,v,local);if(result!==local)writes.push([k,result]);}
+ // Keep an independent local backup before changing the active records.
+ const backupKey="catRecoveryBackup:"+Date.now();
+ localStorage.setItem(backupKey,JSON.stringify(original));
+ const completed=[];
+ try{for(const [k,v] of writes){localStorage.setItem(k,v);completed.push(k);}}
+ catch(e){for(const k of completed){if(original[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,original[k]);}throw e;}
+ history.replaceState(null,"",location.pathname+location.search);
+ records=null;status.textContent="Прогрес відновлено. Оновлено записів: "+writes.length+". Локальна резервна копія збережена. Перейдіть до навчання.";
+ }catch(e){button.disabled=false;status.textContent="Не вдалося відновити: "+e.message;}
+};
+init();
+})();
+</script></body></html>
