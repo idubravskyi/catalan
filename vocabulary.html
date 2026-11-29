@@ -537,7 +537,7 @@ function nextWordExercise(){
  if(learnSession.n>=learnSession.total){renderWordExerciseSummary();return}
  const w=chooseWordForExercise();
  if(!w){renderWordExerciseSummary();return}
- learnSession.current=w;learnSession.locked=false;
+ learnSession.current=w;learnSession.locked=false;learnSession.translationUsed=false;
  renderWordExercise();
 }
 function exerciseHead(title,label){
@@ -569,8 +569,15 @@ function gradeWordChoice(btn,ok,w,skill,correctText){
  setTimeout(nextWordExercise,650);
 }
 function renderWordInput(w,title,instruction,prompt,answer,skill,isStrict){
- panel().innerHTML=exerciseHead(title,"Recall")+'<div class="learn-shell"><div class="task-kicker">'+instruction+'</div><div class="task-title">'+esc(prompt)+'</div><div class="answer-input-row"><input id="answerInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Català"><button class="btn" id="checkInput">Перевірити</button></div><div class="hint-line" id="hint"></div><div class="center-actions"><button class="btn ghost" id="hintBtn">Підказка</button></div><div class="feedback-v2" id="fb"></div>'+'</div>';
+ panel().innerHTML=exerciseHead(title,"Recall")+'<div class="learn-shell"><div class="task-kicker">'+instruction+'</div><div class="task-title">'+esc(prompt)+'</div><div class="answer-input-row"><input id="answerInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Català"><button class="btn" id="checkInput">Перевірити</button></div><div class="hint-line" id="hint"></div><div class="center-actions"><button class="btn ghost" id="hintBtn">Підказка</button><button class="btn ghost" id="translationBtn">Показати переклад</button></div><div class="feedback-v2" id="fb"></div>'+'</div>';
  document.getElementById("hintBtn").onclick=()=>document.getElementById("hint").textContent="Початок: "+w.word.slice(0,Math.max(1,Math.ceil(w.word.length/3)))+"…";
+ document.getElementById("translationBtn").onclick=()=>{
+   if(learnSession.locked||learnSession.translationUsed)return;
+   learnSession.translationUsed=true;
+   document.getElementById("translationBtn").disabled=true;
+   document.getElementById("hintBtn").disabled=true;
+   document.getElementById("hint").innerHTML='Переклад: <strong>'+esc(w.display)+'</strong> · відповідь після цього не зараховується.';
+ };
  wireWordInput(w,answer,skill,isStrict);
 }
 function wireWordInput(w,answer,skill,isStrict){
@@ -588,21 +595,26 @@ function wireWordInput(w,answer,skill,isStrict){
    if(session.locked)return;
    session.locked=true;
    const compare=(isStrict||["L’accent diacrític","Els diftongs","La dièresi"].includes(w.topic))?strict:loose;
-   const ok=compare(inp.value)===compare(answer);
-   fb.textContent=(ok?"Правильно: ":"Правильна відповідь: ")+w.display;
+   const answerCorrect=compare(inp.value)===compare(answer);
+   const counted=!session.translationUsed;
+   const ok=answerCorrect&&counted;
+   fb.textContent=!counted
+     ?"Не зараховано: показано переклад. Правильно: "+w.display
+     :(answerCorrect?"Правильно: ":"Правильна відповідь: ")+w.display;
    fb.className="feedback-v2 "+(ok?"ok":"bad");
    fb.style.cssText="display:block;visibility:visible;opacity:1;font-size:1.5rem;padding:16px;margin:12px 0;border-radius:12px;background:"+(ok?"#e8f7ed;color:#166646":"#fff0f0;color:#9a3131");
    inp.readOnly=true;
    check.disabled=true;
    document.getElementById("hintBtn").disabled=true;
+   document.getElementById("translationBtn").disabled=true;
    next.hidden=false;
    next.style.display="inline-block";
    check.blur();
    inp.blur();
-   if(ok)markModeCoverage(session.task,w.id);
-   if(ok)session.correct++;
+   if(counted&&answerCorrect)markModeCoverage(session.task,w.id);
+   if(counted&&answerCorrect)session.correct++;
    session.n++;
-   bump(w.id,skill,ok);
+   if(counted)bump(w.id,skill,answerCorrect);
  };
  check.onclick=e=>{e.preventDefault();e.stopPropagation();go()};
  inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(!e.repeat)go()}};
