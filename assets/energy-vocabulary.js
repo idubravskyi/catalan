@@ -721,197 +721,153 @@ window.CATALAN_ENERGY_WORDS=[
     }
   }
 ];
-window.CATALAN_ENERGY_PHRASES=[{id:"medi-energy",level:"medi",title:"L’energia · Енергія",phrases:[
+window.CATALAN_ENERGY_PHRASES=[
   {
-    "ca": "L’energia produeix canvis.",
-    "uk": "Енергія спричиняє зміни."
-  },
-  {
-    "ca": "Un canvi pot ser petit.",
-    "uk": "Зміна може бути маленькою."
-  },
-  {
-    "ca": "Tinc la capacitat de saltar.",
-    "uk": "Я маю здатність стрибати."
-  },
-  {
-    "ca": "El color és una propietat.",
-    "uk": "Колір — це властивість."
-  },
-  {
-    "ca": "Aquest objecte és calent.",
-    "uk": "Цей предмет гарячий."
-  },
-  {
-    "ca": "L’aigua és una substància.",
-    "uk": "Вода — це речовина."
-  },
-  {
-    "ca": "La forma canvia.",
-    "uk": "Форма змінюється."
-  },
-  {
-    "ca": "La temperatura és alta.",
-    "uk": "Температура висока."
-  },
-  {
-    "ca": "El moviment és ràpid.",
-    "uk": "Рух швидкий."
-  },
-  {
-    "ca": "La posició de la pilota canvia.",
-    "uk": "Положення м’яча змінюється."
-  },
-  {
-    "ca": "La bicicleta té energia mecànica.",
-    "uk": "Велосипед має механічну енергію."
-  },
-  {
-    "ca": "L’aigua guanya energia tèrmica.",
-    "uk": "Вода отримує теплову енергію."
-  },
-  {
-    "ca": "La música té energia sonora.",
-    "uk": "Музика має звукову енергію."
-  },
-  {
-    "ca": "El Sol ens dona energia lumínica.",
-    "uk": "Сонце дає нам світлову енергію."
-  },
-  {
-    "ca": "La poma conté energia química.",
-    "uk": "Яблуко містить хімічну енергію."
-  },
-  {
-    "ca": "L’urani pot alliberar energia nuclear.",
-    "uk": "Уран може вивільняти ядерну енергію."
-  },
-  {
-    "ca": "La làmpada rep energia elèctrica.",
-    "uk": "Лампа отримує електричну енергію."
-  },
-  {
-    "ca": "L’imant té energia magnètica.",
-    "uk": "Магніт має магнітну енергію."
-  },
-  {
-    "ca": "La llum arriba del Sol.",
-    "uk": "Світло надходить від Сонця."
-  },
-  {
-    "ca": "El so és fort.",
-    "uk": "Звук гучний."
-  },
-  {
-    "ca": "L’electricitat arriba a casa.",
-    "uk": "Електрика надходить до будинку."
-  },
-  {
-    "ca": "L’imant atreu el ferro.",
-    "uk": "Магніт притягує залізо."
-  },
-  {
-    "ca": "La gasolina és un combustible.",
-    "uk": "Бензин — це паливо."
-  },
-  {
-    "ca": "Els aliments ens donen energia.",
-    "uk": "Їжа дає нам енергію."
-  },
-  {
-    "ca": "El llamp allibera energia.",
-    "uk": "Блискавка вивільняє енергію."
-  },
-  {
-    "ca": "L’energia passa a l’entorn.",
-    "uk": "Енергія переходить у довкілля."
-  },
-  {
-    "ca": "La calor passa al cos fred.",
-    "uk": "Тепло переходить до холодного тіла."
-  },
-  {
-    "ca": "La velocitat de la bicicleta augmenta.",
-    "uk": "Швидкість велосипеда зростає."
-  },
-  {
-    "ca": "La forma pot canviar.",
-    "uk": "Форма може змінюватися."
-  },
-  {
-    "ca": "L’energia pot produir canvis.",
-    "uk": "Енергія може спричиняти зміни."
-  },
-  {
-    "ca": "El foc pot escalfar l’aigua.",
-    "uk": "Вогонь може нагрівати воду."
-  },
-  {
-    "ca": "El gel pot refredar la beguda.",
-    "uk": "Лід може охолоджувати напій."
-  },
-  {
-    "ca": "Puc aixecar el sac.",
-    "uk": "Я можу підняти мішок."
-  },
-  {
-    "ca": "La pilota pot caure.",
-    "uk": "М’яч може впасти."
-  },
-  {
-    "ca": "La pilota pot botar.",
-    "uk": "М’яч може відскакувати."
-  },
-  {
-    "ca": "La bicicleta ha de frenar.",
-    "uk": "Велосипед має загальмувати."
-  },
-  {
-    "ca": "Un imant pot atreure un altre imant.",
-    "uk": "Магніт може притягувати інший магніт."
-  },
-  {
-    "ca": "Dos imants es poden repel·lir.",
-    "uk": "Два магніти можуть відштовхуватися."
-  },
-  {
-    "ca": "Aixecar el sac és un canvi forçat.",
-    "uk": "Піднімання мішка — вимушена зміна."
-  },
-  {
-    "ca": "La caiguda del sac és un canvi espontani.",
-    "uk": "Падіння мішка — самовільна зміна."
-  },
-  {
-    "ca": "L’energia pot transformar-se.",
-    "uk": "Енергія може перетворюватися."
-  },
-  {
-    "ca": "La tassa pot transferir energia.",
-    "uk": "Чашка може передавати енергію."
-  },
-  {
-    "ca": "Els cables poden transportar energia.",
-    "uk": "Кабелі можуть переносити енергію."
-  },
-  {
-    "ca": "L’energia ha de conservar-se.",
-    "uk": "Енергія має зберігатися."
-  },
-  {
-    "ca": "L’energia pot degradar-se.",
-    "uk": "Енергія може ставати менш придатною для використання."
-  },
-  {
-    "ca": "Un llamp pot alliberar energia.",
-    "uk": "Блискавка може вивільняти енергію."
-  },
-  {
-    "ca": "Podem acumular energia.",
-    "uk": "Ми можемо накопичувати енергію."
-  },
-  {
-    "ca": "Podem aprofitar energia.",
-    "uk": "Ми можемо використовувати енергію."
+    "id": "medi-energy",
+    "level": "medi",
+    "title": "L’energia · Короткі визначення",
+    "phrases": [
+      {
+        "termCa": "L’energia",
+        "termUk": "Енергія",
+        "ca": "L’energia és la capacitat de canviar i de produir canvis.",
+        "uk": "Енергія — це здатність змінюватися та спричиняти зміни.",
+        "accepted": [
+          "És la capacitat de canviar i de produir canvis.",
+          "L’energia és la capacitat de produir canvis.",
+          "És la capacitat de produir canvis."
+        ]
+      },
+      {
+        "termCa": "L’energia mecànica",
+        "termUk": "Механічна енергія",
+        "ca": "L’energia mecànica és l’energia del moviment i de la posició.",
+        "uk": "Механічна енергія — це енергія руху та положення.",
+        "accepted": [
+          "És l’energia del moviment i de la posició.",
+          "És l’energia associada al moviment i a la posició."
+        ]
+      },
+      {
+        "termCa": "L’energia tèrmica",
+        "termUk": "Теплова енергія",
+        "ca": "L’energia tèrmica està relacionada amb la temperatura.",
+        "uk": "Теплова енергія пов’язана з температурою.",
+        "accepted": [
+          "Està relacionada amb la temperatura.",
+          "És l’energia relacionada amb la temperatura."
+        ]
+      },
+      {
+        "termCa": "L’energia sonora",
+        "termUk": "Звукова енергія",
+        "ca": "L’energia sonora és l’energia associada al so.",
+        "uk": "Звукова енергія — це енергія, пов’язана зі звуком.",
+        "accepted": [
+          "És l’energia associada al so.",
+          "És l’energia del so."
+        ]
+      },
+      {
+        "termCa": "L’energia lumínica",
+        "termUk": "Світлова енергія",
+        "ca": "L’energia lumínica és l’energia associada a la llum.",
+        "uk": "Світлова енергія — це енергія, пов’язана зі світлом.",
+        "accepted": [
+          "És l’energia associada a la llum.",
+          "És l’energia de la llum."
+        ]
+      },
+      {
+        "termCa": "L’energia química",
+        "termUk": "Хімічна енергія",
+        "ca": "L’energia química està emmagatzemada en els materials i les substàncies.",
+        "uk": "Хімічна енергія запасена в матеріалах і речовинах.",
+        "accepted": [
+          "És l’energia emmagatzemada en els materials i les substàncies.",
+          "És l’energia emmagatzemada en les substàncies."
+        ]
+      },
+      {
+        "termCa": "L’energia nuclear",
+        "termUk": "Ядерна енергія",
+        "ca": "L’energia nuclear és l’energia del nucli dels àtoms.",
+        "uk": "Ядерна енергія — це енергія ядер атомів.",
+        "accepted": [
+          "És l’energia del nucli dels àtoms.",
+          "És l’energia que hi ha al nucli dels àtoms."
+        ]
+      },
+      {
+        "termCa": "L’energia elèctrica",
+        "termUk": "Електрична енергія",
+        "ca": "L’energia elèctrica és l’energia associada a l’electricitat.",
+        "uk": "Електрична енергія — це енергія, пов’язана з електрикою.",
+        "accepted": [
+          "És l’energia associada a l’electricitat.",
+          "És l’energia de l’electricitat."
+        ]
+      },
+      {
+        "termCa": "L’energia magnètica",
+        "termUk": "Магнітна енергія",
+        "ca": "L’energia magnètica és l’energia associada al magnetisme.",
+        "uk": "Магнітна енергія — це енергія, пов’язана з магнетизмом.",
+        "accepted": [
+          "És l’energia associada al magnetisme.",
+          "És l’energia del magnetisme."
+        ]
+      },
+      {
+        "termCa": "Un canvi forçat",
+        "termUk": "Вимушена зміна",
+        "ca": "Un canvi forçat passa quan un objecte rep energia per canviar.",
+        "uk": "Вимушена зміна відбувається, коли предмет отримує енергію для зміни.",
+        "accepted": [
+          "És un canvi que passa quan un objecte rep energia.",
+          "És quan un objecte rep energia per canviar."
+        ]
+      },
+      {
+        "termCa": "Un canvi espontani",
+        "termUk": "Самовільна зміна",
+        "ca": "Un canvi espontani utilitza l’energia que l’objecte ja té.",
+        "uk": "Самовільна зміна використовує енергію, яку предмет уже має.",
+        "accepted": [
+          "És un canvi que utilitza l’energia que l’objecte ja té.",
+          "És quan un objecte utilitza l’energia que ja té."
+        ]
+      },
+      {
+        "termCa": "La conservació de l’energia",
+        "termUk": "Збереження енергії",
+        "ca": "L’energia no es crea ni es destrueix: es conserva.",
+        "uk": "Енергія не виникає з нічого й не знищується: вона зберігається.",
+        "accepted": [
+          "L’energia no es crea ni es destrueix.",
+          "La quantitat total d’energia es conserva."
+        ]
+      },
+      {
+        "termCa": "La transformació de l’energia",
+        "termUk": "Перетворення енергії",
+        "ca": "La transformació de l’energia és un canvi de forma d’energia.",
+        "uk": "Перетворення енергії — це зміна її форми.",
+        "accepted": [
+          "És quan l’energia canvia de forma.",
+          "L’energia canvia de forma."
+        ]
+      },
+      {
+        "termCa": "La degradació de l’energia",
+        "termUk": "Деградація енергії",
+        "ca": "L’energia es degrada quan es torna menys útil, però no desapareix.",
+        "uk": "Енергія деградує, коли стає менш придатною для використання, але не зникає.",
+        "accepted": [
+          "És quan l’energia es torna menys útil, però no desapareix.",
+          "L’energia es torna menys útil però no desapareix."
+        ]
+      }
+    ]
   }
-]}];
+];

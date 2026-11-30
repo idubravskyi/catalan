@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Catalan · Study words</title>
 <link rel="stylesheet" href="assets/styles.css?v=20261122-filterrow4">
-<script src="assets/energy-vocabulary.js?v=20261127-energy"></script>
+<script src="assets/energy-vocabulary.js?v=20261130-definitions"></script>
 <script src="assets/vocab-level1.js"></script>
 <script src="assets/grammar-diacritic.js"></script>
 <script src="assets/grammar-orthography.js"></script>
@@ -658,7 +658,7 @@ function renderMatchDone(){
 
 PHRASE_BLOCKS.push(...(window.CATALAN_ENERGY_PHRASES||[]));
 const ALL_PHRASES=PHRASE_BLOCKS.flatMap(b=>b.phrases.map(p=>({
- ca:p.ca,uk:p.uk,level:b.level,blockId:b.id,blockTitle:b.title
+ ...p,ca:p.ca,uk:p.uk,level:b.level,blockId:b.id,blockTitle:b.title
 })));
 
 function phraseNorm(s){
@@ -721,7 +721,7 @@ function renderPhrasePractice(){
  document.getElementById("scopeNote").textContent=(weakOnly?"Слова для повторення · ":"")+words.length+" слів · "+pool.length+" пов’язаних фраз";
  panel().innerHTML=
  '<div class="panel-head"><div><h2>'+phraseModeLabel()+'</h2><span class="muted">'+esc(levelName)+' · '+esc(topicName)+' · '+pool.length+' пов’язаних фраз</span></div><div class="muted"><b id="phraseScore">'+phraseCorrect+'</b> / <span id="phraseTotal">'+phraseTotal+'</span> правильно</div></div>'+
- '<div class="notice-v2">Фрази автоматично підбираються за словами з поточної групи Level / Topic.</div>'+
+ '<div class="notice-v2">'+(selectedLevel==='medi'?'14 коротких визначень: енергія, 8 її форм і 5 ключових понять. У вправі «Написати фразу» дай визначення терміна каталонською.':'Фрази автоматично підбираються за словами з поточної групи Level / Topic.')+'</div>'+
  (pool.length?'<div class="practice-card" id="phraseExercise"></div>':'<div class="notice-v2">Для цієї групи поки немає пов’язаних фраз. Обери ширшу тему або інший рівень.</div>');
  if(pool.length)nextPhraseQuestion();
 }
@@ -730,16 +730,18 @@ function nextPhraseQuestion(){
  phrase=choosePhrase();if(!phrase){const host=document.getElementById("phraseExercise");if(host)host.innerHTML='<div class="notice-v2">Усі фрази виконано.</div>';return;}
  phraseExpected=phrase.ca;
  const type=phraseModeType();
+ const definitionTask=type==="write"&&!!phrase.termCa;
  const trained=phrase.matchedWords.slice(0,5).map(w=>'<span class="chip">'+esc(w.display)+'</span>').join("");
  const host=document.getElementById("phraseExercise");
  host.innerHTML='<div class="section-title"><div><span class="chip">'+phraseModeLabel()+'</span></div><div class="muted">'+esc(phrase.blockTitle)+'</div></div>'+
- '<div class="prompt-label">Переклади / впізнай</div><div class="prompt">'+esc(phrase.uk)+'</div>'+
+ (definitionTask?'<div class="prompt-label">Defineix el terme · Дай коротке визначення</div><div class="prompt" lang="ca">'+esc(phrase.termCa)+'</div><p lang="uk">'+esc(phrase.termUk)+'</p>':'<div class="prompt-label">Переклади / впізнай</div><div class="prompt">'+esc(phrase.uk)+'</div>')+
  '<div class="word-meta" style="justify-content:flex-start;margin:8px 0 16px"><span class="muted">Тренує:</span>'+trained+'</div>'+
  '<div id="phraseBody"></div><div id="phraseFeedback" class="feedback"></div>'+
  '<div class="flash-actions" style="justify-content:flex-start"><button class="btn green" id="phraseCheck">Перевірити</button><button class="btn secondary" id="phraseNext" disabled>Наступне завдання</button></div>';
  if(type==="choice")renderPhraseChoice();
  else if(type==="write"){
    document.getElementById("phraseBody").innerHTML='<input id="phraseAnswer" type="text" autocomplete="off" placeholder="Напиши каталонською"><div class="center-actions"><button class="btn ghost" id="phraseHintBtn" type="button">Підказка</button><button class="btn ghost" id="phraseTranslationBtn" type="button">Показати переклад</button></div><div id="phraseHint" class="hint-line" aria-live="polite"></div>';
+   if(definitionTask){document.getElementById("phraseAnswer").placeholder="Напиши коротке визначення каталонською";document.getElementById("phraseAnswer").setAttribute("aria-label","Коротке визначення каталонською");document.getElementById("phraseTranslationBtn").textContent="Показати визначення";}
    document.getElementById("phraseHintBtn").onclick=()=>{
      if(phraseChecked||phraseHintUsed||phraseTranslationUsed)return;
      phraseHintUsed=true;
@@ -751,7 +753,7 @@ function nextPhraseQuestion(){
      phraseTranslationUsed=true;
      document.getElementById("phraseTranslationBtn").disabled=true;
      document.getElementById("phraseHintBtn").disabled=true;
-     document.getElementById("phraseHint").textContent=phraseExpected+" — відповідь після показу перекладу не зараховується.";
+     document.getElementById("phraseHint").textContent=phraseExpected+" — "+phrase.uk+" — відповідь після показу перекладу не зараховується.";
    };
  }
  else renderPhraseBuild();
@@ -783,7 +785,7 @@ function phraseAnswer(){
 function checkPhrase(){
  if(phraseChecked)return;phraseChecked=true;
  const type=phraseModeType();
- const user=phraseAnswer(),answerCorrect=loose(user)===loose(phraseExpected),ok=answerCorrect&&!phraseTranslationUsed;
+ const user=phraseAnswer(),answerCorrect=(type==="write"&&phrase.termCa?[phraseExpected,...(phrase.accepted||[])]:[phraseExpected]).some(a=>loose(user)===loose(a)),ok=answerCorrect&&!phraseTranslationUsed;
  phraseTotal++;if(ok)phraseCorrect++;
  const timestamp=Date.now();
  if(String(user).trim()){
@@ -812,6 +814,7 @@ function checkPhrase(){
  const fb=document.getElementById("phraseFeedback");
  fb.className="feedback show "+(ok?"ok":"bad");
  fb.innerHTML=phraseTranslationUsed?'<strong>Не зараховано: показано переклад.</strong><br>Правильно: <strong>'+esc(phraseExpected)+'</strong>':ok?'<strong>Правильно.</strong><br>'+esc(phraseExpected):'<strong>Потрібно повторити.</strong><br>Правильно: <strong>'+esc(phraseExpected)+'</strong>';
+ if(phrase.termCa)fb.innerHTML+='<p lang="uk">'+esc(phrase.uk)+'</p>';
  document.getElementById("phraseScore").textContent=phraseCorrect;document.getElementById("phraseTotal").textContent=phraseTotal;
  document.getElementById("phraseCheck").disabled=true;document.getElementById("phraseNext").disabled=false;
  document.querySelectorAll("#phraseBody button,#phraseBody input").forEach(x=>x.disabled=true);
@@ -923,3 +926,4 @@ if(["phrase-choice","phrase-write","phrase-build","meaning","recall","match"].in
 </script>
 </body>
 </html>
+
