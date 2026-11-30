@@ -843,10 +843,10 @@ window.CATALAN_ENERGY_PHRASES=[
       {
         "termCa": "La conservació de l’energia",
         "termUk": "Збереження енергії",
-        "ca": "L’energia no es crea ni es destrueix: es conserva.",
-        "uk": "Енергія не виникає з нічого й не знищується: вона зберігається.",
+        "ca": "L’energia no es crea ni es destrueix.",
+        "uk": "Енергія не створюється і не знищується.",
         "accepted": [
-          "L’energia no es crea ni es destrueix.",
+          "L’energia no es crea ni es destrueix: es conserva.",
           "La quantitat total d’energia es conserva."
         ]
       },
