@@ -781,9 +781,11 @@ window.CATALAN_ENERGY_PHRASES=[
       {
         "termCa": "L’energia química",
         "termUk": "Хімічна енергія",
-        "ca": "L’energia química està emmagatzemada en els materials i les substàncies.",
-        "uk": "Хімічна енергія запасена в матеріалах і речовинах.",
+        "ca": "L’energia química és l’energia de les substàncies.",
+        "uk": "Хімічна енергія — це енергія речовин.",
         "accepted": [
+          "És l’energia de les substàncies.",
+          "L’energia química està emmagatzemada en els materials i les substàncies.",
           "És l’energia emmagatzemada en els materials i les substàncies.",
           "És l’energia emmagatzemada en les substàncies."
         ]
