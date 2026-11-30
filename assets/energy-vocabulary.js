@@ -730,11 +730,11 @@ window.CATALAN_ENERGY_PHRASES=[
       {
         "termCa": "L’energia",
         "termUk": "Енергія",
-        "ca": "L’energia és la capacitat de canviar i de produir canvis.",
+        "ca": "L’energia és la capacitat de produir canvis.",
         "uk": "Енергія — це здатність спричиняти зміни.",
         "accepted": [
           "És la capacitat de canviar i de produir canvis.",
-          "L’energia és la capacitat de produir canvis.",
+          "L’energia és la capacitat de canviar i de produir canvis.",
           "És la capacitat de produir canvis."
         ]
       },
