@@ -863,9 +863,11 @@ window.CATALAN_ENERGY_PHRASES=[
       {
         "termCa": "La degradació de l’energia",
         "termUk": "Деградація енергії",
-        "ca": "L’energia es degrada quan es torna menys útil, però no desapareix.",
-        "uk": "Енергія деградує, коли стає менш придатною для використання, але не зникає.",
+        "ca": "L’energia es torna menys útil.",
+        "uk": "Енергія стає менш придатною для використання.",
         "accepted": [
+          "És quan l’energia es torna menys útil.",
+          "L’energia es degrada quan es torna menys útil, però no desapareix.",
           "És quan l’energia es torna menys útil, però no desapareix.",
           "L’energia es torna menys útil però no desapareix."
         ]
