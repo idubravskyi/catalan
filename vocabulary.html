@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Catalan · Study words</title>
 <link rel="stylesheet" href="assets/styles.css?v=20261122-filterrow4">
+<script src="assets/energy-use-vocabulary.js?v=20261206"></script>
 <script src="assets/energy-vocabulary.js?v=20261130-simple-conservation"></script>
 <script src="assets/vocab-level1.js"></script>
 <script src="assets/grammar-diacritic.js"></script>
@@ -302,7 +303,7 @@ const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>{
  return {id:"v"+String(wordId).padStart(4,"0"),display,word,uk:row[1],pos:row[2],topic:row[3],level:row[3]==="L’accent diacrític"?"level1":level.id,levelLabel:row[3]==="L’accent diacrític"?"Level 1":level.label,article:getArticle(display),rich};
 }));
 
-const ENERGY_ADDITIONS=window.CATALAN_ENERGY_WORDS||[];
+const ENERGY_ADDITIONS=[...(window.CATALAN_ENERGY_WORDS||[]),...(window.CATALAN_ENERGY_USE_WORDS||[])];
 WORDS.splice(WORDS.findIndex(w=>w.topic==="L’accent diacrític")+WORDS.filter(w=>w.topic==="L’accent diacrític").length,0,...window.CATALAN_ORTHO_WORDS);
 WORDS.push(...ENERGY_ADDITIONS);
 RAW_LEVELS.push({id:"medi",label:"Medi · Меді",items:ENERGY_ADDITIONS.map(w=>[w.display,w.uk,w.pos,w.topic])});
@@ -496,6 +497,7 @@ function topicProgress(topic){
  const allowedLevel=selectedLevel==="all"?null:selectedLevel;
  const phrasePool=ALL_PHRASES
    .filter(p=>!allowedLevel||p.level===allowedLevel)
+   .filter(p=>{if(p.level!=="medi"||!selectedTopic)return true;const topic=p.topic||(p.blockId==="medi-energy"?"L’energia · Енергія":null);return !topic||topic===selectedTopic;})
    .map(p=>({...p,matchedWords:words.filter(w=>phraseContainsWord(p,w))}))
    .filter(p=>p.matchedWords.length>0);
 
@@ -816,7 +818,7 @@ function renderMatchDone(){
  document.getElementById("againMatch").onclick=startMatch;
 }
 
-PHRASE_BLOCKS.push(...(window.CATALAN_ENERGY_PHRASES||[]));
+PHRASE_BLOCKS.push(...(window.CATALAN_ENERGY_PHRASES||[]),...(window.CATALAN_ENERGY_USE_PHRASES||[]));
 const ALL_PHRASES=PHRASE_BLOCKS.flatMap(b=>b.phrases.map(p=>({
  ...p,ca:p.ca,uk:p.uk,level:b.level,blockId:b.id,blockTitle:b.title
 })));
@@ -841,13 +843,14 @@ function wordMatchVariants(w){
  return [...out];
 }
 function phraseContainsWord(p,w){
- const text=" "+phraseNorm(p.ca)+" ";
+ const text=" "+phraseNorm((p.termCa||"")+" "+p.ca)+" ";
  return wordMatchVariants(w).some(v=>text.includes(" "+v+" "));
 }
 function matchedPhrasesForScope(words=baseScope()){
  const allowedLevel=selectedLevel==="all"?null:selectedLevel;
  return ALL_PHRASES
    .filter(p=>!allowedLevel||p.level===allowedLevel)
+   .filter(p=>{if(p.level!=="medi"||!selectedTopic)return true;const topic=p.topic||(p.blockId==="medi-energy"?"L’energia · Енергія":null);return !topic||topic===selectedTopic;})
    .map(p=>({...p,matchedWords:words.filter(w=>phraseContainsWord(p,w))}))
    .filter(p=>p.matchedWords.length>0);
 }
@@ -881,7 +884,7 @@ function renderPhrasePractice(){
  document.getElementById("scopeNote").textContent=(weakOnly?"Слова для повторення · ":"")+words.length+" слів · "+pool.length+" пов’язаних фраз";
  panel().innerHTML=
  '<div class="panel-head"><div><h2>'+phraseModeLabel()+'</h2><span class="muted">'+esc(levelName)+' · '+esc(topicName)+' · '+pool.length+' пов’язаних фраз</span></div><div class="muted"><b id="phraseScore">'+phraseCorrect+'</b> / <span id="phraseTotal">'+phraseTotal+'</span> правильно</div></div>'+
- '<div class="notice-v2">'+(selectedLevel==='medi'?'14 коротких визначень: енергія, 8 її форм і 5 ключових понять. У вправі «Написати фразу» дай визначення терміна каталонською.':'Фрази автоматично підбираються за словами з поточної групи Level / Topic.')+'</div>'+
+ '<div class="notice-v2">'+(selectedLevel==='medi'?'Короткі визначення основних понять вибраної теми. У вправі «Написати фразу» дай визначення терміна каталонською.':'Фрази автоматично підбираються за словами з поточної групи Level / Topic.')+'</div>'+
  (pool.length?'<div class="practice-card" id="phraseExercise"></div>':'<div class="notice-v2">Для цієї групи поки немає пов’язаних фраз. Обери ширшу тему або інший рівень.</div>');
  if(pool.length)nextPhraseQuestion();
 }
@@ -1059,7 +1062,7 @@ document.getElementById("resetTopic").onclick=()=>{
 document.getElementById("resetAll").onclick=()=>{if(confirm("Скинути весь локальний прогрес Study words на цьому пристрої?")){localStorage.removeItem(STORE);localStorage.removeItem(PHRASE_RECORD_KEY);location.reload()}};
 
 const energyLink=new URLSearchParams(location.search);
-if(energyLink.get("level")==="medi"){selectedLevel="medi";selectedTopic="L’energia · Енергія";}
+if(energyLink.get("level")==="medi"){selectedLevel="medi";const linkedTopic=energyLink.get("topic");selectedTopic=linkedTopic&&WORDS.some(w=>w.level==="medi"&&w.topic===linkedTopic)?linkedTopic:"L’energia · Енергія";}
 levelSelect.value=selectedLevel;
 updateTopics();
 refreshStats();
@@ -1086,4 +1089,5 @@ if(["phrase-choice","phrase-write","phrase-build","meaning","recall","match"].in
 </script>
 </body>
 </html>
+
 
