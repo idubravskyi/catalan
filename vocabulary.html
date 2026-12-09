@@ -192,7 +192,7 @@
   <section class="card filter-bar" style="display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 52px!important;gap:12px!important;align-items:end!important">
     <label style="min-width:0!important;margin:0!important">Рівень
       <select id="levelSelect">
-        <option value="level0">Level 0 (books) · 60</option>
+        <option value="level0">Level 0 (books) · 90</option>
         <option value="level1">Level 1 · 280</option>
         <option value="level2">Level 2 · 250</option>
         <option value="level3">Level 3 · 250</option>
@@ -265,7 +265,37 @@ const RAW_LEVELS=[
   ["absorbir","поглинати","verb","El cranc dels cocoters",93],
   ["foradar","пробивати отвір","verb","El cranc dels cocoters",94],
   ["alimentar-se de","харчуватися чимось","verb","El cranc dels cocoters",95],
-  ["subjectar","утримувати, притримувати","verb","El cranc dels cocoters",96]
+  ["subjectar","утримувати, притримувати","verb","El cranc dels cocoters",96],
+  ["el fenomen òptic","оптичне явище","noun","Fenòmens òptics del cel",97],
+  ["la llum solar","сонячне світло","noun","Fenòmens òptics del cel",98],
+  ["el raig de Sol","сонячний промінь","noun","Fenòmens òptics del cel",99],
+  ["el minut llum","світлова хвилина","noun","Fenòmens òptics del cel",100],
+  ["l’any llum","світловий рік","noun","Fenòmens òptics del cel",101],
+  ["recórrer","долати відстань","verb","Fenòmens òptics del cel",102],
+  ["la barreja","суміш","noun","Fenòmens òptics del cel",103],
+  ["la longitud d’ona","довжина хвилі","noun","Fenòmens òptics del cel",104],
+  ["l’indi","індиго, темно-синій колір","noun","Fenòmens òptics del cel",105],
+  ["la partícula","частинка","noun","Fenòmens òptics del cel",106],
+  ["el vapor d’aigua","водяна пара","noun","Fenòmens òptics del cel",107],
+  ["la pols","пил","noun","Fenòmens òptics del cel",108],
+  ["descompondre’s","розкладатися на складові","verb","Fenòmens òptics del cel",109],
+  ["l’alba","світанок","noun","Fenòmens òptics del cel",110],
+  ["el capvespre","надвечір’я","noun","Fenòmens òptics del cel",111],
+  ["oblic","косий, під кутом","adjective","Fenòmens òptics del cel",112],
+  ["dispersar","розсіювати","verb","Fenòmens òptics del cel",113],
+  ["el crepuscle","сутінки","noun","Fenòmens òptics del cel",114],
+  ["vermellós","червонуватий","adjective","Fenòmens òptics del cel",115],
+  ["enfosquir-se","темніти","verb","Fenòmens òptics del cel",116],
+  ["el xàfec","злива","noun","Fenòmens òptics del cel",117],
+  ["reflectir","відбивати","verb","Fenòmens òptics del cel",118],
+  ["rebotar","відскакувати","verb","Fenòmens òptics del cel",119],
+  ["l’arc de Sant Martí","веселка","noun","Fenòmens òptics del cel",120],
+  ["l’halo","гало, світлове кільце","noun","Fenòmens òptics del cel",121],
+  ["el cirrus","периста хмара","noun","Fenòmens òptics del cel",122],
+  ["refractar-se","заломлюватися","verb","Fenòmens òptics del cel",123],
+  ["el parheli","паргелій, несправжнє сонце","noun","Fenòmens òptics del cel",124],
+  ["el miratge","міраж","noun","Fenòmens òptics del cel",125],
+  ["la densitat","густина","noun","Fenòmens òptics del cel",126]
  ]}
 ];
 
@@ -447,6 +477,163 @@ const PHRASE_BLOCKS=[...(window.CATALAN_BLOCKS||[]),{"id":"book-el-boligraf","le
     {
       "ca": "Fa servir dues potes per subjectar la closca.",
       "uk": "Він утримує мушлю двома ногами."
+    }
+  ]
+},
+{
+  "id": "book-fenomens-optics-del-cel",
+  "level": "level0",
+  "title": "Fenòmens òptics del cel",
+  "phrases": [
+    {
+      "ca": "Un fenomen òptic canvia el que veiem.",
+      "uk": "Оптичне явище змінює те, що ми бачимо.",
+      "vocabularyDisplay": "el fenomen òptic"
+    },
+    {
+      "ca": "La llum solar arriba a la Terra.",
+      "uk": "Сонячне світло доходить до Землі.",
+      "vocabularyDisplay": "la llum solar"
+    },
+    {
+      "ca": "Un raig de Sol passa entre els núvols.",
+      "uk": "Сонячний промінь проходить між хмарами.",
+      "vocabularyDisplay": "el raig de Sol"
+    },
+    {
+      "ca": "Un minut llum és una distància.",
+      "uk": "Світлова хвилина — це відстань.",
+      "vocabularyDisplay": "el minut llum"
+    },
+    {
+      "ca": "Un any llum mesura una distància.",
+      "uk": "Світловий рік є одиницею відстані.",
+      "vocabularyDisplay": "l’any llum"
+    },
+    {
+      "ca": "La llum pot recórrer una gran distància.",
+      "uk": "Світло може подолати велику відстань.",
+      "vocabularyDisplay": "recórrer"
+    },
+    {
+      "ca": "La barreja de colors dona llum blanca.",
+      "uk": "Суміш кольорів дає біле світло.",
+      "vocabularyDisplay": "la barreja"
+    },
+    {
+      "ca": "Cada color té una longitud d’ona diferent.",
+      "uk": "Кожен колір має іншу довжину хвилі.",
+      "vocabularyDisplay": "la longitud d’ona"
+    },
+    {
+      "ca": "L’indi és un dels colors de l’arc de Sant Martí.",
+      "uk": "Індиго — один із кольорів веселки.",
+      "vocabularyDisplay": "l’indi"
+    },
+    {
+      "ca": "Una partícula de pols és molt petita.",
+      "uk": "Частинка пилу дуже маленька.",
+      "vocabularyDisplay": "la partícula"
+    },
+    {
+      "ca": "Hi ha vapor d’aigua a l’aire.",
+      "uk": "У повітрі є водяна пара.",
+      "vocabularyDisplay": "el vapor d’aigua"
+    },
+    {
+      "ca": "La pols està suspesa a l’aire.",
+      "uk": "Пил у повітрі перебуває у зваженому стані.",
+      "vocabularyDisplay": "la pols"
+    },
+    {
+      "ca": "En una gota, la llum pot descompondre’s en colors.",
+      "uk": "У краплі світло може розкластися на кольори.",
+      "vocabularyDisplay": "descompondre’s"
+    },
+    {
+      "ca": "A l’alba, el cel pot ser vermell.",
+      "uk": "На світанку небо може бути червоним.",
+      "vocabularyDisplay": "l’alba"
+    },
+    {
+      "ca": "Al capvespre, el Sol és baix.",
+      "uk": "Надвечір Сонце стоїть низько.",
+      "vocabularyDisplay": "el capvespre"
+    },
+    {
+      "ca": "El raig incideix en un angle oblic.",
+      "uk": "Промінь падає під косим кутом.",
+      "vocabularyDisplay": "oblic"
+    },
+    {
+      "ca": "L’aire pot dispersar la llum.",
+      "uk": "Повітря може розсіювати світло.",
+      "vocabularyDisplay": "dispersar"
+    },
+    {
+      "ca": "Al crepuscle, el cel canvia de color.",
+      "uk": "У сутінках небо змінює колір.",
+      "vocabularyDisplay": "el crepuscle"
+    },
+    {
+      "ca": "El cel té un to vermellós.",
+      "uk": "Небо має червонуватий відтінок.",
+      "vocabularyDisplay": "vermellós"
+    },
+    {
+      "ca": "El cel pot enfosquir-se abans de ploure.",
+      "uk": "Небо може потемніти перед дощем.",
+      "vocabularyDisplay": "enfosquir-se"
+    },
+    {
+      "ca": "Ve un xàfec.",
+      "uk": "Наближається злива.",
+      "vocabularyDisplay": "el xàfec"
+    },
+    {
+      "ca": "Un mirall pot reflectir la llum.",
+      "uk": "Дзеркало може відбивати світло.",
+      "vocabularyDisplay": "reflectir"
+    },
+    {
+      "ca": "La llum pot rebotar en una gota.",
+      "uk": "Світло може відбитися всередині краплі.",
+      "vocabularyDisplay": "rebotar"
+    },
+    {
+      "ca": "Veiem l’arc de Sant Martí amb el Sol a l’esquena.",
+      "uk": "Ми бачимо веселку, коли Сонце позаду нас.",
+      "vocabularyDisplay": "l’arc de Sant Martí"
+    },
+    {
+      "ca": "L’halo és un cercle de llum.",
+      "uk": "Гало — це світлове кільце.",
+      "vocabularyDisplay": "l’halo"
+    },
+    {
+      "ca": "Un cirrus és un núvol alt.",
+      "uk": "Периста хмара розташована високо.",
+      "vocabularyDisplay": "el cirrus"
+    },
+    {
+      "ca": "La llum pot refractar-se en el gel.",
+      "uk": "Світло може заломлюватися в льоді.",
+      "vocabularyDisplay": "refractar-se"
+    },
+    {
+      "ca": "Un parheli és una taca lluminosa al costat del Sol.",
+      "uk": "Паргелій — яскрава пляма збоку від Сонця.",
+      "vocabularyDisplay": "el parheli"
+    },
+    {
+      "ca": "Un miratge fa que la carretera sembli mullada.",
+      "uk": "Через міраж дорога здається мокрою.",
+      "vocabularyDisplay": "el miratge"
+    },
+    {
+      "ca": "Les capes d’aire poden tenir una densitat diferent.",
+      "uk": "Шари повітря можуть мати різну густину.",
+      "vocabularyDisplay": "la densitat"
     }
   ]
 }
@@ -843,6 +1030,7 @@ function wordMatchVariants(w){
  return [...out];
 }
 function phraseContainsWord(p,w){
+ if(p.vocabularyDisplay)return p.blockTitle===w.topic&&p.vocabularyDisplay===w.display;
  const text=" "+phraseNorm((p.termCa||"")+" "+p.ca)+" ";
  return wordMatchVariants(w).some(v=>text.includes(" "+v+" "));
 }
