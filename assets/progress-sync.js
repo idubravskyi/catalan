@@ -121,40 +121,104 @@ else{z.mastered={...a.mastered,...b.mastered};z.stats={...a.stats};for(const [id
 return z;
 }
 const liveVocabulary=/\/vocabulary(\.html)?$/.test(location.pathname);
-let busy=false, timers={},dirty=new Set(), label, lastStatus="Підключення до бази…", activeExercise=/\/(vocabulary|grammar)(\.html)?$/.test(location.pathname);
+let busy=false, label, lastStatus="Підключення до бази…", activeExercise=/\/(vocabulary|grammar)(\.html)?$/.test(location.pathname);
+const pending=new Map(), uploading=new Set();
 function status(msg){lastStatus=msg;if(label)label.textContent=msg;}
 function url(k){return endpoint+"?profile="+encodeURIComponent(PROFILE)+"&key="+encodeURIComponent(k);}
-async function request(k,value){const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),8000);try{const r=await fetch(url(k),{method:value===undefined?"GET":"PUT",headers:{...(value===undefined?{}:{"Content-Type":"application/json"})},body:value,signal:ctrl.signal,cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return (await r.json()).value;}finally{clearTimeout(timeout);}}
+async function request(k,value){
+ const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),12000);
+ try{
+  const write=value!==undefined;
+  const r=await fetch(url(k),{method:write?"PUT":"GET",headers:write?{"Content-Type":"application/json"}:{},body:value,keepalive:write&&new TextEncoder().encode(value).length<60000,signal:ctrl.signal,cache:"no-store"});
+  if(!r.ok)throw Error("HTTP "+r.status);
+  return (await r.json()).value;
+ }finally{clearTimeout(timeout);}
+}
 function merged(k,a,b){return JSON.stringify(merge(k,a?JSON.parse(a):null,b?JSON.parse(b):null));}
+function apply(k,remote,initial){
+ const local=localStorage.getItem(k);
+ if(remote===null||remote===local||activeExercise&&!initial&&!liveVocabulary)return false;
+ const value=local===null?remote:merged(k,remote,local);
+ if(value===local)return false;
+ nativeSet.call(localStorage,k,value);
+ if(liveVocabulary&&!initial)window.dispatchEvent(new CustomEvent("catalan-progress-updated",{detail:{key:k}}));
+ return true;
+}
+async function upload(k){
+ if(uploading.has(k)||!pending.has(k))return;
+ uploading.add(k);
+ try{
+  while(pending.has(k)){
+   const value=pending.get(k);
+   pending.delete(k);
+   try{
+    const remote=await request(k,value);
+    apply(k,remote,false);
+   }catch(error){
+    pending.set(k,pending.has(k)?merged(k,value,pending.get(k)):value);
+    status("Прогрес локально · сервер недоступний");
+    break;
+   }
+  }
+ }finally{uploading.delete(k);}
+}
+function changedEntries(before,after){
+ return Object.fromEntries(Object.entries(after||{}).filter(([id,value])=>JSON.stringify(before?.[id])!==JSON.stringify(value)));
+}
+function progressUpdate(k,before,value){
+ const current=JSON.parse(value),previous=before===null?(Array.isArray(current)?[]:{}):JSON.parse(before);
+ if(k.startsWith("catVocabularyPracticeV1:")){
+  const existing=new Set(previous.map(record=>JSON.stringify(record)));
+  return JSON.stringify(current.filter(record=>!existing.has(JSON.stringify(record))));
+ }
+ if(!k.startsWith("catVocabularyAdaptiveV3:"))return value;
+ const coverage={};
+ for(const [mode,ids] of Object.entries(current.modeCoverage||{})){
+  const old=new Set(previous.modeCoverage?.[mode]||[]);
+  const added=ids.filter(id=>!old.has(id));
+  if(added.length)coverage[mode]=added;
+ }
+ return JSON.stringify({
+  words:Object.fromEntries(Object.entries(changedEntries(previous.words,current.words)).filter(([id,word])=>previous.words?.[id]||Object.values(word).some(Boolean))),
+  modeCoverage:coverage,
+  activityDays:changedEntries(previous.activityDays,current.activityDays),
+  activityWork:changedEntries(previous.activityWork,current.activityWork),
+  activityCompletion:changedEntries(previous.activityCompletion,current.activityCompletion)
+ });
+}
+Storage.prototype.setItem=function(key,value){
+ const k=String(key),tracked=this===localStorage&&KEYS.includes(k);
+ const before=tracked?this.getItem(k):null;
+ nativeSet.call(this,key,value);
+ if(!tracked||before===String(value))return;
+ let update;
+ try{update=progressUpdate(k,before,String(value));}catch(error){update=String(value);}
+ pending.set(k,pending.has(k)?merged(k,pending.get(k),update):update);
+ void upload(k);
+};
 async function sync(initial=false){
-if(busy)return false;busy=true;let changed=false,failed=false;
-try{status("Синхронізація…");for(const k of KEYS){
-try{
-const remote=await request(k);
-const local=localStorage.getItem(k);
-const combined=local!==null&&remote!==null?merged(k,remote,local):local??remote;
-if(combined===null)continue;
-const stored=combined!==remote?await request(k,combined):remote;
-const latest=localStorage.getItem(k);
-const finalValue=latest!==local&&latest!==null?merged(k,stored,latest):stored;
-if(finalValue!==latest&&(!activeExercise||initial||liveVocabulary)){
-  nativeSet.call(localStorage,k,finalValue);
-  changed=true;
-  if(liveVocabulary&&!initial)window.dispatchEvent(new CustomEvent("catalan-progress-updated",{detail:{key:k}}));
+ if(busy)return false;
+ busy=true;
+ try{
+  const results=await Promise.allSettled(KEYS.map(async k=>{
+   const local=localStorage.getItem(k);
+   const remote=await request(k,initial&&local!==null?local:undefined);
+   return apply(k,remote,initial);
+  }));
+  status(results.some(r=>r.status==="rejected")?"Прогрес локально · сервер недоступний":"Прогрес синхронізовано");
+  return results.some(r=>r.status==="fulfilled"&&r.value);
+ }finally{busy=false;}
 }
-if(latest!==local||activeExercise&&!initial&&!liveVocabulary&&finalValue!==latest){dirty.add(k);}else dirty.delete(k);
-}catch(e){failed=true;}
-}status(failed?"Прогрес локально · сервер недоступний":"Прогрес синхронізовано");return changed;
-}catch(e){status("Прогрес локально · сервер недоступний");return false;}finally{busy=false;}
-}
-Storage.prototype.setItem=function(k,v){nativeSet.call(this,k,v);if(this===localStorage&&KEYS.includes(String(k))){dirty.add(String(k));clearTimeout(timers[k]);timers[k]=setTimeout(()=>sync(false),350);}};
-function ui(){const box=document.createElement("div");box.style.cssText="padding:8px 16px;text-align:center;font:13px system-ui;background:#eef2ff;color:#243c78";label=document.createElement("span");box.append(label);const button=document.createElement("button");button.textContent=token?"Оновити прогрес":"Підключити синхронізацію";button.style.cssText="margin-left:10px;padding:5px 12px";button.onclick=()=>{if(token){if(activeExercise){location.reload();}else sync(true).then(ch=>{if(ch)location.reload();});}else location.href="sync.html";};box.append(button);document.body.prepend(box);status(lastStatus);}
 window.CATALAN_PROGRESS_SYNC={profile:PROFILE,keys:KEYS,sync:()=>sync(true)};
 window.CATALAN_SYNC_READY=sync(true);
-// Sync is automatic; no toolbar is displayed.
-if(token)setInterval(()=>{if(!activeExercise||dirty.size||(liveVocabulary&&document.visibilityState==="visible"))sync(false).then(ch=>{if(ch&&!activeExercise)location.reload();});},15000);
-if(liveVocabulary){
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync(false);});
-  window.addEventListener("online",()=>sync(false));
+function retryUploads(){for(const k of pending.keys())void upload(k);}
+function refresh(){
+ retryUploads();
+ if(!activeExercise||(liveVocabulary&&document.visibilityState==="visible")){
+  void sync(false).then(changed=>{if(changed&&!activeExercise)location.reload();});
+ }
 }
+setInterval(refresh,15000);
+document.addEventListener("visibilitychange",refresh);
+window.addEventListener("online",refresh);
 })();
