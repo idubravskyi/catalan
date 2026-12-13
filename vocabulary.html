@@ -192,7 +192,7 @@
   <section class="card filter-bar" style="display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 52px!important;gap:12px!important;align-items:end!important">
     <label style="min-width:0!important;margin:0!important">Рівень
       <select id="levelSelect">
-        <option value="level0">Level 0 (books) · 90</option>
+        <option value="level0">Level 0 (books) · 120</option>
         <option value="level1">Level 1 · 280</option>
         <option value="level2">Level 2 · 250</option>
         <option value="level3">Level 3 · 250</option>
@@ -295,7 +295,37 @@ const RAW_LEVELS=[
   ["refractar-se","заломлюватися","verb","Fenòmens òptics del cel",123],
   ["el parheli","паргелій, несправжнє сонце","noun","Fenòmens òptics del cel",124],
   ["el miratge","міраж","noun","Fenòmens òptics del cel",125],
-  ["la densitat","густина","noun","Fenòmens òptics del cel",126]
+  ["la densitat","густина","noun","Fenòmens òptics del cel",126],
+  ["el coet","ракета","noun","Sabates i coets",127],
+  ["el microcoet","мікроракета","noun","Sabates i coets",128],
+  ["els Jocs Olímpics","Олімпійські ігри","noun","Sabates i coets",129],
+  ["fer trampes","шахраювати, грати нечесно","verb","Sabates i coets",130],
+  ["el corredor","бігун","noun","Sabates i coets",131],
+  ["la medalla d’or","золота медаль","noun","Sabates i coets",132],
+  ["impedir","перешкоджати, не дати зробити","verb","Sabates i coets",133],
+  ["aixafar els plans","зірвати плани","verb","Sabates i coets",134],
+  ["la vamba","кросівок","noun","Sabates i coets",135],
+  ["el dopatge","допінг","noun","Sabates i coets",136],
+  ["l’avantatge","перевага","noun","Sabates i coets",137],
+  ["la propaganda","пропаганда","noun","Sabates i coets",138],
+  ["la cursa","забіг, перегони","noun","Sabates i coets",139],
+  ["en persona","особисто","adverb","Sabates i coets",140],
+  ["batre un rècord","побити рекорд","verb","Sabates i coets",141],
+  ["afanyar-se","поспішати","verb","Sabates i coets",142],
+  ["la prova d’atletisme","змагання з легкої атлетики","noun","Sabates i coets",143],
+  ["colar-se","пробратися, прослизнути","verb","Sabates i coets",144],
+  ["el vestuari","роздягальня","noun","Sabates i coets",145],
+  ["el punt de control","контрольний пункт","noun","Sabates i coets",146],
+  ["abaixar la veu","говорити тихіше","verb","Sabates i coets",147],
+  ["a l’engròs","з розмахом, у великих масштабах","adverb","Sabates i coets",148],
+  ["estar de servei","бути на чергуванні","verb","Sabates i coets",149],
+  ["desafiar","кинути виклик, не підкоритися","verb","Sabates i coets",150],
+  ["brindar","піднімати тост","verb","Sabates i coets",151],
+  ["la taquilla","шафка","noun","Sabates i coets",152],
+  ["el maletí","невелика валіза, кейс","noun","Sabates i coets",153],
+  ["anar amb compte","бути обережним","verb","Sabates i coets",154],
+  ["tenir pressa","поспішати","verb","Sabates i coets",155],
+  ["mentrestant","тим часом","adverb","Sabates i coets",156]
  ]}
 ];
 
@@ -634,6 +664,163 @@ const PHRASE_BLOCKS=[...(window.CATALAN_BLOCKS||[]),{"id":"book-el-boligraf","le
       "ca": "Les capes d’aire poden tenir una densitat diferent.",
       "uk": "Шари повітря можуть мати різну густину.",
       "vocabularyDisplay": "la densitat"
+    }
+  ]
+},
+{
+  "id": "book-sabates-i-coets",
+  "level": "level0",
+  "title": "Sabates i coets",
+  "phrases": [
+    {
+      "ca": "El coet s’enlaira.",
+      "uk": "Ракета злітає.",
+      "vocabularyDisplay": "el coet"
+    },
+    {
+      "ca": "Al còmic, la sabata porta un microcoet.",
+      "uk": "У коміксі в кросівку є мікроракета.",
+      "vocabularyDisplay": "el microcoet"
+    },
+    {
+      "ca": "Els Jocs Olímpics se celebren a Berlín en el còmic.",
+      "uk": "У коміксі Олімпійські ігри проходять у Берліні.",
+      "vocabularyDisplay": "els Jocs Olímpics"
+    },
+    {
+      "ca": "No es pot fer trampes en una cursa.",
+      "uk": "Під час забігу не можна шахраювати.",
+      "vocabularyDisplay": "fer trampes"
+    },
+    {
+      "ca": "El corredor arriba a la meta.",
+      "uk": "Бігун дістається фінішу.",
+      "vocabularyDisplay": "el corredor"
+    },
+    {
+      "ca": "L’atleta guanya una medalla d’or.",
+      "uk": "Спортсмен здобуває золоту медаль.",
+      "vocabularyDisplay": "la medalla d’or"
+    },
+    {
+      "ca": "Volen impedir el frau.",
+      "uk": "Вони хочуть завадити шахрайству.",
+      "vocabularyDisplay": "impedir"
+    },
+    {
+      "ca": "Els agents volen aixafar els plans de Hitler.",
+      "uk": "Агенти хочуть зірвати плани Гітлера.",
+      "vocabularyDisplay": "aixafar els plans"
+    },
+    {
+      "ca": "La vamba és dins del maletí.",
+      "uk": "Кросівок лежить у валізці.",
+      "vocabularyDisplay": "la vamba"
+    },
+    {
+      "ca": "El dopatge està prohibit en l’esport.",
+      "uk": "Допінг у спорті заборонений.",
+      "vocabularyDisplay": "el dopatge"
+    },
+    {
+      "ca": "Les vambes donarien un avantatge als corredors.",
+      "uk": "Кросівки дали б бігунам перевагу.",
+      "vocabularyDisplay": "l’avantatge"
+    },
+    {
+      "ca": "El règim fa servir la propaganda.",
+      "uk": "Режим використовує пропаганду.",
+      "vocabularyDisplay": "la propaganda"
+    },
+    {
+      "ca": "La cursa comença aviat.",
+      "uk": "Забіг скоро почнеться.",
+      "vocabularyDisplay": "la cursa"
+    },
+    {
+      "ca": "Vol donar les vambes en persona.",
+      "uk": "Він хоче передати кросівки особисто.",
+      "vocabularyDisplay": "en persona"
+    },
+    {
+      "ca": "L’atleta vol batre un rècord.",
+      "uk": "Спортсмен хоче побити рекорд.",
+      "vocabularyDisplay": "batre un rècord"
+    },
+    {
+      "ca": "Hem d’afanyar-nos per arribar a temps.",
+      "uk": "Треба поквапитися, щоб прибути вчасно.",
+      "vocabularyDisplay": "afanyar-se"
+    },
+    {
+      "ca": "La prova d’atletisme és a l’estadi.",
+      "uk": "Змагання з легкої атлетики відбувається на стадіоні.",
+      "vocabularyDisplay": "la prova d’atletisme"
+    },
+    {
+      "ca": "Volen colar-se als vestuaris.",
+      "uk": "Вони хочуть пробратися в роздягальні.",
+      "vocabularyDisplay": "colar-se"
+    },
+    {
+      "ca": "El vestuari és a prop de la pista.",
+      "uk": "Роздягальня розташована біля бігової доріжки.",
+      "vocabularyDisplay": "el vestuari"
+    },
+    {
+      "ca": "Hi ha tres guàrdies al punt de control.",
+      "uk": "На контрольному пункті троє охоронців.",
+      "vocabularyDisplay": "el punt de control"
+    },
+    {
+      "ca": "Has d’abaixar la veu.",
+      "uk": "Тобі треба говорити тихіше.",
+      "vocabularyDisplay": "abaixar la veu"
+    },
+    {
+      "ca": "Al còmic, ho fan tot a l’engròs.",
+      "uk": "У коміксі вони все роблять з розмахом.",
+      "vocabularyDisplay": "a l’engròs"
+    },
+    {
+      "ca": "Els guàrdies estan de servei.",
+      "uk": "Охоронці на чергуванні.",
+      "vocabularyDisplay": "estar de servei"
+    },
+    {
+      "ca": "No volen desafiar l’ordre.",
+      "uk": "Вони не хочуть порушувати наказ.",
+      "vocabularyDisplay": "desafiar"
+    },
+    {
+      "ca": "Volen brindar per la victòria.",
+      "uk": "Вони хочуть підняти тост за перемогу.",
+      "vocabularyDisplay": "brindar"
+    },
+    {
+      "ca": "El maletí és dins d’una taquilla.",
+      "uk": "Валізка лежить у шафці.",
+      "vocabularyDisplay": "la taquilla"
+    },
+    {
+      "ca": "El doctor porta un maletí.",
+      "uk": "Доктор несе валізку.",
+      "vocabularyDisplay": "el maletí"
+    },
+    {
+      "ca": "Cal anar amb compte amb el maletí.",
+      "uk": "З валізкою треба бути обережним.",
+      "vocabularyDisplay": "anar amb compte"
+    },
+    {
+      "ca": "El doctor té pressa.",
+      "uk": "Доктор поспішає.",
+      "vocabularyDisplay": "tenir pressa"
+    },
+    {
+      "ca": "Mentrestant, els atletes esperen.",
+      "uk": "Тим часом спортсмени чекають.",
+      "vocabularyDisplay": "mentrestant"
     }
   ]
 }
