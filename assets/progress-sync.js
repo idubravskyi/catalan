@@ -120,15 +120,16 @@ if(k.startsWith("catVocabularyAdaptiveV3:")){z.words={...a.words};for(const [id,
 else{z.mastered={...a.mastered,...b.mastered};z.stats={...a.stats};for(const [id,s] of Object.entries(b.stats||{})){const p=z.stats[id]||{};z.stats[id]={...p,...s,correct:Math.max(p.correct||0,s.correct||0),wrong:Math.max(p.wrong||0,s.wrong||0)};}for(const [id,t] of Object.entries(z.activityCompletion)){if(t>0)z.mastered[id]=true;else if(t<0)delete z.mastered[id];}}
 return z;
 }
+const liveVocabulary=/\/vocabulary(\.html)?$/.test(location.pathname);
 let busy=false, timers={},dirty=new Set(), label, lastStatus="Підключення до бази…", activeExercise=/\/(vocabulary|grammar)(\.html)?$/.test(location.pathname);
 function status(msg){lastStatus=msg;if(label)label.textContent=msg;}
 function url(k){return endpoint+"?profile="+encodeURIComponent(PROFILE)+"&key="+encodeURIComponent(k);}
 async function request(k,value){const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),8000);try{const r=await fetch(url(k),{method:value===undefined?"GET":"PUT",headers:{...(value===undefined?{}:{"Content-Type":"application/json"})},body:value,signal:ctrl.signal,cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return (await r.json()).value;}finally{clearTimeout(timeout);}}
 function merged(k,a,b){return JSON.stringify(merge(k,a?JSON.parse(a):null,b?JSON.parse(b):null));}
 async function sync(initial=false){
-if(busy)return false;busy=true;let changed=false;
+if(busy)return false;busy=true;let changed=false,failed=false;
 try{status("Синхронізація…");for(const k of KEYS){
-const before=localStorage.getItem(k);
+try{
 const remote=await request(k);
 const local=localStorage.getItem(k);
 const combined=local!==null&&remote!==null?merged(k,remote,local):local??remote;
@@ -136,9 +137,14 @@ if(combined===null)continue;
 const stored=combined!==remote?await request(k,combined):remote;
 const latest=localStorage.getItem(k);
 const finalValue=latest!==local&&latest!==null?merged(k,stored,latest):stored;
-if(finalValue!==latest&&(!activeExercise||initial)){nativeSet.call(localStorage,k,finalValue);changed=true;}
-if(latest!==local||activeExercise&&!initial&&finalValue!==latest){dirty.add(k);}else dirty.delete(k);
-}status("Прогрес синхронізовано");return changed;
+if(finalValue!==latest&&(!activeExercise||initial||liveVocabulary)){
+  nativeSet.call(localStorage,k,finalValue);
+  changed=true;
+  if(liveVocabulary&&!initial)window.dispatchEvent(new CustomEvent("catalan-progress-updated",{detail:{key:k}}));
+}
+if(latest!==local||activeExercise&&!initial&&!liveVocabulary&&finalValue!==latest){dirty.add(k);}else dirty.delete(k);
+}catch(e){failed=true;}
+}status(failed?"Прогрес локально · сервер недоступний":"Прогрес синхронізовано");return changed;
 }catch(e){status("Прогрес локально · сервер недоступний");return false;}finally{busy=false;}
 }
 Storage.prototype.setItem=function(k,v){nativeSet.call(this,k,v);if(this===localStorage&&KEYS.includes(String(k))){dirty.add(String(k));clearTimeout(timers[k]);timers[k]=setTimeout(()=>sync(false),350);}};
@@ -146,5 +152,9 @@ function ui(){const box=document.createElement("div");box.style.cssText="padding
 window.CATALAN_PROGRESS_SYNC={profile:PROFILE,keys:KEYS,sync:()=>sync(true)};
 window.CATALAN_SYNC_READY=sync(true);
 // Sync is automatic; no toolbar is displayed.
-if(token)setInterval(()=>{if(!activeExercise||dirty.size)sync(false).then(ch=>{if(ch&&!activeExercise)location.reload();});},15000);
+if(token)setInterval(()=>{if(!activeExercise||dirty.size||(liveVocabulary&&document.visibilityState==="visible"))sync(false).then(ch=>{if(ch&&!activeExercise)location.reload();});},15000);
+if(liveVocabulary){
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync(false);});
+  window.addEventListener("online",()=>sync(false));
+}
 })();
