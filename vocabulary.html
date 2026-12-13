@@ -150,7 +150,7 @@
 @media(min-width:900px) and (orientation:landscape){.panel{min-height:560px}}
 </style>
 <script src="assets/profile.js"></script>
-<script src="assets/progress-sync.js?v=20261129-hidden"></script>
+<script src="assets/progress-sync.js?v=20261213-vocabulary-sync"></script>
 <script src="assets/activity-calendar.js?v=4"></script>
 </head>
 <body>
@@ -373,12 +373,16 @@ const SKILL_LABEL={meaning:"Meaning",recall:"Recall"};
 const POS_UK={word:"слово",article:"артикль",noun:"іменник",verb:"дієслово",adjective:"прикметник",adverb:"прислівник",pronoun:"займенник",interjection:"вигук",number:"числівник",conjunction:"сполучник",preposition:"прийменник"};
 
 function blankWord(){return {meaning:0,recall:0,seen:0,errors:0,streak:0,last:0,next:0}}
-let data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:{}};
+let data=readWordProgress();
+function readWordProgress(){
+const data=JSON.parse(localStorage.getItem(STORE)||"null")||{words:{}};
 if(!data.modeCoverage)data.modeCoverage={};
 for(const key of ["cards","meaning","recall","match"]){
   if(!Array.isArray(data.modeCoverage[key]))data.modeCoverage[key]=[];
 }
 for(const w of WORDS) if(!data.words[w.id]) data.words[w.id]=blankWord();
+return data;
+}
 
 let mode="cards",selectedLevel="level0",selectedTopic="",weakOnly=false,cardIndex=0;
 let learnSession=null,matchState=null,dictPage=0,dictSearch="";
@@ -1457,6 +1461,16 @@ if(params.get("review")==="1"){
     weakOnly=false;
   }
 }
+
+window.addEventListener("catalan-progress-updated",({detail})=>{
+ if(detail.key===STORE)data=readWordProgress();
+ else if(detail.key===PHRASE_RECORD_KEY)phraseRecords=JSON.parse(localStorage.getItem(PHRASE_RECORD_KEY)||"[]");
+ else return;
+ updateTopics();
+ refreshStats();
+ refreshModeProgress();
+ if(mode==="dict")renderDictionary();
+});
 
 if(["phrase-choice","phrase-write","phrase-build","meaning","recall","match"].includes(normalizedMode)) selectMode(normalizedMode); else renderCards();
 
