@@ -6,7 +6,9 @@
 <meta name="robots" content="noindex">
 <title>Catalan · Прогрес</title>
 <link rel="stylesheet" href="assets/styles.css?v=20261122-homefix1">
-<script src="assets/energy-vocabulary.js?v=20261127-energy"></script>
+<script src="assets/energy-use-vocabulary.js?v=20261206"></script>
+<script src="assets/energy-vocabulary.js?v=20261130-simple-conservation"></script>
+<script src="assets/grammar-orthography.js?v=20261215-level-progress"></script>
 <script src="assets/vocab-level1.js"></script>
 <script src="assets/vocab-level2.js"></script>
 <script src="assets/vocab-level3.js"></script>
@@ -69,7 +71,7 @@
   </div>
 
   <section class="progress-hero">
-    <div class="progress-card"><div class="big" id="knownWords">0 / 1030</div><div class="label">засвоєно слів</div></div>
+    <div class="progress-card"><div class="big" id="knownWords">0 / 1271</div><div class="label">засвоєно слів</div></div>
     <div class="progress-card"><div class="big" id="reviewWords">0</div><div class="label">слів для повторення</div></div>
     <div class="progress-card"><div class="big" id="phraseAttempts">0</div><div class="label">вправ із фразами</div></div>
     <div class="progress-card"><div class="big" id="phraseAccuracy">—</div><div class="label">точність практики фраз</div></div>
@@ -123,10 +125,126 @@ const RAW_LEVELS=[
  {id:"level1",label:"Level 1",items:window.CATALAN_VOCAB_LEVEL1||[]},
  {id:"level2",label:"Level 2",items:window.CATALAN_VOCAB_LEVEL2||[]},
  {id:"level3",label:"Level 3",items:window.CATALAN_VOCAB_LEVEL3||[]},
- {id:"level4",label:"Level 4",items:window.CATALAN_VOCAB_LEVEL4||[]}
+ {id:"level4",label:"Level 4",items:window.CATALAN_VOCAB_LEVEL4||[]},
+ {id:"level0",label:"Level 0 (books)",items:[
+  ["la boleta","маленька кулька","noun","El bolígraf",1],["la punta","кінчик","noun","El bolígraf",2],["dosificar","дозувати","verb","El bolígraf",4],["la tinta","чорнило","noun","El bolígraf",5],["rodar","котитися; обертатися","verb","El bolígraf",6],["el funcionament","функціонування","noun","El bolígraf",7],["l’invent","винахід","noun","El bolígraf",8],["la ploma","перова ручка","noun","El bolígraf",14],["encallar-se","застрягати","verb","El bolígraf",15],["l’entrevista","інтерв’ю","noun","El bolígraf",18],["travessar","перетинати","verb","El bolígraf",21],["el bassal","калюжа","noun","El bolígraf",22],["l’observació","спостереження","noun","El bolígraf",25],["patentar","патентувати","verb","El bolígraf",27],["el prototip","прототип","noun","El bolígraf",28],["comercialitzar","випускати на ринок","verb","El bolígraf",29],["el reportatge","репортаж","noun","El bolígraf",30],["el suport","підтримка","noun","El bolígraf",34],["traslladar-se","переїжджати","verb","El bolígraf",37],["el visat","віза","noun","El bolígraf",39],["el soci","партнер","noun","El bolígraf",44],["llançar","випускати; запускати","verb","El bolígraf",47],["el botiguer","продавець; власник крамниці","noun","El bolígraf",50],["considerar","вважати","verb","El bolígraf",51],["l’eina","інструмент; знаряддя","noun","El bolígraf",52],["la joguina","іграшка","noun","El bolígraf",53],["la ironia","іронія","noun","El bolígraf",54],["de baix cost","недорогий","adjective","El bolígraf",62],["contribuir","сприяти","verb","El bolígraf",64],["popularitzar","популяризувати","verb","El bolígraf",66],
+  ["el cranc dels cocoters","кокосовий краб","noun","El cranc dels cocoters",67],
+  ["el bernat ermità","рак-самітник","noun","El cranc dels cocoters",68],
+  ["topar amb","натрапити на","verb","El cranc dels cocoters",69],
+  ["arrossegar","тягнути за собою","verb","El cranc dels cocoters",70],
+  ["la closca","мушля, тверда оболонка","noun","El cranc dels cocoters",71],
+  ["el cargol marí","морський равлик","noun","El cranc dels cocoters",72],
+  ["amagar-se","ховатися","verb","El cranc dels cocoters",73],
+  ["cohibit","ніяковий, збентежений","adjective","El cranc dels cocoters",74],
+  ["gegant","велетенський","adjective","El cranc dels cocoters",75],
+  ["l’artròpode","членистоноге","noun","El cranc dels cocoters",76],
+  ["terrestre","наземний","adjective","El cranc dels cocoters",77],
+  ["l’exosquelet","зовнішній скелет","noun","El cranc dels cocoters",78],
+  ["el crustaci","ракоподібна тварина","noun","El cranc dels cocoters",79],
+  ["l’exemplar","особина, екземпляр","noun","El cranc dels cocoters",80],
+  ["el mol·lusc","молюск","noun","El cranc dels cocoters",81],
+  ["l’abdomen","черевце","noun","El cranc dels cocoters",82],
+  ["tou","м’який","adjective","El cranc dels cocoters",83],
+  ["endurir-se","твердіти","verb","El cranc dels cocoters",84],
+  ["la muda","линька","noun","El cranc dels cocoters",85],
+  ["el medi aquàtic","водне середовище","noun","El cranc dels cocoters",86],
+  ["ofegar-se","потонути, задихнутися","verb","El cranc dels cocoters",87],
+  ["el sistema respiratori","дихальна система","noun","El cranc dels cocoters",88],
+  ["l’hàbitat","середовище існування","noun","El cranc dels cocoters",89],
+  ["el pulmó branquiostegal","бранхіостегальна легеня","noun","El cranc dels cocoters",90],
+  ["el teixit","тканина організму","noun","El cranc dels cocoters",91],
+  ["la brànquia","зябра","noun","El cranc dels cocoters",92],
+  ["absorbir","поглинати","verb","El cranc dels cocoters",93],
+  ["foradar","пробивати отвір","verb","El cranc dels cocoters",94],
+  ["alimentar-se de","харчуватися чимось","verb","El cranc dels cocoters",95],
+  ["subjectar","утримувати, притримувати","verb","El cranc dels cocoters",96],
+  ["el fenomen òptic","оптичне явище","noun","Fenòmens òptics del cel",97],
+  ["la llum solar","сонячне світло","noun","Fenòmens òptics del cel",98],
+  ["el raig de Sol","сонячний промінь","noun","Fenòmens òptics del cel",99],
+  ["el minut llum","світлова хвилина","noun","Fenòmens òptics del cel",100],
+  ["l’any llum","світловий рік","noun","Fenòmens òptics del cel",101],
+  ["recórrer","долати відстань","verb","Fenòmens òptics del cel",102],
+  ["la barreja","суміш","noun","Fenòmens òptics del cel",103],
+  ["la longitud d’ona","довжина хвилі","noun","Fenòmens òptics del cel",104],
+  ["l’indi","індиго, темно-синій колір","noun","Fenòmens òptics del cel",105],
+  ["la partícula","частинка","noun","Fenòmens òptics del cel",106],
+  ["el vapor d’aigua","водяна пара","noun","Fenòmens òptics del cel",107],
+  ["la pols","пил","noun","Fenòmens òptics del cel",108],
+  ["descompondre’s","розкладатися на складові","verb","Fenòmens òptics del cel",109],
+  ["l’alba","світанок","noun","Fenòmens òptics del cel",110],
+  ["el capvespre","надвечір’я","noun","Fenòmens òptics del cel",111],
+  ["oblic","косий, під кутом","adjective","Fenòmens òptics del cel",112],
+  ["dispersar","розсіювати","verb","Fenòmens òptics del cel",113],
+  ["el crepuscle","сутінки","noun","Fenòmens òptics del cel",114],
+  ["vermellós","червонуватий","adjective","Fenòmens òptics del cel",115],
+  ["enfosquir-se","темніти","verb","Fenòmens òptics del cel",116],
+  ["el xàfec","злива","noun","Fenòmens òptics del cel",117],
+  ["reflectir","відбивати","verb","Fenòmens òptics del cel",118],
+  ["rebotar","відскакувати","verb","Fenòmens òptics del cel",119],
+  ["l’arc de Sant Martí","веселка","noun","Fenòmens òptics del cel",120],
+  ["l’halo","гало, світлове кільце","noun","Fenòmens òptics del cel",121],
+  ["el cirrus","периста хмара","noun","Fenòmens òptics del cel",122],
+  ["refractar-se","заломлюватися","verb","Fenòmens òptics del cel",123],
+  ["el parheli","паргелій, несправжнє сонце","noun","Fenòmens òptics del cel",124],
+  ["el miratge","міраж","noun","Fenòmens òptics del cel",125],
+  ["la densitat","густина","noun","Fenòmens òptics del cel",126],
+  ["el coet","ракета","noun","Sabates i coets",127],
+  ["el microcoet","мікроракета","noun","Sabates i coets",128],
+  ["els Jocs Olímpics","Олімпійські ігри","noun","Sabates i coets",129],
+  ["fer trampes","шахраювати, грати нечесно","verb","Sabates i coets",130],
+  ["el corredor","бігун","noun","Sabates i coets",131],
+  ["la medalla d’or","золота медаль","noun","Sabates i coets",132],
+  ["impedir","перешкоджати, не дати зробити","verb","Sabates i coets",133],
+  ["aixafar els plans","зірвати плани","verb","Sabates i coets",134],
+  ["la vamba","кросівок","noun","Sabates i coets",135],
+  ["el dopatge","допінг","noun","Sabates i coets",136],
+  ["l’avantatge","перевага","noun","Sabates i coets",137],
+  ["la propaganda","пропаганда","noun","Sabates i coets",138],
+  ["la cursa","забіг, перегони","noun","Sabates i coets",139],
+  ["en persona","особисто","adverb","Sabates i coets",140],
+  ["batre un rècord","побити рекорд","verb","Sabates i coets",141],
+  ["afanyar-se","поспішати","verb","Sabates i coets",142],
+  ["la prova d’atletisme","змагання з легкої атлетики","noun","Sabates i coets",143],
+  ["colar-se","пробратися, прослизнути","verb","Sabates i coets",144],
+  ["el vestuari","роздягальня","noun","Sabates i coets",145],
+  ["el punt de control","контрольний пункт","noun","Sabates i coets",146],
+  ["abaixar la veu","говорити тихіше","verb","Sabates i coets",147],
+  ["a l’engròs","з розмахом, у великих масштабах","adverb","Sabates i coets",148],
+  ["estar de servei","бути на чергуванні","verb","Sabates i coets",149],
+  ["desafiar","кинути виклик, не підкоритися","verb","Sabates i coets",150],
+  ["brindar","піднімати тост","verb","Sabates i coets",151],
+  ["la taquilla","шафка","noun","Sabates i coets",152],
+  ["el maletí","невелика валіза, кейс","noun","Sabates i coets",153],
+  ["anar amb compte","бути обережним","verb","Sabates i coets",154],
+  ["tenir pressa","поспішати","verb","Sabates i coets",155],
+  ["mentrestant","тим часом","adverb","Sabates i coets",156],
+  ["la mestra","учителька","noun","La Rosa Sensat",157],
+  ["de ben petita","змалечку","adverb","La Rosa Sensat",158],
+  ["tenir clar","бути впевненою; чітко знати","verb","La Rosa Sensat",159],
+  ["aconseguir","досягати; зуміти","verb","La Rosa Sensat",160],
+  ["donar classes","викладати; проводити заняття","verb","La Rosa Sensat",161],
+  ["només","лише","adverb","La Rosa Sensat",162],
+  ["quinze","п’ятнадцять","number","La Rosa Sensat",163],
+  ["pensar","думати","verb","La Rosa Sensat",164],
+  ["caldre","бути потрібним; треба","verb","La Rosa Sensat",165],
+  ["la manera","спосіб; манера","noun","La Rosa Sensat",166],
+  ["millorar","покращувати","verb","La Rosa Sensat",167],
+  ["l’educació","освіта","noun","La Rosa Sensat",168],
+  ["a casa nostra","у нас; у нашій країні","adverb","La Rosa Sensat",169]
+ ]}
 ];
-let n=0;
-const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>({id:"v"+String(++n).padStart(4,"0"),display:row[0],uk:row[1],topic:row[3],level:row[3]==="L’accent diacrític"?"level1":level.id,levelLabel:row[3]==="L’accent diacrític"?"Level 1":level.label})));
+let n=0,booksBase=null;
+const WORDS=RAW_LEVELS.flatMap(level=>level.items.map(row=>{
+  if(level.id==="level0"&&booksBase===null)booksBase=n;
+  n++;
+  const wordId=level.id==="level0"?booksBase+row[4]+1:n;
+  return {id:"v"+String(wordId).padStart(4,"0"),display:row[0],uk:row[1],topic:row[3],level:row[3]==="L’accent diacrític"?"level1":level.id,levelLabel:row[3]==="L’accent diacrític"?"Level 1":level.label};
+}));
+if(window.CATALAN_ORTHO_WORDS){
+  const pos=WORDS.findIndex(w=>w.topic==="L’accent diacrític")+WORDS.filter(w=>w.topic==="L’accent diacrític").length;
+  WORDS.splice(pos<0?WORDS.length:pos,0,...window.CATALAN_ORTHO_WORDS);
+  RAW_LEVELS[0].items.push(...window.CATALAN_ORTHO_WORDS.map(w=>[w.display,w.uk,w.pos,w.topic]));
+}
 const WORD_STORE="catVocabularyAdaptiveV3:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 const PHRASE_STORE="catVocabularyPracticeV1:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 const wordData=JSON.parse(localStorage.getItem(WORD_STORE)||"null")||{words:{}};
@@ -138,7 +256,7 @@ function state(id){return wordData.words[id]||{meaning:0,recall:0,seen:0,errors:
 function avg(id){const s=state(id);return SKILLS.reduce((a,k)=>a+(s[k]||0),0)/SKILLS.length}
 function status(id){const s=state(id),a=avg(id);if((s.errors||0)>0&&(s.streak===0||a<3.5))return"review";if(a>=4)return"known";return"learning"}
 
-const ENERGY_ADDITIONS=window.CATALAN_ENERGY_WORDS||[];
+const ENERGY_ADDITIONS=[...(window.CATALAN_ENERGY_WORDS||[]),...(window.CATALAN_ENERGY_USE_WORDS||[])];
 WORDS.push(...ENERGY_ADDITIONS);
 RAW_LEVELS.push({id:"medi",label:"Medi · Меді",items:ENERGY_ADDITIONS.map(w=>[w.display,w.uk,w.pos,w.topic])});
 const wordExerciseCoverage=["cards","meaning","recall","match"].map(mode=>new Set(wordData.modeCoverage?.[mode]||[]));
