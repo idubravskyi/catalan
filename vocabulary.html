@@ -497,7 +497,7 @@ select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12
   <section class="card filter-bar" style="display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 52px!important;gap:12px!important;align-items:end!important">
     <label style="min-width:0!important;margin:0!important">Рівень
       <select id="levelSelect">
-        <option value="level0">Level 0 (books) · 120</option>
+        <option value="level0">Level 0 (books) · 133</option>
         <option value="level1">Level 1 · 280</option>
         <option value="level2">Level 2 · 250</option>
         <option value="level3">Level 3 · 250</option>
@@ -630,7 +630,20 @@ const RAW_LEVELS=[
   ["el maletí","невелика валіза, кейс","noun","Sabates i coets",153],
   ["anar amb compte","бути обережним","verb","Sabates i coets",154],
   ["tenir pressa","поспішати","verb","Sabates i coets",155],
-  ["mentrestant","тим часом","adverb","Sabates i coets",156]
+  ["mentrestant","тим часом","adverb","Sabates i coets",156],
+  ["la mestra","учителька","noun","La Rosa Sensat",157],
+  ["de ben petita","змалечку","adverb","La Rosa Sensat",158],
+  ["tenir clar","бути впевненою; чітко знати","verb","La Rosa Sensat",159],
+  ["aconseguir","досягати; зуміти","verb","La Rosa Sensat",160],
+  ["donar classes","викладати; проводити заняття","verb","La Rosa Sensat",161],
+  ["només","лише","adverb","La Rosa Sensat",162],
+  ["quinze","п’ятнадцять","number","La Rosa Sensat",163],
+  ["pensar","думати","verb","La Rosa Sensat",164],
+  ["caldre","бути потрібним; треба","verb","La Rosa Sensat",165],
+  ["la manera","спосіб; манера","noun","La Rosa Sensat",166],
+  ["millorar","покращувати","verb","La Rosa Sensat",167],
+  ["l’educació","освіта","noun","La Rosa Sensat",168],
+  ["a casa nostra","у нас; у нашій країні","adverb","La Rosa Sensat",169]
  ]}
 ];
 
@@ -1132,7 +1145,27 @@ const PHRASE_BLOCKS=[...(window.CATALAN_BLOCKS||[]),{"id":"book-el-boligraf","le
       "vocabularyDisplay": "mentrestant"
     }
   ]
-}
+}  ,
+  {
+    "id": "book-la-rosa-sensat",
+    "level": "level0",
+    "title": "La Rosa Sensat",
+    "phrases": [
+      {"ca":"La Rosa volia ser mestra.","uk":"Роза хотіла бути вчителькою.","vocabularyDisplay":"la mestra"},
+      {"ca":"La Rosa volia ser mestra de ben petita.","uk":"Роза хотіла бути вчителькою змалечку.","vocabularyDisplay":"de ben petita"},
+      {"ca":"Ho tenia molt clar.","uk":"Вона була в цьому цілком упевнена.","vocabularyDisplay":"tenir clar"},
+      {"ca":"Va aconseguir el seu objectiu.","uk":"Вона досягла своєї мети.","vocabularyDisplay":"aconseguir"},
+      {"ca":"La Rosa dona classes.","uk":"Роза викладає.","vocabularyDisplay":"donar classes"},
+      {"ca":"Només té quinze anys.","uk":"Їй лише п’ятнадцять років.","vocabularyDisplay":"només"},
+      {"ca":"La Rosa té quinze anys.","uk":"Розі п’ятнадцять років.","vocabularyDisplay":"quinze"},
+      {"ca":"La Rosa pensa en les seves idees.","uk":"Роза думає про свої ідеї.","vocabularyDisplay":"pensar"},
+      {"ca":"Cal canviar la manera de fer classes.","uk":"Треба змінити спосіб проведення уроків.","vocabularyDisplay":"caldre"},
+      {"ca":"La manera de fer classes pot canviar.","uk":"Спосіб проведення уроків може змінитися.","vocabularyDisplay":"la manera"},
+      {"ca":"Les seves idees poden millorar l’educació.","uk":"Її ідеї можуть покращити освіту.","vocabularyDisplay":"millorar"},
+      {"ca":"Rosa vol millorar l’educació.","uk":"Роза хоче покращити освіту.","vocabularyDisplay":"l’educació"},
+      {"ca":"L’educació és important a casa nostra.","uk":"Освіта важлива в нашій країні.","vocabularyDisplay":"a casa nostra"}
+    ]
+  }
 ];
 const PHRASE_RECORD_KEY="catVocabularyPracticeV1:"+((window.CATALAN_PROFILE&&window.CATALAN_PROFILE.get())||"student");
 let phraseRecords=JSON.parse(localStorage.getItem(PHRASE_RECORD_KEY)||"[]");
