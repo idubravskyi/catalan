@@ -1198,9 +1198,9 @@ function scopeWords(){
  if(mode.startsWith("phrase-")){const ids=new Set(pendingPhrases().flatMap(p=>p.matchedWords.map(w=>w.id)));return base.filter(w=>ids.has(w.id));}
  return base.filter(w=>reviewForCurrentMode(w.id));
 }
-function topicProgress(topic){
+function topicStats(topic){
  const words=WORDS.filter(w=>(selectedLevel==="all"||w.level===selectedLevel)&&(topic==="all"||w.topic===topic));
- if(!words.length)return 0;
+ if(!words.length)return {progress:0,hasReview:false};
 
  let completed=0,total=0;
  const wordModes=["cards","meaning","recall","match"];
@@ -1210,13 +1210,8 @@ function topicProgress(topic){
    total+=words.length;
  }
 
- const allowedLevel=selectedLevel==="all"?null:selectedLevel;
- const phrasePool=ALL_PHRASES
-   .filter(p=>!allowedLevel||p.level===allowedLevel)
-   .filter(p=>{if(p.level!=="medi"||!selectedTopic)return true;const topic=p.topic||(p.blockId==="medi-energy"?"L’energia · Енергія":null);return !topic||topic===selectedTopic;})
-   .map(p=>({...p,matchedWords:words.filter(w=>phraseContainsWord(p,w))}))
-   .filter(p=>p.matchedWords.length>0);
-
+ const phrasePool=matchedPhrasesForScope(words,topic);
+ let hasReview=!mode.startsWith("phrase-")&&words.some(w=>reviewForCurrentMode(w.id));
  if(phrasePool.length){
    for(const type of ["choice","write","build"]){
      const done=new Set(
@@ -1224,12 +1219,14 @@ function topicProgress(topic){
          .filter(r=>r.mode===type&&r.correct===true)
          .map(r=>r.phraseCa)
      );
-     completed+=phrasePool.filter(p=>done.has(p.ca)).length;
+     const finished=phrasePool.filter(p=>done.has(p.ca)).length;
+     if(mode==="phrase-"+type)hasReview=finished<phrasePool.length;
+     completed+=finished;
      total+=phrasePool.length;
    }
  }
 
- return total?Math.round(completed/total*100):0;
+ return {progress:total?Math.round(completed/total*100):0,hasReview};
 }
 function markModeCoverage(modeId,id){
  if(!data.modeCoverage[modeId])data.modeCoverage[modeId]=[];
@@ -1266,11 +1263,15 @@ function refreshModeProgress(){
 function updateTopics(){
  const pool=WORDS.filter(w=>selectedLevel==="all"||w.level===selectedLevel);
  const topics=[...new Set(pool.map(w=>w.topic))];
+ const options=topics.length>1?["all",...topics]:topics;
+ const stats=new Map(options.map(t=>[t,topicStats(t)]));
  if(topics.length===1)selectedTopic=topics[0];
- else if(!selectedTopic||(!topics.includes(selectedTopic)&&selectedTopic!=="all"))selectedTopic=topics.find(t=>topicProgress(t)<100)||topics[0]||"all";
- topicSelect.innerHTML=
-   (topics.length>1?'<option value="all">Усі теми · '+topicProgress("all")+'%</option>':'')+
-   topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+' · '+topicProgress(t)+'%</option>').join("");
+ else if(!stats.has(selectedTopic))selectedTopic=topics.find(t=>stats.get(t).progress<100)||topics[0]||"all";
+ topicSelect.innerHTML=options.map(t=>{
+   const {progress,hasReview}=stats.get(t);
+   const label=t==="all"?"Усі теми":esc(t);
+   return '<option value="'+esc(t)+'">'+label+' · '+progress+'%'+(hasReview?' 🔴':'')+'</option>';
+ }).join("");
  topicSelect.value=selectedTopic;
  const resetTopicButton=document.getElementById("resetTopic");
  if(resetTopicButton)resetTopicButton.disabled=!selectedTopic||selectedTopic==="all";
@@ -1355,7 +1356,7 @@ function modeRender(){
  else if(["phrase-choice","phrase-write","phrase-build"].includes(mode))renderPhrasePractice(mode);
 }
 function selectMode(m){
- mode=m;dictPage=0;cardIndex=0;refreshStats();
+ mode=m;dictPage=0;cardIndex=0;updateTopics();refreshStats();
  if(["phrase-choice","phrase-write","phrase-build"].includes(m))phraseSeen.clear();
  document.querySelectorAll(".mode-card").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));
  modeRender();
@@ -1563,11 +1564,11 @@ function phraseContainsWord(p,w){
  const text=" "+phraseNorm((p.termCa||"")+" "+p.ca)+" ";
  return wordMatchVariants(w).some(v=>text.includes(" "+v+" "));
 }
-function matchedPhrasesForScope(words=baseScope()){
+function matchedPhrasesForScope(words=baseScope(),scopeTopic=selectedTopic){
  const allowedLevel=selectedLevel==="all"?null:selectedLevel;
  return ALL_PHRASES
    .filter(p=>!allowedLevel||p.level===allowedLevel)
-   .filter(p=>{if(p.level!=="medi"||!selectedTopic)return true;const topic=p.topic||(p.blockId==="medi-energy"?"L’energia · Енергія":null);return !topic||topic===selectedTopic;})
+   .filter(p=>{if(p.level!=="medi"||!scopeTopic)return true;const topic=p.topic||(p.blockId==="medi-energy"?"L’energia · Енергія":null);return !topic||topic===scopeTopic;})
    .map(p=>({...p,matchedWords:words.filter(w=>phraseContainsWord(p,w))}))
    .filter(p=>p.matchedWords.length>0);
 }
